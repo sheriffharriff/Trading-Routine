@@ -51,6 +51,360 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-11-30 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$96,472.95** at the
+selftest's read). `clock` **07:01:51** — `is_open: false`, `next_open`
+**2026-11-30T09:30:00-05:00**, `next_close` **2026-11-30T16:00:00-05:00**. ⚠⚠ **BOTH FIELDS CARRY
+TODAY'S DATE = the pre-market signature, NOT a holiday**, and `next_close` **16:00** confirms a
+**full session** — Friday's 13:00 early close does **not** carry into today. Read off the DATES,
+not the boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+
+**WEEK ROLLOVER — NO RESET DUE, RE-DERIVED AT THIS SEAT, NOT INHERITED.**
+`week_anchor(2026-11-30)` → **2026-11-30** (imported from `common.py`, not hand-computed) =
+inherited `week_of` **2026-11-30**. The Friday review already rolled the anchor, so nothing was
+owed here; `new_positions_this_week` stays **0 of 3**. ⚠ Re-derived anyway, because the whole point
+of doing the rollover in this routine is that it must not depend on the Friday run having happened.
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` ·
+cap **0 of 3** (fresh week, day 1) · satellite **0.00% deployed, $30,000.00 cash** ·
+`TRADING_ENABLED: true` · `HALT_CLEARED_AT: none` (and none needed) · `control.md` Notes
+**(none)** · `alerts.md` **no open incidents, nothing SYSTEMIC**. **Nothing structural blocked a
+buy today. The candidates did.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**;
+`alpaca.py positions` returns **one row, VOO 99.046311231 sh @ 706.74**, the §2 core, §5-exempt and
+deliberately untracked there. **No disagreement to resolve.** §5.1–§5.4 remain **ABSENT, NOT
+PASSING** — no entry price, no `highest_close`, no deadline, no invalidation string exists anywhere
+in the file. **Step 4 had NO OPERAND, and no `perplexity` call was spent on §5.1** — it needs an
+invalidation condition to test against and none exists. `orders --status all` returns **exactly one
+order in the account's entire history** (the 2026-09-03 VOO core buy, `filled`) — **nothing
+non-terminal over the long weekend (§7).**
+
+**FUNNEL SPEND: five sweeps, two drill queries, twenty `move` calls, three `asset` calls, ZERO
+`bars` calls.** Sweep 1 took the Friday-close-to-Monday window. Sweep 2 inverted it to
+named-both-parties transactions carrying a disclosed value, volume or capacity figure, M&A and
+macro excluded at the prompt. Sweep 3 took production halts, closures, export restrictions and
+strikes. Sweep 4 took the 11-24 seat's input/commodity/freight-price shape, **with the named-cause
+requirement written into the prompt.** Sweep 5 took the earnings slate plus the Black Friday /
+Cyber Monday spending data.
+⚠ **The disputed sweep — the one demanding that a news source have already NAMED the second-order
+company and segment — was again NOT RUN**, continuing the experiment under the standing
+carry-forward. The second-order step was taken *by this seat* and both drill queries were spent
+only to **source facts**, including one spent specifically to **break** this seat's preferred
+thesis. It broke it.
+
+⚠⚠ **A THREE-DAY WINDOW ACROSS A HOLIDAY WEEKEND, AND THE FUNNEL REFLECTS IT HONESTLY.** Sweep 1
+returned **one** US-linked corporate item (Valneva/DoD, €-reporting issuer, first-order) and the
+macro complex, and stated explicitly that it could **not** establish any additional US earnings
+surprise, regulatory decision, supply agreement, guidance change, capacity announcement or
+production halt in the window. Sweep 2 surfaced **only sub-$2B press-wire items.** Sweep 3
+surfaced **only the already-disposed Pharming halt** plus two private paper-bag plant closures with
+no capacity disclosed. **This is the expected shape of a Saturday-and-Sunday window, not a tooling
+failure** — the selftest passed 5/5 and all five sweeps returned substantive, cited answers.
+
+---
+
+#### ⚠⚠⚠ THE HEADLINE OF THIS RUN: THE BEST-SHAPED CANDIDATE IN NINE SESSIONS CLEARED **EVERY MECHANISED GUARDRAIL** AND WAS KILLED BY THE SOURCE IT WAS BUILT ON
+
+`T-2026-11-30-01` — US E&P and oilfield services on the Hormuz tanker attacks and the strikes on
+Saudi energy infrastructure. **Nine names checked: nine passed the §4 priced-in filter**
+(XOM +0.97% · COP +1.18% · EOG −0.46% · OXY +0.65% · DVN +1.97% · HAL +2.16% · CVX +2.90% ·
+FANG +3.08% · SLB +3.60%, every one `priced_in: false`). All are `us_equity`, NYSE, tradable,
+active. Caps are multiples of the §3 floor. Correlation is vacant. `alpaca.py buy` **would have
+accepted an order on any of them.**
+
+**It dies on part 1, and the kill comes from the drill query's own words:** oil was reported
+**lower** on 11-30 *because Middle Eastern producers continued exporting **despite** the tanker
+attacks and the strikes on Saudi facilities and ports*, and the month's dominant move was
+attributed to a **supply rebound** — a Libyan pipeline restart, recovering Gulf exports, rising
+inventories and a projected **global surplus**, with OPEC+ on 11-30 leaving output **unchanged**.
+**The causal path's load-bearing link — attacks reduce delivered supply — is denied by the
+reporting, not merely unquantified.** No barrels-per-day figure exists for any disrupted facility,
+so part 2's magnitude cannot be written either.
+
+⚠⚠ **AND THE SECOND KILL IS THE ONE THIS SEAT WOULD RATHER NOT WRITE: this was never a
+second-order structure.** A US E&P is a continuously repriced proxy on the global crude price, and
+Hormuz headlines are the single most closely watched input to that price in the entire market. §4
+asks *"whose economics change because of this, **that the market is not looking at**"*. **There is
+no name in this complex the market is not looking at.** The one-sentence mechanism is writable and
+mechanically true, which is precisely the honest-broker trap: **a true sentence is not an edge.**
+
+---
+
+### T-2026-11-30-01 — the US E&P / oilfield-services complex (XOM · CVX · COP · EOG · OXY · FANG · DVN · SLB · HAL) ← Strait of Hormuz tanker attacks and strikes on Saudi energy infrastructure — REJECTED (part 1: **the reporting DENIES the load-bearing link — exports continued despite the attacks and the window's dominant cause is a supply REBOUND**; part 2 independently: **no barrels-per-day figure exists for any disrupted facility**; and structurally this is **commodity beta, not a second-order structure**. ⚠⚠ **Nine of nine names PASSED the priced-in filter and all mechanised guardrails were open.**)
+
+**Company A / the news:** 2026-11-24 — **new attacks on vessels in the Strait of Hormuz** supported
+crude prices during the session. 2026-11-27 — **Reuters** attributed Brent trading near its monthly
+high to **attacks on tankers in the Strait of Hormuz and attacks on Saudi energy infrastructure**,
+raising concern over regional exports. 2026-11-30 — **OPEC+ kept its production policy / Q1 2027
+output targets unchanged**, with one report saying the group **failed to agree** after **Iraq
+challenged the production-capacity assessment** meant to guide future targets.
+Reported levels: Brent Jan futures **$90.59** (11-24) → **$95.83** (11-30 morning); WTI Jan
+**$81.35** → **$83.57**. (Sources: Reuters 2026-11-27; CNBC 2026-11-30 ×2; marinelink 2026-11-24;
+TMGM 2026-11-30; commodity-board.com; Hawaii Tribune-Herald 2026-11-28 — one drill query spent.)
+**Company B / the candidates:** the §3-eligible US-listed oil producers and service names above.
+
+**1. Mechanism (one sentence):** The honest attempt is *"Attacks on Hormuz shipping and Saudi
+energy infrastructure cause ConocoPhillips' upstream revenue to improve because COP's realized
+crude price is set in the global market whose supply those attacks threaten."* **One clause, no
+"and also" — it passes §4's STYLE test.** ❌ **It fails on the FACTS, and the drill query is
+explicit against this seat's interest:**
+- 11-30, verbatim: oil was **lower** *"as Middle Eastern producers continued exporting **despite**
+  tanker attacks in Hormuz and attacks on Saudi energy facilities and ports."* **The attacks
+  happened and the barrels kept flowing.** The mechanism needs delivered supply to fall. It did
+  not.
+- The window's **dominant** attributions run the **other way**: *"recovering Gulf/Middle East
+  exports, a restart of a Libyan oil pipeline, and rising inventories"* (11-24, a **−4%** session)
+  and a **projected global surplus** limiting gains. **OPEC+ leaving output unchanged is a
+  non-decision, not an event.**
+- ⚠⚠ **THE SOURCING IS INTERNALLY CONTRADICTORY ON DIRECTION WITHIN THE SAME WINDOW** — one cited
+  piece is headlined *"Oil slides to three-month low as supply rebound trumps geopolitics"* and
+  another *"Brent trades near month's high as Mideast conflict threatens supply."* ⚠ **This is the
+  same defect that killed `T-2026-11-27-01` (zinc TCs) four days ago: when the evidence disputes
+  the sign of the causal path, there is no mechanism to write.** The query also could not establish
+  a clean same-basis spot series across the window at all, and flagged one 11-30 Brent quote
+  (~$91–92) as **materially conflicting** with the others. **Rejected.**
+
+**2. Dollar path:** ❌ **FAILS INDEPENDENTLY.** Crude, NGL and gas sales are essentially the whole
+revenue line of a US E&P, so the §4 **10% materiality floor is not the binding problem** — the
+**magnitude** is. §4 part 2 asks for an estimated magnitude, and **no source discloses a lost
+volume, a disrupted throughput, or a damage assessment for any Saudi facility or any blocked
+cargo.** Without barrels, the only writable "magnitude" is *"crude is higher, so revenue is
+higher"*, which restates the price and estimates nothing. ⚠ **A thesis whose dollar path is just
+the commodity quote is a commodity position wearing a thesis.**
+
+**3. Timing window:** **Not reached, and recorded as it would have resolved:** realized prices flow
+into **Q4 2026 results (late Jan / Feb 2027)** and **Q1 2027** — comfortably inside §4's
+two-quarter horizon. **This part would have passed.**
+**4. Invalidation:** **Not reached.** ⚠ Recorded because it was writable and that matters to the
+diagnosis: *"COP's Q4 2026 filing shows a realized crude price at or below Q3 2026's"* is specific,
+observable and filed. **Parts 3 and 4 were not the problem.**
+
+**Hard filters** (run in full, so the record shows what the filters did and did not do):
+- Priced-in (§4), 5 sessions, **nine names, NINE PASSES**: **XOM +0.97%** (158.94→160.48) ·
+  **COP +1.18%** (135.01→136.60) · **EOG −0.46%** (149.54→148.85) · **OXY +0.65%** (53.81→54.16) ·
+  **DVN +1.97%** (42.04→42.87) · **HAL +2.16%** (31.745→32.43) · **CVX +2.90%** (206.595→212.59) ·
+  **FANG +3.08%** (176.73→182.17) · **SLB +3.60%** (47.905→49.63). **All `priced_in: false`.**
+  ⚠⚠ **THE FILTER DID NOT DO THE KILLING TODAY — NOT ON ONE NAME OUT OF NINE.** That is the fourth
+  consecutive session (11-24 part 2, 11-25 filter, 11-27 parts 1+2, today part 1) pointing the same
+  way: **the binding constraint is §4's own thesis parts, not the disputed sourcing gate and not
+  the priced-in threshold.**
+- Correlation (§4): **pass by vacancy** — zero open satellite positions, so there is no `driver`
+  field to collide with. ⚠ Recorded as **vacant, not cleared.** ⚠⚠ **And note what vacancy hides
+  here: these nine names share ONE driver.** At most one could ever have been opened; nine tickers
+  is one bet.
+- Universe (§3): **code-verified on COP and XOM** — `us_equity` / **NYSE** / `tradable: true` /
+  `status: active`. Market caps **NOT SOURCED** (no buy was contemplated once part 1 failed, so no
+  figures query was spent) — all nine are self-evidently multiples of the $10B floor, but **that is
+  a derivation, not a source, and it would have to be sourced before any `buy` call.**
+
+**Outcome: REJECTED on part 1, with part 2 failing independently.** ⚠⚠ **This is the entry worth
+re-reading, and the line there was most pressure to leave out is this one: every automated guardrail
+in the system was open.** `alpaca.py buy` checks the thesis ID, the asset type, the market cap, the
+leverage/inverse/crypto exclusions, the 5% cap, the weekly cap and the breaker — **and it would have
+passed this order.** The §4 priced-in filter, the only quantitative gate that has done real killing
+this month, **cleared all nine names.** What stopped the trade was reading the drill query's own
+sentence about exports continuing, and declining to write a magnitude that did not exist.
+⚠ **The counter-argument, stated honestly:** Brent did rise ~5.8% over the window and the attacks
+are real and dated, so a seat could reasonably say the market *is* pricing a risk premium and a
+long E&P captures it. **That is a directional commodity view, which is not what §4 authorises**,
+and it is the kind of position §5.3's −7% stop unwinds on a single de-escalation headline. **This
+seat changed no calibration.**
+
+---
+
+### T-2026-11-30-02 — the US airline complex (DAL · UAL · LUV · AAL) ← "crude oil down roughly 20% during November" — REJECTED (⚠⚠ **the number was WRONG AND THIS SEAT ALMOST WROTE IT: measured over the actual window, crude ROSE — WTI +2.7%, Brent +5.8%.** The thesis had the wrong sign. Part 1 also fails: a monthly commodity aggregate is not an event and names no Company A.)
+
+**Company A / the news:** Sweep 1 returned, dated 2026-11-30, that **crude oil was down roughly 20%
+during November**, with the stated operational context that *"Middle East producers continued crude
+exports despite tanker attacks and strikes on Saudi energy facilities and ports."*
+**Company B / the candidates:** the §3-eligible US passenger airlines, on the cost line — jet fuel.
+
+**1. Mechanism (one sentence):** The attempt is *"A 20% fall in crude prices causes Delta's fuel
+expense line to fall because jet fuel is priced off crude."* ❌ **FAILS, two ways, and the first one
+is arithmetic.**
+- ⚠⚠ **THE PREMISE IS FALSE OVER THE RELEVANT WINDOW, AND THE DRILL QUERY THAT ESTABLISHED THAT WAS
+  SPENT BEFORE THE THESIS WAS WRITTEN, NOT AFTER.** Sweep 1's **−20%** is a **monthly** figure. Asked
+  for the move measured **2026-11-24 → 2026-11-30 specifically**, the source returns **WTI $81.35 →
+  $83.57 = +2.7%** and **Brent $90.59 → $95.83 = +5.8%** on comparable January futures. **Crude rose
+  over the window this run is researching.** A cost-relief thesis entered today is entered into a
+  **rising** input price. ⚠⚠ **This is the standing rule about never writing a number from intent
+  before computing it, firing on the most attractive-looking object of the run.** The sweep handed
+  over a true-but-irrelevant aggregate and the thesis would have inherited its sign.
+- **Part 1 fails structurally even with the right sign:** a month-long commodity price trend is a
+  **market outcome, not an event with a named Company A** — the standing kill applied at
+  `T-2026-11-27-04`, `T-2026-11-25-05`, `T-2026-11-23-05` and six prior entries. The only named,
+  dated supply event in the window is the **Libyan pipeline restart (11-24)**, whose operator is a
+  **foreign state entity (§3)** and for which **no restored volume is disclosed**.
+**2. Dollar path:** ❌ **Not written, and deliberately not.** Jet fuel is plausibly 20–25% of a US
+airline's operating expense, which would clear §4's 10% floor — **but no figure was sourced, and
+sourcing one would have been building the dollar path for a mechanism already dead on its premise.**
+§4 puts the filters and the mechanism ahead of the thesis for exactly this reason.
+**3. Timing window / 4. Invalidation:** **Not reached.**
+
+**Hard filters** (run anyway, so the record shows the filter was not the killer here either):
+- Priced-in (§4), 5 sessions: **AAL +0.75%** (12.715→12.81) · **DAL +2.11%** (83.16→84.915) ·
+  **UAL +2.41%** (105.54→108.08) · **LUV +3.59%** (45.63→47.27). **All four `priced_in: false`.**
+  Also checked on the chemical leg of the same cheap-feedstock idea: **DOW −0.13%** (29.90→29.86)
+  and **LYB −0.80%** (57.53→57.07), both **`priced_in: false`.** ⚠ **Six more names the filter
+  cleared.** Fifteen of the nineteen names `move` was run on today passed it.
+- Correlation (§4): pass by vacancy. ⚠ **But airlines and the `-01` E&P complex are the SAME
+  driver with OPPOSITE signs** — holding both would be a straddle built out of two theses, which is
+  not diversification in either direction.
+- Universe (§3): all four `us_equity`; caps **NOT SOURCED** (AAL is in any case near or below the
+  $10B floor on any reasonable derivation and would need sourcing).
+
+**Outcome: REJECTED on part 1 — premise false over the window, and no Company A.** ⚠ **The useful
+line for the human: the kill required one query and the query was aimed at the thesis, not at
+supporting it.** The cheapest way for this system to lose money is a sweep handing over a
+correctly-reported aggregate over the wrong interval, and a seat writing the sign down without
+re-measuring it. **Today that happened and was caught in the same run.**
+
+---
+
+### T-2026-11-30-03 — the memory / storage complex, FILTER WINDOW RE-CHECKED (MU · SNDK · STX · WDC · TECK) — REJECTED (**MU and SNDK still priced-in on a fully rolled window; TECK has FLIPPED to priced-in; STX and WDC pass the filter and die on part 1, because a drill query explicitly declines to identify ANY dated HDD or nearline event in the window**)
+
+**Why this was re-opened at all, and why that is not re-litigating a reject:** `T-2026-11-25-01`
+(**MU**) is the only candidate in this account's 113-day history to pass **all four §4 thesis parts
+with sourced figures** — DRAM **$39.8B of $54.2B = 73%** of FQ4 2026 revenue, FQ1 2027 reporting in
+December, a filed invalidation condition — and it died **solely** on the §4 priced-in filter at
+**−11.63%**. ⚠ **The priced-in filter is explicitly time-windowed, and this routine's own prompt
+requires a `revalidate` line on every BUY precisely because that window moves.** Three sessions have
+rolled off since. **Re-running a time-windowed filter on an unchanged, sourced thesis is the
+filter working as designed; it is not re-opening a judgment.** The underlying news (HP's FQ4 memory
+cost disclosure, Dell's *"DRAM, DRAM, DRAM"*) is unchanged and now six days old.
+
+**Result of the re-check — `move --sessions 5`, run today:**
+
+| Name | Today | 5-session move | `priced_in` | On 11-25 / 11-27 | Verdict |
+|---|---|---:|---|---|---|
+| **MU** | 690.58 → **644.56** | **−6.66%** | **true** | −11.63% `true` | ❌ **STILL FAILS** — narrowed 4.97pp, still 2.66pp past the threshold |
+| **SNDK** | 94.37 → **85.00** | **−9.93%** | **true** | −21.86% `true` | ❌ **STILL FAILS** |
+| **STX** | 521.67 → **509.59** | **−2.32%** | **false** | −4.37% `true` | ⚠ **FLIPPED TO PASS** — now killed on part 1 instead |
+| **WDC** | 296.82 → **292.05** | **−1.61%** | **false** | −3.22% `false` | ❌ part 1, unchanged (see below) |
+| **TECK** | 51.59 → **53.98** | **+4.63%** | **true** | −1.68% `false` | ⚠⚠ **FLIPPED TO FAIL** |
+
+⚠⚠ **TECK IS THE INSTRUCTIVE ROW AND IT CUTS AGAINST THE FILTER'S CRITICS.** Three days ago it was
+the one name in the zinc complex that passed §3, the asset check **and** the priced-in filter, and
+`T-2026-11-27-01` killed it only because **its zinc revenue share could not be sourced** from any
+eligible filing. **It has since risen 4.63% in five sessions and the filter now rejects it
+outright.** Had the 11-27 seat supplied that figure from memory — which it recorded being tempted to
+do — the position would have been opened into a name that promptly moved past the "you are late"
+threshold. ⚠ **One name is not evidence, and the move is only 0.63pp past the line.** But it is the
+first instance in this log of the unsourceable-figure kill and the priced-in kill **agreeing**, and
+it is recorded because it points the opposite way from the 11-25 MU observation. **Both remain
+measurements, not conclusions, and no calibration was changed.**
+
+**STX and WDC — the two filter passes — both die on part 1, by the source.** One drill query was
+spent asking whether **any** specific, dated event between 11-24 and 11-30 affected HDD or nearline
+enterprise storage pricing, supply or contract volumes, with an explicit instruction **not** to infer
+one from general AI-datacenter demand commentary. It returned: **"No qualifying dated, specific
+event was identified."** The only near-miss is a 11-27 article, updated 11-30, stating Seagate's
+nearline capacity was *"fully allocated through 2026"* — and the source itself disqualifies it:
+**"no primary-source quotation, date of Seagate's statement, customer names, contract volumes, or a
+disclosed pricing change … should not be treated as a verified company disclosure."**
+❌ **Three independent reasons that is not a thesis:** it is **undated and unsourced**; it is
+**Seagate's own statement about Seagate**, i.e. the **first-order leg** §4 excludes; and the rest of
+the returned material is **retail and refurbished-drive listings and generalised "prices are rising"
+commentary**, which is the most fillable blank in the whole funnel. ⚠ **This closes the open
+question `T-2026-11-25-03` handed forward.** That entry said reaching WDC would need a second clause
+— *"and also nearline HDD prices are rising for separate AI-datacenter reasons"* — and noted it was
+**a different event this seat did not source.** **It was looked for today, deliberately and with a
+killable prompt, and it does not exist in the record.** The 11-25 finding stands: DRAM is the
+driver, NAND second, and **HDDs are not identified as a driver of HP's or Dell's cost pressure at
+all.**
+
+**2. Dollar path / 3. Timing / 4. Invalidation:** For MU, **all three stand as written and sourced
+at `T-2026-11-25-01`** and are not re-derived here. For STX and WDC, **not reached** — part 1 fails.
+⚠ **MU's timing window is now TIGHTER, not staler: FQ1 2027 reports in December, inside three
+weeks.** The thesis is alive and the filter is what is holding it.
+
+**Outcome: REJECTED — the whole complex, for the second time, on code-verified figures.** ⚠ **For
+the human, in one line: MU is now the only four-part-complete thesis this system has ever produced,
+it has been blocked twice by the same filter, and the filter's reading has improved from −11.63% to
+−6.66% without crossing.** A third re-check is legitimate whenever the window rolls — and this seat
+notes, against its own interest, that **the filter being nearly satisfied is not a reason to treat
+it as satisfied.** No calibration was changed and none may be.
+
+---
+
+### T-2026-11-30-04 — the Black Friday / Cyber Monday spending complex and the macro / policy complex (Mastercard SpendingPulse retail +5.8% y/y · Adobe Analytics online $13.1B, +11% y/y · Salesforce global online $82.7B, +5% · Cyber Monday forecast $15.1B, +6.2% · Q3 GDP 4.3% annualised · October PCE +0.3% m/m, 3.8% y/y headline / 3.3% y/y core · Fed range 3.75–4.00% after a pause) — REJECTED (**no Company A — a spending aggregate and a data print are CONDITIONS, not transactions, and sweep 5 was asked point-blank for a named beneficiary and returned none**)
+
+**Company A / the news:** Black Friday 2026-11-27 — **Mastercard SpendingPulse** put US retail sales
+ex-gas and ex-auto **+5.8% y/y**; **Adobe Analytics** put US online sales at **$13.1B, +11% y/y and
+above its own forecast**; electronics and software **+7.9%**, apparel **+4.4%**, jewelry **+4.6%**;
+store foot traffic **−2.2%** (PassBy) against in-store spending **+3.8%**; **Salesforce** put global
+online sales at **$82.7B, +5%**. Cyber Monday 2026-11-30 — Adobe **expected** $15.1B, **+6.2%**, with
+**$1.09B** through buy-now-pay-later, **+5.3%**. Macro: **Q3 GDP revised to 4.3% annualised**;
+**October PCE +0.3% m/m, 3.8% y/y, core 3.3% y/y**; Fed range **3.75–4.00%** after a pause, with
+sources describing a December increase as possible. (Sources: Reuters, AP ×2, ABC News 4, SSGA
+weekly, MNI, Morningstar/Dow Jones — all 11-27 to 11-30.)
+**Company B / the candidate:** **None. Sweep 5 was asked directly and answered directly.**
+
+**1. Mechanism (one sentence):** ❌ **FAILS — there is no Company A, so there can be no Company B.**
+Sweep 5's prompt required, for each item, *"whether any NAMED supplier, customer or competitor was
+identified as gaining or losing revenue as a result,"* with an instruction to say so explicitly if
+not. It returned, three times over: **"No named supplier, customer, or competitor was identified as
+gaining or losing revenue … No company-level second-order beneficiary was named."**
+⚠⚠ **AND THE ONE REAL TRAP IN THIS OBJECT IS THAT MASTERCARD, ADOBE, SALESFORCE AND PASSBY ARE ALL
+NAMED — AS DATA PROVIDERS.** The sweep flags this itself. Three of the four are large US-listed
+companies, and a seat skimming the answer could read "Adobe reports $13.1B, +11%" as a disclosure
+**about Adobe's revenue.** It is a measurement **Adobe published about other people's sales.**
+**Being named in a press release is not being the subject of it.**
+⚠ **The macro leg is the standing disposed object, unchanged** (`T-2026-11-27-04`, `-11-25-05`,
+`-11-23-05`, `-11-19-05`, `-11-13-05`, `-11-11-04`, `-11-10-05`, `-11-05-04`): a GDP revision and an
+inflation print are **measurements of a condition** and name no recipient. **Zero additional queries
+were spent on it.** ⚠ **The 11-30 GDP figure also arrives THIRD-HAND AND INCONSISTENT** — sweep 1
+reports 4.3% *"up from an earlier 3.5% estimate"* while `T-2026-11-27-04` recorded the same revision
+as up **from 3.4%**. **The prior-estimate figure is unreliable across sources, which is one more
+reason a data print is not something to trade.**
+**2. Dollar path:** ❌ **Not reachable, and this is the cleaner kill if one is wanted.** Even
+granting a retailer or a parcel carrier as Company B, a **single day** of spending — however large
+in aggregate — is a **fraction of a quarter** for any §3-eligible name, and the holiday season is
+**the single most forecast, most modelled, most pre-announced period in the retail calendar.** Adobe
+reported its own forecast was **beaten by 11% growth**, i.e. a ~1-2pp surprise against an expectation
+already published. **There is no §4 edge in a number the market spent two months predicting.**
+**3. Timing window / 4. Invalidation:** **Not reached.**
+
+**Hard filters:** **not run — no candidate survived part 1 to filter. ZERO `move` calls and ZERO
+additional queries spent.** ⚠ **Deliberate, per the 11-27 precedent:** spending filter calls on
+names with no mechanism would dress a structural kill as a quantitative one.
+
+**Outcome: REJECTED on part 1.** ⚠ Logged in full rather than swept because the holiday-spending
+print is **the most prominent US data object in this window** and a later seat will meet it again on
+2026-12-01 when Cyber Monday actuals land. **The actuals will not create a Company A either.**
+
+---
+
+### T-2026-11-30-05 — sweep: thirteen remaining items disposed as one — REJECTED (ZERO additional queries spent)
+
+Every remaining item surfaced by sweeps 1–5, with the test that kills it. Recorded individually so a
+later seat can see the object was examined, not missed.
+
+| Item | Date | Kill |
+|---|---|---|
+| **Valneva / US Department of Defense** — IXIARO Japanese-encephalitis vaccine supply contract, **minimum value $53M**, shipments expected December 2026; 2026 product-sales guidance reaffirmed at **€135–150M** | 11-30 | **§3** — Valneva is Euronext Paris / Nasdaq-ADR and reports in euros; guidance of €135–150M puts the whole company **two orders of magnitude below the $10B floor.** **Part 1 independently: Valneva is the announcing party, i.e. the first-order leg**, and the counterparty is the **US DoD, not a listed company.** The source *"does not disclose shipment volume, unit pricing, or named downstream corporate customers"*, so **no second-order leg exists to size.** ⚠ The only US-listed names in a vaccine fill-finish chain would have to be **supplied by this seat from general knowledge** — the exact honest-broker failure. **Triple kill.** |
+| **AZIO AI Holdings / Power Champion Investment Limited** — **10 MW** hosting contract, ~**$90M over 60 months**, expansion rights to **50 MW** | 11-25 | **§3** — AZIO is a sub-$100M press-wire micro-cap; **Power Champion's jurisdiction is not even stated in the source** and it is private. ⚠ **This was the ONLY item in sweep 2 meeting the named-counterparty-plus-disclosed-value test**, which is the shape sweep 2 exists to find — and it is **unbuyable on cap.** **Part 1 also: AZIO is the announcing party**, and the sweep notes AZIO *"awaits GPU delivery"*, i.e. the contract is **not yet performing.** |
+| **EnduroSat / Blue Origin** — multi-launch agreement, **two dedicated New Glenn 7x2 launches** | 11-25 | **§3** — EnduroSat is private (Bulgaria-based); **Blue Origin is privately held.** **Neither party is listed, so there is nothing to buy on either leg.** **Part 3 independently: launches begin in 2029** — ~12 quarters out, **six times §4's two-quarter horizon.** The source discloses **no dollar value.** |
+| **Verde Resources / Lignetics Group** — US manufacturing and supply agreement, biochar asphalt | 11-25 | **§3** — Verde Resources is an OTC micro-cap; **Lignetics is private.** **Part 2: the source discloses no dollar value, tonnage, volume or capacity figure**, so materiality cannot be written. |
+| **Next Hydrogen / H2 Manufacturing** — strategic collaboration, integrated hydrogen production, North America | 11-25 | **§3** — Next Hydrogen is TSX-V-listed; H2 Manufacturing private. **Part 2: no qualifying figure disclosed.** ⚠ **"Strategic collaboration" with no figure is the weakest object shape in the funnel** — it is a press release about an intention. |
+| **Uniti Fiber / Jacksonville Jaguars** — expanded technology relationship | 11-25 | **Part 2 — no transaction figure of any kind.** §3 also: Uniti Group is well below the floor, and the Jaguars are a **privately held sports franchise.** |
+| **eXoZymes Inc. / Notch Energy Holdings (Notch Petcare)** — 8-K, Development and Exclusivity Agreement entered 11-27 | 11-30 filing | **§3** — eXoZymes is a micro-cap; **Notch is explicitly privately held.** **Part 2: the filing summary reports no revenue, no earnings, no operating metric and no expectation comparison**, and the sweep states it **does not say Notch gained or lost revenue.** **A named counterparty with no figure is not a dollar path.** |
+| **Pharming Group (PHAR)** — RUCONEST fill-finish halt after a failed aseptic media-fill simulation; supply expected to last through mid-December | 11-25 | ⚠ **ALREADY DISPOSED IN FULL at `T-2026-11-25-05` — re-served by sweep 3 at `--recency week`.** Kill unchanged and **structural, so re-use is legitimate**: §3 (Euronext / Nasdaq-ADR, small), and the HAE alternatives are **Takeda and CSL (foreign)** and **BioCryst (BCRX, under the floor)**. **Part 2: no production volume or capacity disclosed** — the source says so explicitly. **Zero queries spent.** |
+| **ProAmpac** — permanent closure of the Buena Park, CA paper-bag plant (72 employees) and phased closure of Kansas City, MO (62 employees) | 11-25 | **§3 — ProAmpac is privately held.** **Part 2: no production capacity, throughput or lost volume disclosed**, and the sweep flags the reporting as **secondary, via WARN filings**, with the Kansas City shutdown date not stated. **134 employees across two paper-bag plants is immaterial to any §3-eligible packaging name.** |
+| **Cobalt +2.22% (11-27)** on the four-month DRC trade ban / review | 11-27 | ⚠ **ALREADY DISPOSED at `T-2026-11-24-04`, where it died on §4's own materiality test** — the second-order step was taken (DRC ban → cobalt price → which §3-eligible company books cobalt revenue?) and **no eligible name has a cobalt revenue share above the 10% floor.** **Re-served by sweep 4; kill unchanged; zero queries spent.** The source also gives the level **346,100 with the currency and unit unspecified**, which is not a usable figure. |
+| **Propylene oxide +3.70% (11-27) to CNY 9,800/t**, cause given as loss-making plants defending their cash-cost floor (chlorohydrin margin ≈ **−CNY 1,464/t**, HPPO ≈ **−CNY 1,992/t**) | 11-27 | **Part 1 — the cause names NO company.** "Loss-making plants defending a cash-cost floor" is **producer behaviour in aggregate**, which is the unnamed-party shape, and sweep 4's own summary concedes the cause is *"identified producer behaviour rather than a named company."* **It is also a CNY-denominated CHINESE DOMESTIC price** — the §3-eligible US PO names are **DOW** (PO sits inside Industrial Intermediates) and **LYB**, and reaching either needs a second clause bridging a Chinese spot price to a US contract book. ⚠ **Both were filter-checked anyway** (DOW −0.13%, LYB −0.80%, both `priced_in: false`) **so the kill is on part 1, not dressed up as quantitative.** |
+| **Silver +7.8% and copper +3.3% (11-27)**; copper futures ~**$12,201/t** | 11-27 | **Part 1 — attributed by the source to "returning risk appetite", technology-stock volatility and short-covering**, i.e. **general macro sentiment with no named cause.** Sweep 4's prompt excluded exactly this and the source **excluded them itself.** **No Company A.** |
+| **OPEC+ 11-30 — production policy / Q1 2027 targets left UNCHANGED; group reported to have failed to agree after Iraq challenged the production-capacity assessment** | 11-30 | **Part 1 — a decision to change nothing is not an event**, and a **failure to agree** is less than that. ⚠ Worth one line because it is the window's most-anticipated scheduled decision and it **produced no change to any company's revenue or cost line.** Folded into `-01`'s evidence, where it counts **against** the supply-loss mechanism. |
+
+**Outcome: REJECTED, thirteen items, disposed as one, ZERO additional queries spent beyond the five
+sweeps and two drills.** ⚠ **Two of the thirteen are re-serves of objects disposed in the last four
+sessions** (Pharming, cobalt/DRC) — the fourth and fifth re-serve logged this month. **The standing
+ask for a human-defined disposed-objects list is unchanged, and defining "disposed" remains a
+calibration change this seat may not make.**
+
+---
 
 ### 2026-11-27 (07:02 ET) — event survey (funnel, pre-thesis)
 

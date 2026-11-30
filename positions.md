@@ -4069,3 +4069,28 @@ IS §5-EXEMPT; −8.307% IS NOT A §5.3 EVENT** even though the figure now sits 
 and §2 says core is not sold on news. Sleeves pre-market: core **68.148%** · satellite **0.0000%**
 · cash **31.852%** · `core_in_band: true` · `rebalance_needed: false`. **In band. No §2 rebalance
 due 2026-11-25** (65% floor at VOO **562.51**, 75% ceiling at **908.67**, both re-solved here).
+
+**2026-11-30 07:01 ET — 1-premarket-research — RECONCILED, NO CHANGE. Kept short deliberately.**
+0 open satellite blocks (`grep -ci 'status: *open'` → **0**) vs **one** Alpaca row, VOO
+99.046311231 sh @ 706.74 — the §2 core, **§5-exempt, struck from the working list, not cleared.**
+**Ledger and broker agree.** `orders --status all` → **one order in the account's entire history**,
+filled; **nothing non-terminal over the long weekend (§7)**. `clock` `is_open: false` with **both**
+dates on **2026-11-30** and `next_close` **16:00** — the pre-market **full-session** signature, not
+a holiday and not Friday's 13:00 half session.
+
+**§5 STATUS: ABSENT ON ALL FOUR RULES, NOT PASSING — and `sell_rule_status` HAS NO OPERAND.** Step
+4 asks for the distance to the §5.3 hard stop and the §5.4 trailing stop to be recorded here per
+position. **There is no position, no `entry_date`, no `entry_price`, no `timing_window` deadline, no
+`invalidation` string and no `highest_close` field — so there is no field to write to and no
+distance to compute.** ⚠ **This is NOT "the sell rules were checked and cleared."** §5.1–§5.4, the
+§5.4 staleness detector and the `bars` backfill branch remain **unexecuted code**. **No `perplexity`
+call was spent on §5.1** — it needs an invalidation condition to test against and none exists.
+**88th absent seat, 87th absent date.**
+
+**CORE CONTEXT (carried from state, NOT re-pulled — no `bars` call was owed today):** unrealized
+**−$3,527.04 / −5.039%** from the 706.74 entry on the **pre-market** mark of **671.13**. ⚠⚠ **CORE
+IS §5-EXEMPT AND −5.039% IS NOT A §5.3 EVENT**; §2 says core is not sold on news. **DO NOT SELL
+CORE.** Sleeves pre-market: core **68.9%** · satellite **0.0000%** · cash **31.1%** ·
+`core_in_band: true` · `rebalance_needed: false` · `rebalance_delta: 1058.11`. **In band. No §2
+rebalance due 2026-11-30** (65% floor at VOO **562.51**, 75% ceiling at **908.67**, both re-solved
+here, invariant while cash is $30,000 and the share count is unchanged).
