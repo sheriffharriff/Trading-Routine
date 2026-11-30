@@ -41,8 +41,10 @@ open_thesis_ids: none
 - ⚠⚠ **THIS RUN FIRED AT 08:36 ET FOR A 09:35 SLOT AND THE MARKET WAS NOT OPEN.** `clock`
   **08:36:52 ET**, `is_open: **false**`, `next_open` **2026-11-30T09:30:00-05:00**, `next_close`
   **16:00**. ⚠ **Read off the DATES, not the boolean:** both carry **today's** date, which is the
-  **pre-market** signature, **not a holiday and not a closed session.** Today is a normal full
-  6.5-hour session that **did open at 09:30, after this seat exited.**
+  **pre-market** signature, **not a holiday and not a closed session.** Per the broker's own
+  schedule today is a normal full 6.5-hour session, **scheduled to open at 09:30 — after this seat
+  exited.** ⚠ **Scheduled, not observed:** this seat never saw `is_open: true` and does not claim
+  to have.
 - ⚠⚠ **THE PROMPT'S "if the market is closed, log the skip and exit" BRANCH WAS *NOT* TAKEN AS A
   SESSION SKIP.** Carry-forward item 7 (11-24 → 11-30) warned that this routine read literally at
   an early firing **discards a live session.** This seat did not: it established that the session
