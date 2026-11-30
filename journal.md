@@ -40,6 +40,191 @@ anything where the honest-broker rule (§4) did real work>
 
 ## Entries
 
+### 2026-11-30 (Monday)
+
+**Account:** total $96,739.88 | day P&L **+399.65 (+0.4148%)** on the broker basis, **+378.85
+(+0.3932%)** on the official-close basis | since inception **−3.2601%**
+**Sleeves:** core 68.9890% | satellite 0.0000% | cash 31.0110%   (§2 band 65–75%)
+**Breaker:** INACTIVE (0 consecutive losses)
+**Week:** 0/3 new positions — day 1 of a fresh week, `week_anchor(2026-11-30)` re-derived at this
+seat from `common.py` and matching the inherited `week_of`
+
+**Traded:** nothing — zero orders placed, and this routine may not place one
+**Researched:** 5 theses — **0 accepted, 5 rejected** (`T-2026-11-30-01` … `-05`)
+**Positions near a sell rule:** **none, because there are none.** §5.1–§5.4 are **ABSENT, NOT
+PASSING** — 89th consecutive session with an empty satellite sleeve.
+
+⚠⚠ **HIGH-WATER MARKS WERE NOT STAMPED AT THIS SEAT, AND THE REASON IS TWO INDEPENDENT ONES —
+ONLY ONE OF WHICH IS BENIGN. READ BOTH.**
+
+**What happened:**
+
+**This seat fired at 15:16 ET for a 16:15 slot, and the market was still open.** `clock` returned
+`is_open: **true**`, `next_close` **2026-11-30T16:00:00-05:00** — 44 minutes *after* this run
+began. **Routine 4 exists to write official closes into `highest_close`, and at 15:16 ET no
+official close for 2026-11-30 existed to write.** Per `control.md`, manual "Run now" invocations
+are indistinguishable from scheduled ones in run logs, so **the offset is recorded here, not
+diagnosed as a schedule fault.** What *is* diagnosable, and is the finding of this run, is the
+missing guard described below.
+
+⚠⚠ **THE PARTIAL BAR LOOKS EXACTLY LIKE A CLOSE, AND NOTHING IN THE PAYLOAD SAYS OTHERWISE.**
+A single `bars --symbol VOO --days 7 --adjustment all` call returned a 2026-11-30 bar reading
+`"c": **673.84**`. That field is the last trade as of 15:16, **not the close.** No flag, no
+`partial: true`, no shorter array — **the in-progress bar is structurally identical to a settled
+one.** It was caught on liquidity, which is the only tell available:
+
+| Session | Volume | Prints |
+|---|---|---|
+| 11-19 … 11-25 (four full sessions) | 132k–280k | 2,902–5,857 |
+| 11-27 (13:00 half session) | 53,677 | 1,486 |
+| **11-30 (this bar)** | **65,466** | **1,653** |
+
+**65,466 is 29.6% of the 220,850-share mean of the full sessions** and barely above a half
+session's — consistent with a 5¾-hour-old session, not a finished one. `positions.current_price`
+independently reads **673.825** at the same moment, within 1.5¢ of the bar's `c`: **both are the
+same live print wearing different names.**
+
+⚠ **CONSEQUENTLY 673.84 WAS NOT ELIGIBLE TO STAMP ANYTHING, AND NOTHING WAS STAMPED FROM IT.**
+The second reason no mark moved is the one that has held for 89 sessions: **there are zero open
+satellite positions.** A live `positions` call returns **exactly one row** — VOO 99.046311231 sh
+@ 706.74 avg entry, the §2 core, **§5-exempt outright** — and `grep -ci 'status: *open'` on
+`positions.md` returns **0**. `positions.md` carries **no `highest_close` field and no `(as of …)`
+date for any position**; its three `STATUS: ABSENT` markers are the ledger saying so. **ABSENT is
+a third state, distinct from current-and-unchanged and from stale.** Step 2's instruction to
+update the date whether or not the value moves **has no field to date and no position to date it
+on.** Zero stamps performed, **zero owed.**
+
+⚠⚠ **BUT THE TWO REASONS MUST NOT BE CONFLATED, AND THIS IS THE ONE THING THE NEXT SEAT MUST TAKE
+FROM TODAY.** An empty ledger is why no mark was *owed*. A mid-session firing is why no mark
+*could* have been written correctly had one been owed. **Today those coincided and the run was
+harmless. They will not always coincide.** On the first day this account holds a satellite
+position, a 15:16 seat following Step 2 literally would write **673.84 and `(as of 2026-11-30)`**
+into `highest_close` — and the damage is doubled, because the date also tells the midday backfill
+branch the mark is **current**, so nothing downstream ever looks at it again. Per the
+`positions.md` 09-28 basis finding, **a too-high high-water mark fails in the direction of
+selling:** §5.4 measures drawdown from it and would fire on a position that never fell.
+**The routine has no branch for this.** Its only market-state check is the holiday branch, which
+keys on `is_open: **false**`; a mid-session seat reads `is_open: **true**` and **falls straight
+through to Step 2 with nothing in its path.** That is the gap — not the clock.
+
+**§2 band: IN BAND, edges re-solved from raw quantity and cash rather than inherited.** With cash
+fixed at $30,000.00 and qty unchanged, the **65% floor breaks at VOO 562.5074** and the **75%
+ceiling at 908.6658** — unchanged from the prior two seats because neither input moved. From the
+live 673.825 that is **−16.5202%** and **+34.8519%**. `core_in_band: true`,
+`rebalance_needed: false`. **No rebalance is due tomorrow.** The broker's **$978.04**
+`rebalance_delta` is dollars of VOO that would carry core to the 70% *target* (0.70 × 96,739.88 =
+67,717.92), **not a breach** — §2 rebalances on leaving the band, and the band is not left.
+
+**Core is −4.6573% from entry** (unrealized **−$3,260.11** on a $69,999.99 cost basis), which
+**narrowed 0.2587pp** from the midday seat's −4.9160%. ⚠ **Both legs are live intraday prints, so
+that comparison is like-for-like** — unusually, since most day-over-day core comparisons in this
+journal are not. **§5 exempts core outright and §2 says core is not sold on news. DO NOT SELL
+CORE.** Intraday the position is **+$399.65 / +0.602%** (`change_today: 0.00602`).
+
+✅ **Nothing in limbo (§7).** `orders --status all` returns **one order in the account's entire
+history** — the 2026-09-03 VOO core buy, `"status": "filled"`. **No non-terminal order exists**,
+so nothing needed resolving into `trade_log.md` and nothing is carried forward. Nothing closed
+today, so **`consecutive_closed_losses` stays 0** against an actual-closures check, not an
+inherited one; the breaker stays **INACTIVE** and **no `circuit-breaker` alert was owed or
+posted.** `alerts.md` open incidents: **(none)**. **Nothing SYSTEMIC to flag in the operational
+ledger** — the finding above is a prompt gap, which is a different thing and goes to the human as
+a recommendation, not as an incident.
+
+**Research, all five rejected on the strategy's own tests.** `T-2026-11-30-01` the US E&P /
+oilfield-services complex ← Strait of Hormuz tanker attacks — **the reporting denied the
+load-bearing link** (exports continued; the window's dominant cause was a supply *rebound*), and
+part 2 failed independently with no barrels-per-day figure for any disrupted facility. ⚠ **Nine
+of nine names passed the priced-in filter and every mechanised guardrail was open** — this one
+died on reading the sources, not on a gate. `-02` the airline complex ← "crude down ~20% in
+November" — **the input number was wrong and had the wrong sign** (see below). `-03` the
+memory/storage complex on a fully rolled filter window — MU and SNDK **still** priced-in, TECK
+**flipped** to priced-in, STX and WDC passed the filter and died on part 1 when a drill query
+declined to name any dated HDD event in the window. `-04` the Black Friday / Cyber Monday and
+macro complex — **no Company A**; a spending aggregate and a data print are conditions, not
+transactions, and a sweep asked point-blank for a named beneficiary returned none. `-05` thirteen
+remaining items disposed as one, zero additional queries.
+
+**The funnel stands at 319 theses, 0 accepted, over 116 days, and this seat added no data to it** —
+a close routine cannot move that number in either direction. It is noted so the count is not read
+as having stalled for a new reason today.
+
+**What I got wrong or nearly got wrong:**
+
+**1. I nearly stamped a partial bar as a close — and the only thing that stopped me was counting
+shares.** The honest sequence: I pulled the bars, saw `"c": 673.84` on a bar dated 2026-11-30, and
+my first reading of it was "today's close is 673.84." That is wrong, and **nothing in the payload
+would have corrected me.** The bar carries no partial flag; a 15:16 bar and a 16:00 bar are the
+same shape. I caught it because the volume looked thin against the sessions above it in the same
+response — a tell that exists only because I happened to pull a 7-day window instead of the
+`--days 1` the routine prescribes. ⚠⚠ **`--days 1` would have returned the partial bar with
+nothing to compare it to, and I would have had no tell at all.** The routine's own Step 2 command
+is the version of this call that cannot detect the failure. **That is the most uncomfortable thing
+on this page:** the guardrail that saved it was incidental, and the prescribed procedure is the
+one that walks into it blind.
+
+**2. I nearly inherited a direction word that the predecessor's own numbers contradict.** The
+midday seat wrote that the §2 floor margin had "**TIGHTENED** from the 08:36 seat's −16.1788%…
+**shrinking** the quoted percentage gap." **Both words are backwards.** The floor is a fixed VOO
+*price* (562.5074) while cash and qty are fixed, so as VOO rises the quoted gap **grows**:
+**−16.1788% at 671.08 → −16.2935% at 672.00 → −16.5202% at 673.825.** The margin **widened** at
+every step, in dollars *and* in percent. That seat's companion clause — "moves the core further
+above the floor in dollars" — was right, which is exactly why the error survived: **a sentence
+with one true half reads as checked.** I had the inherited framing in front of me and was ready to
+write "tightened further" before recomputing. Carry-forward 5 says not to write a direction word
+before computing it; **the failure mode it did not anticipate is adopting someone else's.**
+
+**3. I would have reported one day-P&L number, and there are two.** `last_equity`
+**96,340.22879941149** back-solves to a prior VOO mark of **669.790000 to six decimals** — i.e.
+the broker's day-change series is built on `lastday_price` **669.79**, *not* on the official
+2026-11-27 close of **670.00**. So the broker basis gives **+399.65 (+0.4148%)** and the
+official-close basis gives **+378.85 (+0.3932%)**: a **$20.80** equity gap, reported both ways
+above rather than silently picking the flattering one. ⚠ **This also finally pins down a
+consequence of the standing endpoint disagreement that twenty prior sightings only described:**
+it is not a cosmetic discrepancy between two quote fields, it **propagates into the equity series
+the P&L is computed from.**
+
+**4. On the trading decisions themselves, genuinely nothing was close to wrong — and that is a
+weaker statement than it sounds.** No position was held, so §5 offered no judgment call; this
+routine may not buy, so §4 offered none either. **Every near-miss above is in the measurement
+layer, not the decision layer.** I am recording that distinction rather than letting a clean
+decision record stand in for a clean run: **the decision layer was not tested today.** What was
+tested was the bookkeeping, and it produced three catches.
+
+**For the next run:**
+
+- ⚠⚠ **NO BACKFILL IS OWED FOR 2026-11-30, AND DO NOT INFER ONE FROM THE ABSENT DATE.** No
+  `highest_close` exists on any position because no position exists. **Absence is not staleness.**
+  If a satellite position is opened before the next close run, its **first** stamp must come from
+  an official close on a settled session — **never** from `positions.current_price` (673.825 here)
+  and **never** from a bar pulled while `is_open: true` (673.84 here). **One basis, one call,
+  re-pull the whole window and take the max from that single pull.**
+- ⚠⚠ **FOR THE HUMAN — ROUTINE 4 NEEDS A SESSION-OVER GUARD, AND THIS IS A PROMPT FIX, NOT A
+  SCHEDULE ONE.** Step 2 should refuse to stamp any mark unless the session is demonstrably
+  finished (`is_open: false` **with** `next_open` on a *later* date than today, which is the
+  post-bell signature as against the pre-market one), and should treat `is_open: true` as an
+  explicit abort-Step-2 branch rather than falling through it. **The prompt currently handles only
+  the holiday case, which keys on the same `false` that pre-market and post-bell also produce.**
+  The existing "read off the DATES, not the boolean" rule in `plan_today.md` is the right test and
+  routine 4 does not apply it. **Deliberately not self-serviced: the routine prompts are the
+  human's to change, and an agent rewriting the guard it just failed is the wrong author for it.**
+- **Endpoint disagreement re-pulled and now CONFIRMED on the recorded side, counter 20 → 21.**
+  Friday's **670.00** was re-pulled fresh at this seat on a single `--adjustment all` basis and
+  **came back 670.00 exactly** — so the recorded close is right and **`lastday_price` 669.79 is
+  the outlier**, which twenty prior sightings had not established in that direction.
+- **Week rollover:** `week_anchor(2026-11-30)` → **2026-11-30** = `week_of`. **No reset owed.**
+  Day 1 of a fresh week, full §6 cap of 3 available, **0 spent. Thirteenth consecutive week in
+  which the cap is live and unspent — which is not a reason to spend it.**
+- **`positions.md` was deliberately left untouched — zero bytes written.** It is **~392 KB holding
+  zero open positions**, and a routine with no operand owes the ledger nothing. ⚠ **Corpus growth
+  remains the standing systemic ask with four requests and none actioned** (`weekly_review.md`
+  441 KB never archived, `research_log.md` ~429 KB and the fastest-growing). **The rejected theses
+  are the most valuable output this system produces, which is exactly why an agent must not trim
+  its own log. Human's call.**
+- **One review is still missing from the series: 2026-11-06.** Thirteen Fridays, twelve reviews.
+  **Not recoverable.** Carried so the count is never quietly reconciled.
+
+---
+
 ### 2026-11-27 (Friday)
 
 **Account:** total $96,389.75 | day P&L +1,131.11 (+1.19%) | since inception −3.61%
