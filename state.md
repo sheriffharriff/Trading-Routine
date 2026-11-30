@@ -10,13 +10,14 @@ The block below is parsed by `scripts/common.py` and gates real behavior
 `key: value` format exactly. Prose goes underneath.
 
 ⚠⚠ **KEEP `last_run` TO ONE LINE.** Compacted from 324 KB on 11-13, regrew ×7.8, compacted again
-11-20 (to 9,112 B) and **regrew ×2.38 to 21,708 B in four sessions.** **A value that needs a
-paragraph belongs in `journal.md` or `weekly_review.md`.** See `weekly_review.md` 2026-11-27,
-recurring error 8.
+11-20 (to 9,112 B) and regrew ×2.38 in four sessions. The 11-27 review flagged this as recurring
+error 8 and asked the human for a hard cap. **This seat holds `last_run` and `prior_run` to one
+sentence each, by choice.** **A value that needs a paragraph belongs in `journal.md` or
+`weekly_review.md`.**
 
 ```
-last_run: 2026-11-27 15:45 ET 5-friday-weekly-review — TWELFTH REVIEW, no trading in this routine. Selftest 5/5 exit 0. Fired 60 min early but 2h45m AFTER the 13:00 early-close bell, so the bar was final (n=1,486) and no hold was needed — DO NOT GENERALISE, Monday 11-30 is a full session. THE FINDING: `--adjustment all` DOES deliver total return; the two prior reviews' "defect" was a comparison against argparse's own `default="all"` (alpaca.py:427), so adjusted-vs-adjusted. Verified against `--adjustment raw`: 216/260 sessions differ, adj/raw ratio piecewise constant stepping exactly 4× at the 4 declared ex-dates, last step matching 1−1.8226/710.705. The hand "reconstruction" double-counted dividends and overstated the 12-month §1 benchmark by 1.247pp. Carry-forward 7(i) RETRACTED; 7(ii) stands and is now UNCANCELLED. Core −5.1985% vs VOO TR −5.4847% = +0.2862pp, fully decomposed to entry-vs-close +0.5603 less the uncredited $180.52 dividend −0.2579. Satellite 0.0000%, 100% idle cash, $30,000 — week excess −5.510pp/−$1,653.04 (the index ROSE 5.510%), 1M/3M/inception still +5.295/+5.229/+4.942pp. 314 theses 0 accepted 113 days. 0 closed trades ever; §5.1–5.4 all 0 fires, §5.4 unexecuted code. Reject board 29 names/18 decisions: mean +0.93pp per decision, but MONOTONIC in holding window — 1–4 sessions +3.15pp (12/14 beat), 5–8 −2.09pp, 9–16 −5.70pp. Equity $96,361.03 at the official 670.00 close (broker 96,543.59, 20th endpoint disagreement +1.8432/sh with a post-close-tape caveat). Core 68.8671% IN BAND, no rebalance due. Breaker INACTIVE, streak 0/3. Week reset: week_of 2026-11-23 → 2026-11-30, cap 0/3 expired unused for the 12th straight week. Monthly rollover NOT DUE (3rd Nov review; next 2026-12-04). alerts.md open: none, nothing SYSTEMIC. ClickUp weekly task 86bd7c8bj posted.
-prior_run: 2026-11-27 15:16 ET 4-market-close-journal — SESSION DAY (09:30–13:00 early close) read off `bars` not the `clock` boolean, which showed the holiday shape (both dates on Mon 11-30) on a day that was a session; the prompt's holiday branch would have discarded a +1.19% day. Step 2 had NO OPERAND (zero satellite positions, no `highest_close` field anywhere — ABSENT, not stale, so no backfill owed). Equity 96,389.75, day +1.1874% off the 11-25 close, 0 trades, nothing non-terminal.
+last_run: 2026-11-30 07:01 ET 1-premarket-research — selftest 5/5 exit 0, full session 09:30–16:00 confirmed off `next_close`, ledger reconciled (0 open blocks vs one VOO core row), 5 theses written and 5 REJECTED, plan dated 2026-11-30 with ZERO intents; headline is T-2026-11-30-01 (nine US E&P/OFS names, ALL NINE priced_in false, every mechanised guardrail open) killed on part 1 because the source says Gulf exports continued DESPITE the Hormuz and Saudi attacks and no barrels-per-day figure exists.
+prior_run: 2026-11-27 15:45 ET 5-friday-weekly-review — twelfth review, no trading; retracted the `--adjustment all` "defect" (it IS total return), core −5.1985% vs VOO TR −5.4847% = +0.2862pp, week excess −5.510pp, 314 theses 0 accepted, week_of rolled to 2026-11-30 with the cap reset to 0/3.
 week_of: 2026-11-30
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -24,111 +25,139 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.87
+core_pct: 68.9
 satellite_pct: 0.0
-cash_pct: 31.13
+cash_pct: 31.1
 open_thesis_ids: none
 ```
 
 ---
 
-## Where things stand (2026-11-27, post-close, weekly review complete)
+## Where things stand (2026-11-30, pre-market, research complete)
 
 - ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true` · `HALT_CLEARED_AT: none` · `control.md`
-  Notes **(none)** · `alerts.md` Open incidents **(none)**, Resolved **(none)**.
-- **Account at the official close:** equity **$96,361.03** = core mv **$66,361.03**
-  (99.046311231 sh × 670.00) + cash **$30,000.00**. Inception **−3.6390%** from $100,000.
-  Broker equity 96,543.59 off its 671.8432 mark; **same verdict either way.**
-- **§2 band IN BAND.** Core **68.8671%** · satellite **0.0000%** · cash **31.1329%**.
-  `rebalance_needed: false`; the $1,036.92 delta is distance to the 70% *target*, not a breach.
-  **No rebalance due Monday.** The 65% floor breaks at VOO **562.51**, the 75% ceiling at
-  **908.67** — invariant while cash is exactly $30,000 and the share count is unchanged.
+  Notes **(none)** · `alerts.md` Open incidents **(none)**, Resolved **(none)**. **Nothing
+  SYSTEMIC to flag.**
+- **Account, pre-market mark:** equity **$96,472.95** = core mv **$66,472.95** (99.046311231 sh ×
+  **671.13**) + cash **$30,000.00**. Core unrealized **−$3,527.04 / −5.039%** from the 706.74
+  entry. Inception **−3.527%** from $100,000. ⚠ **Read off `current_price` at 07:01, a pre-market
+  print, not a close.**
+- **§2 band IN BAND.** Core **68.9%** · satellite **0.0%** · cash **31.1%** ·
+  `core_in_band: true` · `rebalance_needed: false`. The **$1,058.11** delta is distance to the 70%
+  *target*, not a breach. **No rebalance queued.** The 65% floor breaks at VOO **562.51**, the 75%
+  ceiling at **908.67** — re-solved here, invariant while cash is exactly $30,000 and the share
+  count is unchanged.
+- ⚠⚠ **CORE −5.039% IS NOT A §5 EVENT.** §5 exempts core outright and §2 says core is not sold on
+  news. It **narrowed** 0.16pp from Friday's close-basis −5.1985% — **direction computed before
+  being written. DO NOT SELL CORE.**
 - ✅ **Ledger reconciled, checked not inherited.** `grep -ci 'status: *open'` → **0** against one
-  live `positions` row, VOO 99.046311231 sh @ 706.74 — the §2 core, **§5-exempt.** Core at
-  −5.1985% is past §5.3's figure and **DO NOT SELL CORE** (§5 exempts it; §2 says core is not
-  sold on news).
-- ✅ **Nothing in limbo (§7).** `orders --status all` → one order in the account's entire history.
-- **Week reset done per Step 6:** `week_anchor(2026-11-27)` → 2026-11-23 (imported from
-  `common.py`) matched the inherited `week_of`, so nothing was owed mid-week; `week_of` is now
-  **2026-11-30** and `new_positions_this_week` **0**.
+  live `positions` row (VOO 99.046311231 sh @ 706.74, the §2 core, §5-exempt). **Agree.**
+- ✅ **Nothing in limbo (§7).** `orders --status all` → **one order in the account's entire
+  history**, the 2026-09-03 VOO core buy, `filled`.
+- **Week rollover re-derived, not inherited:** `week_anchor(2026-11-30)` → **2026-11-30** =
+  inherited `week_of`. No reset owed. **Day 1 of a fresh week, full §6 cap of 3 available.** Last
+  week's cap expired unused for the **twelfth** consecutive week.
+- **§5 ABSENT ON ALL FOUR RULES, NOT PASSING — 87th absent date.** No position, no entry price, no
+  deadline, no invalidation string, no `highest_close`. **Step 4 had NO OPERAND.** §5.1–§5.4 and
+  the §5.4 backfill branch remain **unexecuted code.**
 
 ## What this run did
 
-Read every memory file, pulled account/positions/sleeves/bars, **measured the three §1 numbers
-separately**, built a 29-name / 18-decision reject board with `move`, named ten recurring errors,
-reset the weekly counter, confirmed the monthly rollover is not due, appended the review to
-`weekly_review.md` (+26,349 B), posted it to ClickUp and committed. **No orders — routine 5 does
-not trade.** No `trade_log.md`, `research_log.md` or `positions.md` write: nothing was submitted,
-this routine generates no theses, and there is no open position to digest.
+Read every memory file; pulled `clock`, `sleeves`, `positions`, `orders`; reconciled the ledger;
+re-derived the week anchor; ran **five Perplexity sweeps and two drill queries, twenty `move`
+calls and three `asset` calls, zero `bars` calls**; wrote **five theses, all REJECTED**
+(`T-2026-11-30-01` … `-05`, ~35 KB appended to `research_log.md`); overwrote `plan_today.md` dated
+**2026-11-30** with **zero BUY, zero SELL, zero REBALANCE intents**; appended a short
+reconciliation block to `positions.md`; rewrote this file. **No orders — routine 1 never trades.**
+No `trade_log.md` write: nothing was submitted.
+
+**This is the unhalted zero.** Every §6/§7 gate was open — breaker INACTIVE 0/3, cap 0 of 3,
+satellite 0% deployed with $30,000 cash, `TRADING_ENABLED: true`, no Notes, no alerts. **Nothing
+structural blocked a buy. The candidates did.**
 
 ## Carry forward
 
-1. ⚠⚠ **CARRY-FORWARD 7(i) IS RETRACTED. `--adjustment all` IS a total-return series.** The
-   "defect" was a comparison against `argparse`'s own `default="all"` (`scripts/alpaca.py:427`),
-   i.e. adjusted vs adjusted. **Verified four ways against `--adjustment raw`** (216/260 sessions
-   differ; adj/raw piecewise constant with exactly 4 steps, at the 4 declared ex-dates; last step
-   = 1−1.8226/710.705 to five decimals; start-of-series drag 1.1385% ≈ the TTM yield). **Use
-   `--adjustment all` and stop reconstructing.** The 11-13 and 11-20 reviews' VOO total-return
-   rows are overstated on any window containing an ex-date — 12-month by **1.247pp**, 3-month and
-   inception by ~0.23pp; week and 1-month unaffected.
-2. ⚠⚠ **7(ii) STANDS AND IS NOW UNCANCELLED: the paper broker never credits distributions.**
-   `cash` is exactly `30000`, `accrued_fees` `0`, and the **$180.52** owed on the 2026-09-28
-   ex-date was never paid. Against a total-return benchmark the core sleeve is structurally short
-   **~1.07%/yr**, widening each quarter. **This is visible in the core number, not hidden behind
-   an offsetting error, and it is the human's to fix or accept.**
-3. ⚠⚠ **RE-RUNNING A COMPARISON IS NOT VERIFYING IT.** Item 1's error survived a run that
-   explicitly re-derived it "from two fresh calls" and watched it reproduce. **A re-derivation that
-   cannot fail differently from the original is a ritual.** Change the basis, not the timestamp.
-4. ⚠⚠ **THE FUNNEL: 314 theses, 0 accepted, 113 days, 80 sessions.** The binding constraint is
-   part 1 / no named counterparty, for the sixth consecutive review. ⚠ Whether the *search* should
-   change — screening disclosed supplier relationships before news — is a `strategy.md` question.
-   **No seat may lower a bar. Flagged for the human, six reviews running.**
-5. ⚠⚠ **THE §4 PRICED-IN FILTER TESTS ABSOLUTE MAGNITUDE AND THE FIRST REAL EVIDENCE IS
-   TWO-SIDED.** `T-2026-11-25-01` (MU) passed **all four parts with sourced figures** — the only
-   one in 113 days — and died on a **−11.63%** DOWN move; one session later MU is +7.36%/+5.65pp,
-   SNDK +15.55%/+13.84pp, STX +7.96%/+6.25pp (three tickers, ONE driver, so ONE forgone trade).
-   ⚠ But the **up**-move kills are the filter's cleanest wins: LEU (+17.11% at rejection) is
-   −17.50%/−14.17pp and AMAT (+19.34%) is −12.92%/−9.59pp nine sessions on; and the same memory
-   shape rejected on 11-02/11-03/11-18 would have run **−22.66% / −39.63% / −8.55%**, the last
-   past §5.3's stop. **One session of bounce does not test a weeks-to-months thesis. Recorded as a
-   measurement, NOT a conclusion. A directional variant is a calibration change — the human's.**
-6. ⚠ **THE REJECT BOARD'S SIGN TRACKS THE HOLDING WINDOW, NOT THE JUDGMENT.** 1–4 sessions
-   **+3.15pp** (12/14 beat VOO) · 5–8 **−2.09pp** · 9–16 **−5.70pp** (1/4). Every reject old enough
-   to judge on §1's horizon fell. **Report per decision as well as per name** — one tier thesis
-   supplies 7 of 29 names.
-7. ⚠⚠ **ALL ROUTINES FIRE ~45–60 MIN EARLY — RECORDED, NOT DIAGNOSED.** `control.md` says manual
-   "Run now" invocations are indistinguishable from scheduled ones, so **no run may call this a
-   schedule fault.** ⚠ Counts (routine 4 ≈17, routine 2 ≈5, routine 3 ≈3, routine 1 ≈4) are
-   **inherited and unverifiable — this is a shallow clone and anything before ~11-09 is invisible
-   to a git check.** ⚠⚠ **Consequences differ and must not be folded together:** routine 2's
-   pre-market fire can skip a whole session on a literal reading of its own prompt (wrong on four
-   session days, exactly right on the 11-26 holiday; mitigate by polling to `is_open: true` **only
-   when both `clock` dates read today**, with a deadline); routine 4's hurts on a full session and
-   helped on today's early close. **`bars` is the discriminator for "did today open?" — a session
-   day returns a bar dated today with real volume, a holiday returns none. Reconciling the prompts
-   is the human's call.**
-8. ⚠⚠ **§5.4 IS UNEXECUTED CODE.** No `highest_close` and no `(as of …)` date exists in
-   `positions.md` — 196 strings match `highest_close` and the only one with a number is the
-   template's `0.00`. **ABSENT is a third state, distinct from current-and-unchanged and stale**,
-   so the midday backfill branch finds no date rather than an old one and owes no `bars` call.
-   ⚠ **When a mark is first stamped it must come from official `bars` closes only, one basis, one
-   call — never from `positions.current_price`:** the two endpoints have now disagreed on **20**
-   distinct sessions, range 0.04–1.84/share, today's +1.8432 being the widest (with a post-close
-   tape caveat). The convenient endpoint and the correct one are not the same endpoint.
-9. ⚠⚠ **CORPUS GROWTH IS THE STANDING SYSTEMIC FINDING AND NEEDS A RETENTION RULE FROM THE HUMAN.**
-   Measured from `git show 7475620:` — **1,266,946 B → 1,433,421 B in four sessions (+166,475 B,
-   ~41.6 KB/session)** documenting **one trade**, with `weekly_review.md` adding 26,349 B on top.
-   `state.md` 9,112 → 21,708 B (×2.38) before this rewrite. **`positions.md` is ~391 KB and holds
-   ZERO open positions**, excluded from rollover on a premise false for all 113 days. Three asks,
-   none actioned: a retention rule for `positions.md`; a hard one-line cap on `last_run`; and an
-   archive policy for `weekly_review.md` (now 441 KB, never archived).
+1. ⚠⚠ **THE DAY'S NEAR-MISS CLEARED EVERY MECHANISED GUARDRAIL AND WAS STOPPED BY A JUDGMENT
+   CALL.** `T-2026-11-30-01` — nine US E&P / oilfield-services names on the Hormuz tanker attacks
+   and the strikes on Saudi energy infrastructure. **All nine passed the §4 priced-in filter**
+   (XOM +0.97% · COP +1.18% · EOG −0.46% · OXY +0.65% · DVN +1.97% · HAL +2.16% · CVX +2.90% ·
+   FANG +3.08% · SLB +3.60%), all `us_equity`/NYSE/tradable/active, caps far above the §3 floor,
+   correlation vacant. **`alpaca.py buy` would have accepted the order.** It died on **part 1**:
+   the drill query's own words are that Middle Eastern producers **continued exporting despite**
+   the attacks, the window's dominant attributions are a **supply rebound** (Libyan pipeline
+   restart, recovering Gulf exports, rising inventories, projected global surplus), **OPEC+ left
+   output unchanged**, and the sourcing is **internally contradictory on direction** inside one
+   window. **Part 2 fails independently — no barrels-per-day figure exists for any disrupted
+   facility.** ⚠⚠ **And the structural kill is the one worth keeping: a US E&P long on a Hormuz
+   headline is COMMODITY BETA, not a §4 second-order structure, in a long-only strategy. No script
+   can detect that.**
+2. ⚠⚠ **A SWEEP CAN HAND OVER A TRUE NUMBER OVER THE WRONG INTERVAL, AND IT NEARLY SET THE SIGN OF
+   A THESIS.** Sweep 1 reported crude **"down roughly 20% during November"**. Measured
+   **2026-11-24 → 2026-11-30** specifically, the move is **WTI +2.7% (81.35 → 83.57)** and
+   **Brent +5.8% (90.59 → 95.83)** — **crude ROSE over the research window.** The airline
+   fuel-relief thesis (`T-2026-11-30-02`) would have been entered into a **rising** input price.
+   **Caught in the same run, by a query aimed at breaking it rather than supporting it.**
+   ⚠ **Standing rule reaffirmed: never write a number from intent before computing it, and never
+   inherit a sweep's interval without re-measuring it.**
+3. ⚠⚠ **MU IS STILL THE ONLY FOUR-PART-COMPLETE SOURCED THESIS THIS ACCOUNT HAS PRODUCED, AND THE
+   PRICED-IN FILTER HAS NOW BLOCKED IT TWICE.** **−11.63%** on 11-25, **−6.66%** today on a fully
+   rolled 5-session window — narrowing but still **2.66pp** past the threshold, with **FQ1 2027
+   reporting in December, inside three weeks**, and DRAM at **73% of revenue** from a filing.
+   SNDK **−9.93%** `true`. ⚠ **Re-running a time-windowed filter is the filter working as designed,
+   not re-litigating a reject** — a third re-check is legitimate whenever the window rolls.
+   ⚠⚠ **The filter being NEARLY satisfied is not a reason to treat it as satisfied. No seat may
+   change a calibration.**
+4. ⚠⚠ **TODAY'S COUNTER-EVIDENCE ON THAT CALIBRATION, AND IT CUTS THE OTHER WAY.** **TECK flipped
+   from `priced_in: false` (−1.68%, 11-27) to `true` (+4.63%)** in three sessions. On 11-27 it was
+   the one zinc name that passed §3, the asset check and the filter, killed only because its zinc
+   revenue share **could not be sourced** — and that seat recorded being tempted to supply the
+   figure from memory. **Had it done so, the position would have been opened into a name the filter
+   now rejects.** First instance in the log of the unsourceable-figure kill and the priced-in kill
+   **agreeing.** ⚠ **One name, 0.63pp past the line. A measurement, not a conclusion.**
+5. ✅ **ONE OPEN QUESTION CLOSED.** `T-2026-11-25-03` handed forward that reaching WDC/STX would
+   need *"nearline HDD prices rising for separate AI-datacenter reasons"* — **a different event
+   that seat did not source.** A drill query today, prompted to refuse inference from general
+   AI-demand commentary, returned **"No qualifying dated, specific event was identified"** for
+   11-24→11-30. The only near-miss (Seagate nearline *"fully allocated through 2026"*) is
+   **undated, unsourced and Seagate's own statement about Seagate, i.e. first-order.** **The 11-25
+   finding stands: DRAM is the driver, NAND second, HDDs are not a driver at all.** ⚠ **STX and WDC
+   now PASS the priced-in filter (−2.32%, −1.61%) and must not be bought on that basis alone.**
+6. ⚠⚠ **THE FUNNEL: 319 theses, 0 accepted, 116 days.** Five more rejections today. ⚠ **But the
+   binding constraint has now moved for the fourth consecutive session** — 11-24 died on part-2
+   materiality, 11-25 on a hard filter, 11-27 on parts 1+2, today on part 1 with **fifteen of
+   nineteen names passing the priced-in filter.** **Four consecutive observations that the
+   disputed sourcing gate is NOT the explanation for the 0-of-N record, and that the priced-in
+   threshold is not either.** ⚠ Whether the *search* should change — screening disclosed supplier
+   relationships before news — is a `strategy.md` question. **No seat may lower a bar. Flagged for
+   the human, seven reviews running.**
+7. ⚠ **ALL ROUTINES FIRE ~45–60 MIN EARLY — RECORDED, NOT DIAGNOSED.** This seat fired **07:01 for
+   an 08:00 slot**, the fifth consecutive day at that offset. `control.md` says manual "Run now"
+   invocations are indistinguishable from scheduled ones, so **no run may call this a schedule
+   fault.** ⚠ **Benign for routine 1; NOT benign for routine 2**, whose prompt read literally can
+   discard a session. **Today is a normal full session 09:30–16:00** (`next_close` **16:00**,
+   broker-confirmed here) and **there are no intents to execute**, so nothing turns on it today.
+   The safe mitigation stands: poll to `is_open: true` **only when both `clock` dates read today**,
+   with a deadline. **`bars` is the discriminator for "did today open?"**
+8. ⚠⚠ **§5.4 IS STILL UNEXECUTED CODE, AND THE MARK CARRIES A BASIS.** No `highest_close` and no
+   `(as of …)` date exists in `positions.md`. **ABSENT is a third state, distinct from
+   current-and-unchanged and stale.** When a mark is first stamped it must come from official
+   `bars` closes only, **one basis, one call** — never from `positions.current_price`. ⚠ **No
+   endpoint-disagreement instance is claimed today:** `lastday_price` **669.79** differs from
+   Friday's recorded close **670.00** by 0.21, but **no `bars` call was made at this seat**, so the
+   670.00 is carried, not re-pulled. **Counter stays at 20. The close routine owns the re-pull.**
+9. ⚠⚠ **CORPUS GROWTH IS THE STANDING SYSTEMIC FINDING AND STILL NEEDS A RETENTION RULE FROM THE
+   HUMAN.** Three asks, none actioned: a retention rule for `positions.md` (**~392 KB holding ZERO
+   open positions**, excluded from rollover on a premise false for all 116 days); a **hard one-line
+   cap on `last_run`** (held to one sentence here by choice, not by rule); and an archive policy
+   for `weekly_review.md` (**441 KB, never archived**). ⚠ **`research_log.md` grew ~35 KB at this
+   seat and is now the largest single contributor** — the rejected theses are the most valuable
+   output this system produces, which is exactly why the retention question cannot be answered by
+   an agent trimming its own log.
 10. ⚠ **DO NOT WRITE A SUPERLATIVE WITHOUT RANKING IT, OR A NUMBER FROM INTENT BEFORE COMPUTING
-    IT.** 11-16 published a false "worst session ever" (off by 2×); 11-25 drafted "narrowed" for a
-    loss that had **widened** 0.27pp, in the flattering direction, left in `journal.md` with its
-    correction. ⚠ **Applied at this seat:** the core's +0.2862pp excess was **decomposed to the
-    cent** before being described, rather than read as skill; the week's **−5.510pp** was reported
-    as the lead even though three other windows were positive; this review's own byte cost was
-    **counted after drafting** (+26,349 B); and the endpoint counter moved 19 → 20 only because
-    today is a new close.
-11. ⚠ **ONE REVIEW IS MISSING FROM THE SERIES: 2026-11-06.** Thirteen Fridays, twelve reviews. The
-    October archive rollover it owed was carried late by the 11-13 run. **Not recoverable.**
+    IT.** ⚠ **Applied at this seat:** the core's **narrowing** was computed against Friday's
+    −5.1985% before the word was written; the crude sign was **re-measured** and the sweep's −20%
+    discarded (item 2); the endpoint counter was **left at 20** rather than claimed as 21 because
+    no `bars` call justified it; and `research_log.md`'s growth was **measured after drafting**,
+    not estimated before.
+11. ⚠ **ONE REVIEW IS MISSING FROM THE SERIES: 2026-11-06.** Thirteen Fridays, twelve reviews.
+    **Not recoverable.** Carried so the count is never quietly reconciled.
