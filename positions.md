@@ -4094,3 +4094,35 @@ CORE.** Sleeves pre-market: core **68.9%** · satellite **0.0000%** · cash **31
 `core_in_band: true` · `rebalance_needed: false` · `rebalance_delta: 1058.11`. **In band. No §2
 rebalance due 2026-11-30** (65% floor at VOO **562.51**, 75% ceiling at **908.67**, both re-solved
 here, invariant while cash is $30,000 and the share count is unchanged).
+
+---
+
+## 2026-11-30 08:36 ET — reconciliation, 2-market-open-execution (no position opened, none closed)
+
+**Open satellite blocks: 0.** `grep -ci 'status: *open'` → **0**, checked at this seat, not
+inherited. Live `positions` returns **one** row: **VOO 99.046311231 sh @ 706.74 avg entry**, the
+§2 core — **§5-exempt on all four rules and not sellable on news.** **Ledger and broker agree; no
+reconciliation was owed.**
+
+**Nothing was executed.** `plan_today.md` dated **2026-11-30** passed the Step 2 staleness gate
+carrying **zero BUY, zero SELL and zero REBALANCE intents**, so Steps 4–7 ran with **no operand**.
+No order was submitted; `orders --status all` still shows **one order in the account's entire
+history** (the 2026-09-03 core buy, `filled`) — **nothing non-terminal exists (§7).**
+
+**Core mark, basis stated:** VOO **671.08** (`positions.current_price` at 08:36 — ⚠ **a PRE-MARKET
+print, not a close**; the market opened at 09:30, after this seat exited). Core value
+**$66,467.998541**, equity **$96,467.998541**, unrealized **−$3,531.99 / −5.0457%**.
+
+⚠⚠ **NO `highest_close` IS STAMPED ANYWHERE IN THIS FILE, AND NONE WAS STAMPED HERE.** With zero
+open satellite positions there is no §5.4 operand. **ABSENT is a third state, distinct from
+current-and-unchanged and from stale.** When the first mark is eventually stamped it must come from
+official `bars` closes only — **one basis, one call** — and never from `positions.current_price`,
+which is what the line above deliberately labels rather than silently reuses.
+
+**§2 band: IN BAND.** Core **68.9016%** · satellite **0.0000%** · cash **31.0984%**. Band edges
+**re-solved at this seat** from the raw share count and the fixed $30,000 cash: the **65% floor
+breaks at VOO 562.5074** (**−16.1788%** from here) and the **75% ceiling at 908.6658**
+(**+35.4035%**). The **$1,059.60** delta is distance to the 70% **target**, **not a breach** — §2
+rebalances on leaving the band, not on missing the target. **No rebalance placed.** ⚠ The plan
+asked for this reading off **live 09:35 equity**; this seat could not take it and says so, but the
+margins above show a post-open re-read could not have changed the action.
