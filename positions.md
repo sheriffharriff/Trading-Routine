@@ -4110,7 +4110,7 @@ No order was submitted; `orders --status all` still shows **one order in the acc
 history** (the 2026-09-03 core buy, `filled`) — **nothing non-terminal exists (§7).**
 
 **Core mark, basis stated:** VOO **671.08** (`positions.current_price` at 08:36 — ⚠ **a PRE-MARKET
-print, not a close**; the market opened at 09:30, after this seat exited). Core value
+print, not a close**; the market was **scheduled** to open at 09:30, after this seat exited — scheduled per `clock`, **not observed** here). Core value
 **$66,467.998541**, equity **$96,467.998541**, unrealized **−$3,531.99 / −5.0457%**.
 
 ⚠⚠ **NO `highest_close` IS STAMPED ANYWHERE IN THIS FILE, AND NONE WAS STAMPED HERE.** With zero
