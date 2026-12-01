@@ -21,205 +21,187 @@ skip is logged. A stale intent is a proposal, not an instruction.
 ET date and **refuses to execute any intent from a plan not dated today**.
 
 ```
-plan_date: 2026-11-30
+plan_date: 2026-12-01
 generated_by: 1-premarket-research
 market_open_today: yes
 ```
 
-Market opens **2026-11-30 at 09:30 ET and closes at 16:00 ET** (`clock` 07:01:51 ET:
-`is_open: false`, `next_open` `2026-11-30T09:30:00-05:00`, `next_close`
-`2026-11-30T16:00:00-05:00`). **NOT a holiday** — closed because it is pre-market, and
+Market opens **2026-12-01 at 09:30 ET and closes at 16:00 ET** (`clock` 07:02:33 ET:
+`is_open: false`, `next_open` `2026-12-01T09:30:00-05:00`, `next_close`
+`2026-12-01T16:00:00-05:00`). **NOT a holiday** — closed because it is pre-market, and
 **both** fields carry **today's** date, which is the pre-market signature.
 ⚠ **Read off the DATES, not the boolean: FALSE has three meanings — holiday, pre-market,
-post-bell — and TRUE has one.**
-
-⚠⚠ **TODAY IS A FULL SESSION, 09:30–16:00. FRIDAY'S EARLY CLOSE DOES NOT CARRY OVER.**
-`next_close` reads **16:00**, broker-confirmed at this seat, not inherited. Friday 11-27 was
-a 13:00 half session and Thursday 11-26 was the holiday; **neither shape applies today.**
-Routine 2 has a normal 6.5-hour session and a normal 09:35 slot. ⚠ **The date-gated poll
-described in Friday's plan is NOT needed today in the emergency sense it was needed then** —
-but if routine 2 fires before 09:30 it will still read `is_open: false` in the **pre-market**
-sense, and **both `clock` dates read 2026-11-30 = today**, so the poll-to-`is_open: true` is
-safe and correct if applied. **There are no intents to execute, so nothing turns on it.**
+post-bell — and TRUE has one.** `next_close` **16:00** confirms a **full 6.5-hour session**;
+routine 2 has a normal 09:35 slot.
 
 **WEEK ROLLOVER — NO RESET DUE, RE-DERIVED AT THIS SEAT, NOT INHERITED.**
-`week_anchor(2026-11-30)` → **2026-11-30** (imported from `common.py`, not hand-computed);
+`week_anchor(2026-12-01)` → **2026-11-30** (imported from `common.py`, not hand-computed);
 inherited `week_of` **2026-11-30**. They match, so `new_positions_this_week` stays **0 of 3**.
-⚠ The Friday review had already rolled the anchor — **this seat re-derived it anyway**, because
-the whole reason the rollover lives in this routine is that it must not depend on the Friday run
-having happened. **Today is day 1 of a fresh week with the full §6 cap of 3 available.**
-⚠ Last week's cap **expired unused for the twelfth consecutive week.** That is not a cost and it
-is not a reason to spend this one.
+⚠ Re-derived anyway, because the whole reason the rollover lives in this routine is that it must
+not depend on the Friday run having happened. **Today is day 2 of the week with the full §6 cap
+of 3 still available.**
 
 **Selftest 5/5, exit 0.** `trading_enabled: true`, LIVE against the paper account.
 
-⚠ **This seat fired ~07:01 for an 08:00 slot (~59 min early)** — the same offset recorded on
-11-24, 11-25, 11-26 and 11-27. Per `control.md`, manual "Run now" invocations are
+⚠ **This seat fired ~07:02 for an 08:00 slot (~58 min early)** — the same offset recorded on
+11-24, 11-25, 11-26, 11-27 and 11-30. Per `control.md`, manual "Run now" invocations are
 indistinguishable from scheduled ones in run logs, so this is **recorded, not diagnosed as a
-schedule fault.** **Benign for this routine** — routine 1 places no orders, and the only cost is
-that the research window starts an hour earlier.
+schedule fault.** **Benign for this routine** — routine 1 places no orders; the only cost is that
+the research window starts an hour earlier.
 
 ---
 
-## Gate state — every §6 / §7 gate open, and no BUY intent written anyway
+## Gates — all open, and nothing was bought anyway
 
-| Gate | Reading | Blocks a buy? |
+| Gate | State | Blocks a buy? |
 |---|---|---|
-| §6 circuit breaker | **INACTIVE**, `consecutive_closed_losses` **0 of 3**, `halt_triggered_at: none` | No |
-| §6 weekly cap | **0 of 3** new positions this week (fresh week, day 1) | No |
-| §2 satellite sleeve | **0.00% deployed**, **$30,000.00** cash available | No |
-| §6 position size cap | 5% of $96,472.95 = **$4,823.65** headroom per position | No |
-| `control.md` `TRADING_ENABLED` | **true** | No |
-| `control.md` `HALT_CLEARED_AT` | **none** — and none is needed, the breaker is inactive | No |
-| `control.md` Notes | **(none)** | No |
-| `alerts.md` open incidents | **(none)** — nothing SYSTEMIC to flag | No |
+| `TRADING_ENABLED` | **true** | no |
+| Circuit breaker (§6) | **INACTIVE**, `consecutive_closed_losses: 0` of 3, `halt_triggered_at: none` | no |
+| `HALT_CLEARED_AT` | `none` — and **none is needed**, there is no halt to clear | no |
+| Weekly cap (§6) | **0 of 3 used** | no |
+| Satellite deployment (§2) | **0.00%**, **$30,000.00 cash uncommitted** | no |
+| `control.md` Notes | **(none)** | no |
+| `alerts.md` | **no open incidents, nothing SYSTEMIC** | no |
 
-⚠⚠ **THIS IS THE UNHALTED ZERO, AND THE DISTINCTION IS THE WHOLE POINT.** Nothing structural
-prevented a position today. **Five theses were written and five were rejected on §3 and §4's own
-tests.** A plan that is empty because the breaker is active and a plan that is empty because
-nothing qualified are different facts about the system, and only one of them is a successful run.
-**This is the second kind.**
-
-⚠⚠ **AND TODAY THE MECHANISED GUARDRAILS WERE NOT WHAT STOPPED THE TRADE — READ THIS BEFORE
-TRUSTING THE EXIT CODES.** `T-2026-11-30-01` (US E&P on the Hormuz attacks) had **nine of nine
-names pass the §4 priced-in filter**, all `us_equity`, NYSE, tradable, active, with caps that are
-multiples of the §3 floor and a correlation check that is vacant. **`alpaca.py buy` would have
-accepted an order on any of them.** What stopped it was reading the drill query's own sentence —
-*Middle Eastern producers continued exporting **despite** the attacks* — and declining to write a
-magnitude that does not exist in any source. **Fifteen of the nineteen names `move` was run on
-today passed the priced-in filter. The filter did not do the killing. §4's own thesis parts did.**
+⚠⚠ **EVERY STRUCTURAL GATE WAS OPEN. THE CANDIDATES DID THE REJECTING, NOT THE RULES.**
+This is the thirteenth consecutive week in which the §6 cap is live and unspent. ⚠ **That is
+not a cost and it is not a reason to spend it.**
 
 ---
 
-## Account snapshot (pre-market mark — said once, not repeated per section)
+## §2 sleeve check — IN BAND, NO REBALANCE
 
-- Equity **$96,472.95** · core **VOO** 99.046311231 sh @ 706.74 entry · market value
-  **$66,472.95** · unrealized **−$3,527.04 / −5.039%** · cash **$30,000.00**.
-- Sleeves: **core 68.9% · satellite 0.00% · cash 31.1%** · `core_in_band: true` ·
-  `rebalance_needed: false` · `rebalance_delta: 1058.11` · `core_target_value: 67531.06`.
-- ⚠ **These are read off `current_price` 671.13 at 07:01 — a PRE-MARKET PRINT, not a close**
-  (**+0.20%** on `lastday_price` 669.79, matching the broker's own `change_today: 0.002`). They
-  will move before the bell. **The §2 band verdict is robust to that:** the 65% floor breaks at
-  VOO **562.51** and the 75% ceiling at **908.67** — **re-solved at this seat, not copied**
-  (19500 = 0.35 × 99.046311231 × P; 22500 = 0.25 × 99.046311231 × P). ⚠ These two prices are
-  **invariant while cash is exactly $30,000 and the share count is unchanged**, which is why they
-  reproduce Friday's figures exactly — **that is arithmetic, not a copied value.** The floor sits
-  a further **−16.19%** below the pre-market mark.
-- ⚠⚠ **CORE −5.039% IS NOT A §5 EVENT, AND IT HAS NARROWED.** Against **−5.1985%** at Friday's
-  official 670.00 close it has narrowed **0.16pp**; against **−5.404%** on Friday pre-market,
-  **0.37pp**. ⚠ **Direction computed before being written, per the standing rule about
-  intent-written numbers.** Either way: **§5 exempts core outright and §2 says core is not sold on
-  news. There is no hard stop and no trailing stop on core. DO NOT SELL CORE.**
-- ⚠ **ENDPOINT DISAGREEMENT — NO NEW INSTANCE CLAIMED TODAY.** `lastday_price` **669.79** against
-  Friday's official `bars` close of **670.00** differs by **0.21**, which *looks* like a 21st
-  instance — ⚠ **but no `bars` call was made at this seat today**, so the 670.00 is **carried from
-  Friday's state, not re-pulled on one basis.** The standing rule is that a mark carries a basis,
-  not just a number. **Recorded as unverified at this seat; the close routine owns the re-pull.**
+`alpaca.py sleeves` at 07:02 ET:
 
----
+- **core (VOO): 69.09%** — inside the 65–75% band
+- **satellite: 0.00%**, count **0**
+- **cash: 30.91%**
+- `core_in_band: **true**` · `rebalance_needed: **false**`
 
-## Ledger reconciliation (Step 1) — AGREES, CHECKED NOT INHERITED
+Equity **$97,067.23** = core **$67,067.228724** (99.046311231 sh × **677.13**) + cash
+**$30,000.00**. ⚠ **677.13 is `positions.current_price` read pre-market at 07:02 — a PRE-MARKET
+PRINT, NOT A CLOSE**, and **not eligible to stamp a `highest_close`** if one were ever owed.
+The last **official** close is **672.82 (2026-11-30)**, on an `--adjustment all` pull.
 
-`grep -ci 'status: *open'` on `positions.md` → **0** open satellite blocks, against **one** live
-Alpaca row: **VOO 99.046311231 sh @ 706.74**, the §2 core, which `positions.md` deliberately does
-not track because core is §5-exempt. **Ledger and broker agree. There is no disagreement to
-resolve and no research was done on top of a questionable ledger.**
+**The $879.83 `rebalance_delta` is dollars of VOO to the 70% TARGET (0.70 × 97,067.23 =
+67,947.06) — NOT a breach.** ⚠ **DO NOT READ IT AS ONE.** With cash and qty unchanged the **65%
+floor breaks at VOO 562.5074** and the **75% ceiling at 908.6658** — unchanged from the 11-30
+seats because neither input moved — which from 677.13 is **−16.9240%** and **+34.2089%**.
 
-`orders --status all` returns **exactly one order in the account's entire history** (the
-2026-09-03 VOO core buy, `filled`). **Nothing non-terminal survived the long weekend (§7).**
+⚠ **Floor margin WIDENED again, computed not inherited:** −16.5202% at 673.825 (11-30 midday) →
+**−16.9240%** at 677.13. The floor is a fixed VOO *price* while cash and qty are fixed, so as VOO
+rises the gap **grows**. The 11-30 close seat corrected an inherited "tightened/shrinking" here;
+**the direction was recomputed at this seat rather than carried over.**
+
+**NO REBALANCE INTENT IS QUEUED.**
 
 ---
 
-## SELL intents
+## §5 review of open positions — NO OPERAND
 
-**NONE. There is no satellite position to sell, and core is not sellable on news.**
+`grep -ci 'status: *open'` on `positions.md` → **0**. `alpaca.py positions` returns **exactly one
+row** (VOO 99.046311231 sh @ 706.74 avg entry), which is the §2 core and **§5-exempt outright**.
 
-⚠⚠ **§5 IS ABSENT ON ALL FOUR RULES, NOT PASSING — 87th absent date.** Step 4 of this routine asks
-for §5.1 and §5.2 to be evaluated and for the distance to §5.3 and §5.4 to be recorded. **There is
-no position, no `entry_date`, no `entry_price`, no `timing_window` deadline, no `invalidation`
-string and no `highest_close` anywhere in `positions.md`** — so there was nothing to evaluate and
-nothing to measure. **This is NOT "the sell rules were checked and cleared."** §5.1–§5.4, the §5.4
-staleness detector and the `bars` backfill branch all remain **unexecuted code**; the first
-satellite position will be their first live test.
+**LEDGER RECONCILED AND AGREES — no discrepancy between `positions.md` and the broker.**
 
-**No `perplexity` call was spent on §5.1** — it needs an invalidation condition to test against,
-and none exists. ⚠ Not an economy measure: **testing a condition that does not exist would produce
-an answer about nothing.**
+⚠ **§5.1–§5.4 are ABSENT ON ALL FOUR RULES, NOT PASSING.** §5.1 (no invalidation string exists to
+read, so **no `perplexity.py` call was made or owed**), §5.2 (no `timing_window`), §5.3 (no
+`entry_price`), §5.4 (no `highest_close`). **Absence is a third state, distinct from
+current-and-unchanged and from stale, and absent is not a pass.** 90th absent session.
+
+⚠ **NO BACKFILL IS OWED. Do not infer one from a missing `(as of …)` date on a position that does
+not exist.**
+
+**Core is at −4.1900% unrealized (−$2,932.761275 on a $69,999.989999 basis), `change_today`
++0.638%, intraday +$424.908675. §5 exempts core outright and §2 says core is not sold on news.
+DO NOT SELL CORE. This is not a §5 event.**
+
+**NO SELL INTENTS ARE QUEUED.**
 
 ---
 
 ## BUY intents
 
-**NONE. Five theses written, five rejected — `T-2026-11-30-01` through `-05`.**
+**NONE.**
 
-| Thesis | Candidate(s) | Killed by |
+Five theses were written and **all five were rejected**. Full reasoning is in
+`research_log.md` under `T-2026-12-01-01` … `-05`. In brief:
+
+| Thesis | Candidate | Binding constraint |
 |---|---|---|
-| `T-2026-11-30-01` | XOM · CVX · COP · EOG · OXY · FANG · DVN · SLB · HAL | **Part 1** — the source says exports **continued despite** the attacks; the window's dominant cause is a supply **rebound** (Libyan restart, recovering Gulf exports, rising inventories, projected surplus) and OPEC+ left output **unchanged**. **Part 2** independently: no barrels-per-day figure for any disrupted facility. **Nine of nine passed the priced-in filter.** |
-| `T-2026-11-30-02` | DAL · UAL · LUV · AAL (+ DOW · LYB) | **Part 1 — the premise was FALSE over the window.** Sweep 1's "crude −20%" is a **monthly** aggregate; measured 11-24→11-30 the move is **WTI +2.7% / Brent +5.8%**. A fuel-relief thesis entered today is entered into a **rising** input price. Six of six passed the priced-in filter. |
-| `T-2026-11-30-03` | MU · SNDK · STX · WDC · TECK | **Priced-in, re-checked on a rolled window** — MU **−6.66%** `true`, SNDK **−9.93%** `true`, TECK **+4.63%** `true` (flipped from pass). **STX −2.32% and WDC −1.61% now PASS the filter and die on part 1**: a drill query asked point-blank returned **"no qualifying dated, specific event"** for HDD/nearline. |
-| `T-2026-11-30-04` | none — Black Friday / Cyber Monday spend + macro | **Part 1 — no Company A.** Sweep 5 was asked directly for a named second-order beneficiary and returned **"No company-level second-order beneficiary was named"** three times. Mastercard/Adobe/Salesforce are **data providers**, not subjects. |
-| `T-2026-11-30-05` | thirteen items swept | §3 caps and private/foreign issuers (Valneva, AZIO, EnduroSat/Blue Origin, Verde, Next Hydrogen, Uniti, eXoZymes, ProAmpac), part 2 with no disclosed figure, and **two re-serves of objects disposed in the last four sessions** (Pharming, cobalt/DRC). |
+| `-01` | **BKR** ← Cheniere SPL Phase 1 FID (~6.5–7.0 mtpa) | **part 1 — the BKR turbine/compressor award was FIRST DISCLOSED 2026-07-09, 4½ months before the FID.** Parts 2 and 3 fail independently: **no contract value and no recognition period are sourceable.** |
+| `-02` | **BE** / Bloom supply base ← SpaceX 4.3 GW Starbase | **part 1 — there is no transaction.** The "event" is a **TCEQ air-quality permit application filed 2026-11-13**; sources state no signed contract is established. BE is first-order and **+35.85% priced-in**. |
+| `-03` | cobalt complex ← DRC export halt effective 11-30 | **part 2, inherited from `T-2026-11-24-04` and deliberately not re-litigated.** No §3-eligible US name has cobalt >10% of revenue. |
+| `-04` | macro / government-action complex | **part 1 — no Company A.** Tariffs are **proposals not in force**; data prints are conditions; the TSMC leg is **negative-direction** in a long-only strategy. |
+| `-05` | fourteen swept items | **mixed, modally part 2 magnitude.** Two items had the right shape (Verde/Lignetics, onsemi/Nidec) and died on **no disclosed figure**. |
 
-⚠ **`revalidate` lines: NONE, because there is no intent to revalidate.** The field exists so an
-overnight gap cannot carry a stale priced-in reading into execution. **With zero BUY intents there
-is no number for routine 2 to re-check, and routine 2 must not construct one.**
-
-⚠⚠ **ROUTINE 2: DO NOT TRADE OFF THE TABLE ABOVE.** `T-2026-11-30-01`'s nine names and
-`T-2026-11-30-03`'s STX and WDC all pass the §4 priced-in filter **as of 07:01 today**, and the
-entries say so plainly. **A filter pass is not a thesis.** Each was rejected on part 1 in
-`research_log.md`, and §4 requires all four parts written before a buy. **Nothing gets bought that
-was not written here first as an intent — and nothing was.**
+**There is nothing for routine 2 to execute today.** ⚠ **This is a successful run, not an empty
+one** (§4: *"The correct output of most research runs is no trade"*). **Do not reach for a trade
+at 09:35 that this seat declined at 07:02.** No intent exists here to revalidate, and routine 2
+is forbidden to originate one.
 
 ---
 
-## REBALANCE intents
+## ⚠⚠ FOR ROUTINE 2 AND FOR THE HUMAN — THE PRICED-IN FILTER IS CURRENTLY MEASURING A MARKET REBOUND
 
-**NONE. §2 band is satisfied.**
+**This is the finding of the run.** `alpaca.py move --sessions 5` currently anchors its left edge
+on the **2026-11-20 close, which is the lowest VOO close in a month.** VOO ran 671.26 (11-18) →
+658.05 (11-19) → **635.01 (11-20)** on 250,937 shares, then rebounded to **672.82 (11-30)**.
 
-Core **68.9%** against the 65–75% band; `core_in_band: true`, `rebalance_needed: false`. The
-`rebalance_delta` of **$1,058.11** is the distance to the 70% **target**, which §2 does not
-require closing — the rule is to rebalance only when core leaves the band. **No REBALANCE intent
-is queued.** ⚠ Note for routine 2: the band is evaluated off **live** equity at 09:35, not off
-this pre-market print, so re-read `sleeves` before concluding anything — but the floor is a
-further **−16.19%** in VOO from here, so a breach today is not a live risk.
+⚠⚠ **MEASURED FROM THAT ANCHOR, VOO ITSELF READS `move_pct: 5.95, priced_in: true`. THE INDEX IS
+FLAGGED AS LATE.** Every name inherits it:
+
+| Name | `move_pct` | `priced_in` | vs VOO +5.95% |
+|---|---|---|---|
+| BKR | +6.75% | true | **+0.80pp** |
+| LNG | +5.53% | true | −0.42pp |
+| CQP | +5.67% | true | −0.28pp |
+| KMI | +5.23% | true | −0.72pp |
+| WMB | +5.18% | true | −0.77pp |
+| OKE | +4.20% | true | −1.75pp |
+| TRGP | +4.21% | true | −1.74pp |
+| ET | +3.17% | **false** | −2.78pp |
+| FTI | +3.73% | **false** | −2.22pp |
+
+**Six of the seven rejected names moved LESS than the index and were still flagged late.** §4's
+stated purpose is *"moved more than 4% over the last five sessions **on this news**"* — **the
+filter has no benchmark leg, so it cannot separate a news move from a market move.**
+
+**BKR is the sharpest case:** **47.76 on 11-10 → 47.855 on 11-30 = +0.20% over fourteen
+sessions**, and **+0.79% on the FID day itself.** The +6.75% is entirely the rebound off its own
+11-20 trough of 44.83. Meanwhile **LNG, the first-order name, moved +1.98% on the FID day** — the
+headline name moved on its own news and the supplier did not, **which is the exact shape §4 hunts
+for.**
+
+⚠⚠ **AND IT COST NOTHING TODAY. BKR WAS ALREADY DEAD ON THREE INDEPENDENT THESIS TESTS BEFORE THE
+FILTER MATTERED.** It is specifically **not** true that the filter lost a trade here, and saying
+so would be the direction-word-before-computing error the carry-forward warns about. **The defect
+is real, quantified, and currently harmless.**
+
+⚠ **THE ANCHOR ROLLS OUT WITHIN A DAY OR TWO.** Once 11-20 leaves the window the left edge becomes
+11-23 (664.01) and VOO's own reading falls to roughly **+1.33%**. **Most of that table will un-fire
+on its own, with nothing having changed in the world.** ⚠ **ROUTINE 2: if you find yourself
+revalidating a `priced_in: true` on anything, pull `bars --days 14` and check whether the left
+edge is sitting on 11-20. Do NOT use that as grounds to override the filter — it is grounds to
+record the reading as uninformative.**
+
+⚠⚠ **NO RULE WAS BENT AT THIS SEAT. BKR WAS SKIPPED, AS THE SCRIPT INSTRUCTED.** Whether the
+priced-in check should be measured **relative to the index** is a `strategy.md` question and
+therefore **the human's to answer. No seat may lower a bar, and an agent must not rewrite the
+filter it just lost a candidate to.**
 
 ---
 
-## What routine 2 should do at 09:35
+## ⚠ Standing note for routine 2 — multi-session bar windows
 
-1. `selftest`, then `clock`. **Both dates read today → poll to `is_open: true` if you fired early.**
-2. Confirm `plan_date: 2026-11-30` matches today. **It does as written.**
-3. **Execute nothing.** Zero BUY, zero SELL, zero REBALANCE intents. ⚠ **This is Step 4 with NO
-   OPERAND, not a step to be filled in.**
-4. Re-read `sleeves` off live equity and confirm `core_in_band`. Log the reading.
-5. Reconcile `positions.md` against live positions (expect 0 open blocks vs one VOO core row).
-6. Re-derive `week_anchor(2026-11-30)` → **2026-11-30**; `new_positions_this_week` stays **0 of 3**.
-7. Commit, whatever happened. **A gap in the history is indistinguishable from a run that never
-   fired.**
+Per the 11-30 close seat's carry-forward: **a partial bar is structurally identical to a settled
+one — no flag, no marker**, and `positions.current_price` agrees with it because they are the same
+print. **Always pull a multi-session window and sanity the newest bar's volume and print count
+against the sessions above it.** 11-30 settled at **85,472 shares / 2,098 prints**, against
+250,937 / 5,353 on 11-20 and 53,677 / 1,486 on the 11-27 half session. An unfinished bar reads at
+roughly 30% of a full session's mean.
 
----
-
-## For the human — nothing is broken, two things are worth a decision
-
-1. ⚠⚠ **`T-2026-11-30-01` cleared every mechanised guardrail in the system and was stopped only by
-   a judgment call.** Nine §3-eligible names, all `priced_in: false`, caps far above the floor,
-   correlation vacant, breaker inactive, cap 0 of 3. **The exit codes would all have been zero.**
-   The kill came from reading a source sentence that contradicted the mechanism. **This is the
-   clearest demonstration yet that the guardrails are a floor and not a ceiling** — and it is worth
-   knowing that the system's one near-miss this month was a **commodity-beta position in a
-   long-only equity strategy**, which §4 does not authorise but no script can detect.
-2. ⚠⚠ **MU (`T-2026-11-25-01`) is still the only four-part-complete, fully sourced thesis this
-   account has ever produced, and the priced-in filter has now blocked it twice** — **−11.63%** on
-   11-25, **−6.66%** today on a fully rolled window, narrowing but still **2.66pp** past the
-   threshold, with **FQ1 2027 reporting in December, inside three weeks.** The standing calibration
-   question is unchanged and is the human's alone: §4 says *"moved more than 4% … **on this news**,
-   you are late"*, and `alpaca.py move` tests **absolute** magnitude, so a **down** move against a
-   **long** thesis disqualifies it exactly as an up move does. ⚠ **Counter-evidence logged today:
-   TECK flipped from `false` to `true` (+4.63%) three days after being the one name that passed
-   everything but its unsourceable segment share** — the filter would have caught a position opened
-   on a figure supplied from memory. **Both readings still fit. No seat has changed, or may change,
-   a calibration.**
-3. **The three standing asks are unchanged and none has been actioned:** a retention rule for
-   `positions.md` (**~391 KB holding ZERO open positions**), a hard one-line cap on `last_run`, and
-   an archive policy for `weekly_review.md` (**441 KB, never archived**). ⚠ **`research_log.md`
-   grew ~35 KB at this seat** and is now the largest contributor.
+**`highest_close` basis rule, unchanged and still unexercised:** official `bars` closes only, **one
+basis, one call**, never from `positions.current_price`, never from a bar pulled while
+`is_open: true`. **Re-pull the whole window each run and take the max from that single pull** — the
+09-28 VOO ex-dividend moved every prior close by **0.997432** with no field announcing it.

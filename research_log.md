@@ -51,6 +51,309 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-01 (07:02 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$97,068.38** at the
+selftest's read). `clock` **07:02:33** — `is_open: false`, `next_open`
+**2026-12-01T09:30:00-05:00**, `next_close` **2026-12-01T16:00:00-05:00**. ⚠ **BOTH FIELDS CARRY
+TODAY'S DATE = the pre-market signature, NOT a holiday**, and `next_close` **16:00** confirms a
+**full session**. Read off the DATES, not the boolean: FALSE has three meanings (holiday,
+pre-market, post-bell), TRUE has one.
+
+**WEEK ROLLOVER — NO RESET DUE, RE-DERIVED AT THIS SEAT, NOT INHERITED.**
+`week_anchor(2026-12-01)` → **2026-11-30** (imported from `common.py`, not hand-computed) =
+inherited `week_of` **2026-11-30**. Day 2 of the week; `new_positions_this_week` stays **0 of 3**.
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` ·
+cap **0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed) · `control.md` Notes **(none)** · `alerts.md` **no open
+incidents, nothing SYSTEMIC**. **Nothing structural blocked a buy today.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**;
+`alpaca.py positions` returns **one row, VOO 99.046311231 sh @ 706.74**, the §2 core, §5-exempt and
+deliberately untracked there. **No disagreement to resolve.** §5.1–§5.4 remain **ABSENT, NOT
+PASSING** — no entry price, no `highest_close`, no deadline, no invalidation string exists in the
+file. **Step 4 had NO OPERAND, and no `perplexity` call was spent on §5.1**, which needs an
+invalidation condition to test against.
+
+**FUNNEL SPEND: four sweeps, three drill queries, thirteen `move` calls, three `bars` calls, two
+`asset` calls.** Sweep 1 took the overnight corporate/macro window. Sweep 2 inverted it to
+named-both-parties transactions carrying a disclosed value, M&A and financings excluded at the
+prompt. Sweep 3 took production halts, closures, export restrictions and strikes. ⚠ **Sweep 4 WAS
+THE DISPUTED SWEEP — the one demanding that a source have already NAMED the second-order company
+and segment — AND IT WAS RUN THIS SESSION, ending the standing abstention.** It returned exactly
+one qualifying structure (SpaceX → Bloom Energy → MTAR Technologies) and **disqualified it itself**
+on §3: MTAR is India-listed. **Result of the experiment, stated plainly: the sweep worked as
+designed and found that no US-listed instance existed today.** That is a cheaper and more honest
+route to the same answer than constructing the second-order leg at this seat, and it is worth
+running again.
+
+---
+
+#### ⚠⚠⚠ THE HEADLINE OF THIS RUN: THE PRICED-IN FILTER IS CURRENTLY MEASURING A MARKET REBOUND, NOT NEWS — QUANTIFIED, AND IT COST NOTHING TODAY
+
+**`alpaca.py move --sessions 5` anchors its left edge on the 2026-11-20 close, which is the lowest
+VOO close in the last month.** VOO fell 671.26 (11-18) → 658.05 (11-19) → **635.01 (11-20)** on
+250,937 shares, then rebounded 664.01 · 660.67 · 658.735 · 670.00 · **672.82 (11-30)**. Measured
+from that trough, **VOO itself reads `move_pct: 5.95, priced_in: true`.**
+
+**The index is flagged as priced-in. Every name measured against the same anchor inherits it:**
+
+| Name | 5-session `move_pct` | `priced_in` | vs VOO's +5.95% |
+|---|---|---|---|
+| BKR | **+6.75%** | true | **+0.80pp** |
+| LNG | +5.53% | true | −0.42pp |
+| CQP | +5.67% | true | −0.28pp |
+| KMI | +5.23% | true | −0.72pp |
+| WMB | +5.18% | true | −0.77pp |
+| OKE | +4.20% | true | −1.75pp |
+| TRGP | +4.21% | true | −1.74pp |
+| ET | +3.17% | **false** | −2.78pp |
+| FTI | +3.73% | **false** | −2.22pp |
+
+⚠⚠ **SIX OF THE SEVEN REJECTED NAMES MOVED LESS THAN THE INDEX AND WERE STILL FLAGGED LATE.** §4's
+stated purpose is *"if the candidate has already moved more than 4% over the last five sessions **on
+this news**, you are late."* **The filter has no benchmark leg, so it cannot separate a news move
+from a market move**, and in a window whose left edge sits on a selloff trough it rejects names for
+keeping pace with a rebound.
+
+**The sharpest instance is BKR, and it is worth the detail:** BKR closed **47.76 on 11-10** and
+**47.855 on 11-30** — **+0.20% over fourteen sessions** — and moved **+0.79%** on the FID day
+itself (47.48 → 47.855). Its +6.75% reading is **entirely** the rebound off its own 11-20 trough of
+44.83. **A name that has gone nowhere for three weeks reads as priced-in.** Meanwhile Cheniere
+(LNG), the first-order name, moved **+1.98% on the FID day** and +6.0% over fourteen sessions —
+i.e. the headline name moved on its own news and the supplier did not, **which is the exact shape
+§4 is built to find.**
+
+⚠⚠ **AND THE PART THIS SEAT WILL NOT DRESS UP: THE FILTER DEFECT COST NOTHING TODAY.** BKR was
+**already dead on three independent thesis tests before the filter mattered** — see `-01`. It is
+specifically **not** true that the filter lost a trade here, and writing it that way would be the
+superlative-before-computing error the standing carry-forward warns about. **The defect is real,
+quantified, and currently harmless.** It will not stay harmless.
+
+⚠ **THE ANCHOR ROLLS OUT WITHIN A DAY.** Once 11-20 leaves the window the left edge becomes 11-23
+(664.01), and VOO's own five-session reading drops to roughly **+1.33%**. **Most of this table will
+un-fire on its own by 12-02 without anything having changed in the world.** That is itself the
+proof that the readings are an artifact of the anchor.
+
+⚠⚠ **NO RULE WAS BENT AT THIS SEAT.** The filter is mechanised, §4 is written as a hard filter, and
+`strategy.md` overrides this agent's judgment. **BKR was skipped, as the script instructed.** The
+question of whether the priced-in check should be measured **relative to the index** is a
+`strategy.md` question and therefore **the human's to answer. No seat may lower a bar.** Flagged
+for the human; this is the ninth review running with an open escalation.
+
+---
+
+### T-2026-12-01-01 — the Cheniere SPL Phase 1 complex (BKR · LNG · CQP · KMI · WMB · OKE · TRGP · ET · FTI) ← Cheniere's FID on Phase 1 of the SPL Expansion Project, ~6.5–7.0 mtpa — REJECTED (part 1: **the one US-listed second-order party's award was FIRST DISCLOSED 2026-07-09, four and a half months BEFORE the FID — the news is stale for BKR, rule (iii)**; part 2 independently: **no contract value for the BKR scope is disclosed anywhere**; part 3 independently: **no revenue-recognition period is sourceable**. The priced-in filter also fires on BKR, but on the trough artifact above, and is **the fourth-best reason of four.**)
+
+**Company A / the news:** Cheniere Energy's board approved **Phase 1 of the SPL Expansion Project**
+at Sabine Pass on **2026-11-30**, adding approximately **6.5–7.0 mtpa** of LNG capacity including
+debottlenecking, with **full notice to proceed issued to Bechtel Energy** under a lump-sum turnkey
+EPC agreement covering **Train 7**, a boil-off-gas re-liquefaction unit and supporting
+infrastructure. FID remains subject to regulatory approvals and acceptable commercial and financing
+arrangements. Sourced to Cheniere's own 8-K exhibits on EDGAR (CIK 3570 and 1499200) and the
+company press release.
+
+**Company B / the candidate:** **Baker Hughes (BKR)** — the only publicly traded US company the
+drill query could establish in a project-specific equipment role: **seven PGT25+ G4 gas turbines
+driving 15 centrifugal compressors** for Train 7 and the BOG unit.
+
+**1. Mechanism (one sentence):**
+> Cheniere's Phase 1 FID causes Baker Hughes' Industrial & Energy Technology segment order book to
+> increase because Baker Hughes supplies the liquefaction trains' turbines and compressors.
+
+⚠ **The sentence is writable, grammatical and mechanically true — and it is false as a statement
+about NEW information.** The drill query established the award was announced **2026-07-09**. The FID
+is new information for **Cheniere and Bechtel**; for Baker Hughes the order was public in July.
+**An event that was already disclosed is not an event (rule (iii)), and this is its cleanest
+instance yet: the mechanism survives the one-sentence test and dies on the calendar.**
+
+**2. Dollar path:** **CANNOT BE WRITTEN — and this is a hard failure, not a soft one.** IET
+segment **passes** the materiality bar comfortably: **$3.477B of $8.025B total revenue in Q3 2026 =
+43.3%** (Baker Hughes Q3 2026 8-K / earnings slides). ⚠ **But §4 part 2 asks for the magnitude of
+THIS EVENT, and no contract value for the Baker Hughes scope is disclosed in any source located.**
+Context for scale: IET booked **$5.886B of orders** and carried **$39.4B of IET RPO** in Q3 2026
+alone, so seven turbines sit against a very large denominator. **Any figure written here would be a
+guess, and §4 says that means there is no trade.**
+
+**3. Timing window:** **CANNOT BE WRITTEN.** No source establishes the revenue-recognition period
+for this scope, and no source establishes whether or when the award booked into orders/RPO — one
+source says orders "were recognized as the project advanced to FID", which is **not** sufficient to
+place the booking before, at, or in stages around FID. Multi-year LNG construction puts material
+revenue well beyond two quarters on any reasonable reading, **but the honest answer is that it is
+unsourceable, which fails part 3 on its own terms.**
+
+**4. Invalidation:** not reached — three parts already failed.
+
+**Hard filters:**
+- Priced-in (§4): BKR **+6.75%** over 5 sessions → **FAIL**. ⚠ **Artifact: +0.20% over 14
+  sessions, +0.79% on the event day; the reading is the rebound off the 11-20 trough.** See the
+  headline above. **Honored regardless.**
+- Correlation (§4): **vacant — zero open satellite positions, no `driver` field exists to collide
+  with.** Pass by absence, and absence is not a pass earned.
+- Universe (§3): BKR `us_equity`, NASDAQ, **tradable, active, fractionable**; cap multiples of the
+  $10B floor. **Pass.**
+
+**Also disposed in this complex:** **Bechtel Energy** — the EPC contractor and the single largest
+dollar recipient — is **privately held**, rule (viii)'s standing shape. **Linde** (Ireland-incorporated,
+cold boxes) and **Siemens Energy** (German, BOG recompressor) are named suppliers but **fail §3 on
+domicile.** **No publicly traded US feed-gas pipeline operator has a disclosed Phase 1 supply
+contract** — the drill query was asked directly and declined to name one; the Sabine Crossing
+Pipeline and a Creole Trail expansion are referenced without establishing the operating company.
+**ET (+3.17%) and FTI (+3.73%) are the only two names in the complex that PASS the priced-in
+filter, and neither is a disclosed party to anything** — constructing a link for them is precisely
+the honest-broker trap, and they are rejected for having no mechanism at all rather than for
+having moved.
+
+**Outcome:** **REJECTED.** ⚠⚠ **The best-sourced event of the session, with a real named US-listed
+second-order party, an EDGAR-sourced primary event and a segment at 43.3% of revenue — and it dies
+because the supplier's award was five months old and nobody ever disclosed what it was worth.**
+
+---
+
+### T-2026-12-01-02 — SpaceX / Bloom Energy ~4.3 GW Starbase fuel-cell deployment (BE and its second-order supply base) — REJECTED (part 1: **THERE IS NO TRANSACTION — the "event" is a Texas air-quality PERMIT APPLICATION filed 2026-11-13 by a private company, and the sources state explicitly that no signed Bloom contract is established**; BE is the first-order leg §4 excludes and is **+35.85% priced-in**; and ⚠⚠ **the circulating $24B figure belongs to a DIFFERENT OBJECT than anyone's revenue line**)
+
+**Company A / the news:** Reporting dated **2026-12-01** that SpaceX "tapped" Bloom Energy for a
+**$24B Texas AI data centre**. ⚠⚠ **The drill query dismantled this.** What exists is a **SpaceX
+air-quality permit application filed with the Texas Commission on Environmental Quality on
+2026-11-13**, describing approximately **4.3 GW** of Bloom Energy fuel cells for a planned Starbase
+data-center complex. **No Bloom contract value was disclosed. No Bloom delivery schedule was
+disclosed. No order quantities, commercial terms, shipment dates or binding installation schedule
+exist.** The source states the filing "does not itself prove a purchase order or signed supply
+agreement."
+
+**Company B / the candidate:** sought among Bloom's disclosed solid-oxide fuel-cell supply base and
+the gas/interconnection providers for the deployment.
+
+**1. Mechanism (one sentence):** **NOT WRITABLE, AND THE REASON IS STRUCTURAL.** §4's template
+requires "[Event] causes…". ⚠ **A permit application by a private company is a statement of
+INTENT, not a transaction — nobody's revenue line has changed, and the applicant is not buyable at
+any price.** This is a **NEW SHAPE** and the log should name it: *a regulatory filing read by the
+market as a contract award.* It is adjacent to rule (v) (counterparty relationship unestablished)
+but distinct — here the counterparty is **named** and the **transaction** is what is missing.
+
+**2. Dollar path:** ⚠⚠ **THE NUMBER IS ATTACHED TO THE WRONG OBJECT, AND THIS IS THE SECOND TIME IN
+TWO SESSIONS.** The **$24B** is the reported estimated cost of **the entire data-center complex** —
+not the price of Bloom's equipment, and not any supplier's revenue. **This is the same error shape
+as `T-2026-11-30-02`**, where "crude down roughly 20%" turned out to be the wrong sign on the wrong
+window. ⚠ **Pattern worth the human's attention: a large, specific, citable number creates
+confidence that survives nobody having checked what it is a number OF.**
+
+**3. / 4.:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **BE +35.85%** over 5 sessions (142.41 → 193.47) → **FAIL, and emphatically not a
+  trough artifact** — this dwarfs VOO's +5.95% by ~30pp and is a genuine idiosyncratic repricing.
+  **The one place in this session where the filter did exactly its job.**
+- Universe (§3): **MTAR Technologies**, the only second-order party any source actually named — as
+  sole supplier of Bloom's electrolyzer units and 50–60% of its hotbox requirements, with Bloom at
+  **50–70% of MTAR's revenue and order book** — is **India-listed. §3 FAIL.** ⚠ **The single
+  best-documented second-order dependency surfaced in nine sessions, and it is unbuyable.**
+- **Applied Optoelectronics (AAOI)**, surfaced alongside on a **$2.2B** customer agreement, is the
+  **first-order leg**, carries a **sub-$10B cap (§3 FAIL)**, and is **+27.79% priced-in**. Three
+  independent kills.
+
+**Outcome:** **REJECTED.** No transaction, no US-listed second-order party, and the headline name
+already repriced 36% in a week.
+
+---
+
+### T-2026-12-01-03 — the cobalt complex ← DRC / ARECOMS export suspension taking EFFECT 2026-11-30 — REJECTED (**ALREADY DISPOSED as `T-2026-11-24-04`; the only new fact is that it commenced**, and the §3 kill is unchanged — ZERO new drill queries spent)
+
+**Company A / the news:** The DRC's suspension of **all** cobalt exports — industrial,
+semi-industrial, small-scale and artisanal — announced via ARECOMS on 2026-11-23, **took effect
+2026-11-30** "until further notice." The DRC supplies ~**75% of global cobalt**. ⚠ **That is a
+country production share, not tonnage taken offline; no mine is named and no tonnage is disclosed**
+— the identical gap recorded a week ago.
+
+**Outcome:** **REJECTED, and deliberately not re-litigated.** `T-2026-11-24-04` already established
+via a spent drill query that **no §3-eligible US-listed company has cobalt above 10% of revenue**,
+which is a **part 2 materiality** kill and is unaffected by the restriction commencing. ⚠ **An
+announced restriction beginning on schedule is the expected case, not new information.** Logged so
+the next seat does not spend a query re-deriving a conclusion that is one week old. ⚠ **If a
+sourced US-listed name with cobalt >10% of revenue ever appears, this reopens — the kill is on
+materiality, not on the event.**
+
+---
+
+### T-2026-12-01-04 — the macro / policy / government-action complex (Section 301 findings proposing tariffs on 14 economies · Q3 GDP revised to 4.3% annualised · October PCE 3.8% headline / 3.3% core, both +0.3% m/m · initial claims −13,000 to 189,000, continuing claims 1.697M · TSMC suspending sub-16nm wafer runs for Chinese customers · China's legged-robot export controls effective 2026-12-29) — REJECTED (**no Company A — the standing government-action and market-outcome object, FIFTH appearance in ten sessions**)
+
+**Disposal, item by item:**
+- **Section 301 / tariffs on 14 economies** (up to 20% on some Chinese imports, ~10% on a separate
+  list, ~15% on several European and Asian economies): ⚠ **explicitly described as PROPOSALS,
+  subject to public consultation, NOT YET IN FORCE.** No company-specific financial impact is
+  identified in any cited report. **A proposed rule is not an event**, and the standing
+  government-action object has been disposed on this ground repeatedly (11-27-04, 11-30-04).
+- **Q3 GDP 4.3% · October PCE 3.8%/3.3% · claims 189k:** data prints. **Conditions, not
+  transactions. No Company A exists.** ⚠ **These are the SAME prints already disposed in
+  `T-2026-11-27-04` and `T-2026-11-30-04`** — the GDP revision and the October PCE figures have now
+  appeared in three consecutive sessions' sweeps. Noted so the repetition is not mistaken for new
+  information.
+- **TSMC suspending sub-16nm wafer runs and shipments for affected Chinese customers** (underlying
+  BIS rule effective 11-19, customer notifications dated 12-01; affected Chinese fabless customers
+  ≈5% of TSMC quarterly revenue): ⚠⚠ **the only measurable direction is NEGATIVE, and this is a
+  LONG-ONLY strategy (§3 forbids inverse and derivative expression).** TSM is additionally an
+  **ADR**. **Fourth appearance of the export-control object in ten sessions** (11-27-03 was the
+  BIS Entity List leg).
+- **China's legged-robot export controls:** effective **2026-12-29**, **outside the window**, no
+  current supply removal, no offline capacity reported. Government action, no named beneficiary.
+- **NVIDIA's reported private meeting with US lawmakers (12-01):** ⚠ **the source states no
+  regulatory decision or commercial restriction resulted.** A scheduled meeting is not an event.
+  **Fifth-plus NVDA appearance; rule (iv) stands.**
+
+**Outcome:** **REJECTED in full.** Not one item names a second-order beneficiary whose revenue or
+cost line changes.
+
+---
+
+### T-2026-12-01-05 — sweep: fourteen remaining items disposed as one — REJECTED (ZERO additional drill queries spent)
+
+| Item | Shape | Disposal |
+|---|---|---|
+| **NVIDIA — "up to $500B of advanced computing infrastructure in the US" with supply-chain partners (12-01)** | capacity/spend announcement, **partners UNNAMED** | **rule (v)** — no Company B exists to evaluate. Largest headline figure of the session and **zero identifiable second-order party.** Also **rule (iv)**, NVDA again. |
+| **Cerebras Systems / NVIDIA multiyear collaboration (12-01)** | partnership, **no value, volume or capacity disclosed** | **part 2** — nothing to size. Cerebras is **private**; the "per megawatt" reference is a performance metric, **not a transaction quantity.** |
+| **Tenaris — Bay City, TX heat-treatment line, 300,000 tons/yr (11-30)** | own capex, **first-order**, **no counterparty named** | **§4 excludes the first-order leg**; Tenaris is **Luxembourg-domiciled (§3)**. The steel-pipe capacity is its own, not a supplier's revenue. |
+| **MARA Holdings / FTAI Infrastructure — Long Ridge Energy & Power, 505 MW (completed 11-30)** | **M&A** — not a §4 structure | Excluded by the sweep's own prompt and by §4. Both legs sub-floor on §3. **rule (viii)**: capital paid OUT by MARA, IN to FTAI. |
+| **NANO Nuclear Energy — definitive agreement for New Mexico fuel-processing assets** | M&A, **no purchase price or capacity disclosed** | **part 2** — nothing to size. Micro-cap, **§3 FAIL**. |
+| **Hyperscale Data — ~$36M cash, nearing energization of first 10 MW Michigan AI DC** | own milestone | **No customer contract, revenue or financial effect disclosed.** Micro-cap, **§3 FAIL**. First-order. |
+| **Verde Resources / Lignetics — biochar biocarbon pellet supply through 2027-06-30** | supply agreement, **both parties named** | ⚠ **Shape qualifies — and dies on magnitude: NO volume or dollar value reported (part 2).** Both parties micro-cap/private, **§3 FAIL**. |
+| **3D Systems — $9M order for SLA 825 dual-laser systems (11-30)** | order, value disclosed | **$9M is immaterial** on any denominator (part 2). DDD **sub-$10B cap, §3 FAIL**. |
+| **Oxbridge / AIGridWorks — targeting 30 MW in 2027, line of sight to 120 MW** | **target, not a contract** | **part 1** — an aspiration is not an event. Micro-cap, **§3 FAIL**. |
+| **Secure Solar Futures — up to 1 MW batteries, Virginia schools/hospitals** | **counterparties described generically** | **rule (v)**; 1 MW is immaterial; private. |
+| **onsemi (ON) / Nidec Mobility — Nidec selecting onsemi chips for hybrid-vehicle converters (11-30)** | design win, **both parties named** | ⚠ **Shape qualifies — and dies on part 2: the source states NO revenue effect and discloses NO figure.** ON is additionally **+12.19% priced-in** (60.835 → 68.25), far outside the trough artifact. |
+| **Applied Optoelectronics (AAOI) — $2.2B customer agreement "hinging on a 2027 production ramp"** | own contract, **first-order** | **§4 excludes first-order**; **sub-$10B cap (§3)**; **+27.79% priced-in**. Also **part 3**: a 2027 ramp is beyond two quarters. |
+| **CrowdStrike (CRWD) — Q3 earnings, 12-01** | **own results** | **part 1 — an own-results print is not a transaction and names no Company A.** Standing disposal shape. |
+| **Philippine Bureau of Plant Industry — halt on raw ube export certificates (to ~2028)** | export restriction | **No US-listed company exists** in the chain; no tonnage disclosed. |
+
+⚠ **Two items in this table had the RIGHT SHAPE and died on magnitude** (Verde/Lignetics,
+onsemi/Nidec): both parties named, a real commercial relationship, **and no disclosed figure.**
+**That is the modal failure of this corpus and it is a sourcing limit, not a reasoning limit.**
+
+**Outcome:** **REJECTED, all fourteen.**
+
+---
+
+#### Session tally
+
+**Five theses written, ZERO accepted, ZERO BUY intents.** The binding constraint by thesis:
+`-01` **part 1 (stale award, rule (iii))** with parts 2 and 3 failing independently · `-02`
+**part 1 (no transaction exists)** · `-03` **part 2, inherited and not re-litigated** · `-04`
+**part 1 (no Company A)** · `-05` **mixed, modally part 2 magnitude**.
+
+⚠⚠ **THE FUNNEL: 324 theses, 0 accepted, 117 days.** ⚠ **The binding constraint has now moved for
+FIVE consecutive research sessions** (11-24 part-2 materiality · 11-25 a hard filter · 11-27 parts
+1+2 · 11-30 part 1 · 12-01 part 1 via a **calendar** test no prior session had been the binding
+one). **Five observations that no single filter explains the 0-of-N record.** **MU
+(`T-2026-11-25-01`) remains the only four-part-complete sourced thesis this account has produced,
+and it died on the priced-in filter at −11.63%** — a real move, not an artifact.
+
+⚠ **Today's `-01` is the closest this account has come since MU**, and the distance is instructive:
+**it had a primary EDGAR source, a named US-listed second-order party, a tradable active symbol, a
+cap at multiples of the floor, a vacant correlation slate, and a segment at 43.3% of revenue.**
+**What it lacked was a disclosed contract value and a disclosure date inside the window.** Those
+two gaps are **sourcing facts, not judgment calls**, and no amount of reasoning at this seat closes
+either.
+
 ### 2026-11-30 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$96,472.95** at the

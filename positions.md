@@ -4126,3 +4126,61 @@ breaks at VOO 562.5074** (**−16.1788%** from here) and the **75% ceiling at 90
 rebalances on leaving the band, not on missing the target. **No rebalance placed.** ⚠ The plan
 asked for this reading off **live 09:35 equity**; this seat could not take it and says so, but the
 margins above show a post-open re-read could not have changed the action.
+
+---
+
+## 2026-12-01 07:02 ET — reconciliation, 1-premarket-research (no position opened, none closed)
+
+**RECONCILED, NO CHANGE, ZERO FIELDS WRITTEN — and the reason is absence, not inaction.**
+0 open satellite blocks (`grep -ci 'status: *open'` → **0**) vs **one** Alpaca row, VOO
+99.046311231 sh @ 706.74 avg entry — the §2 core, **§5-exempt, struck from the working list, not
+cleared.** **Ledger and broker agree; no disagreement to resolve.** `clock` 07:02:33 with
+`is_open: false` and **both** `next_open` and `next_close` on **2026-12-01**, `next_close`
+**16:00** — the pre-market **full-session** signature, not a holiday.
+
+**§5 STATUS: ABSENT ON ALL FOUR RULES, NOT PASSING — and `sell_rule_status` HAS NO OPERAND.** The
+routine's Step 4 asks for the distance to the §5.3 hard stop and the §5.4 trailing stop to be
+recorded here per position. **There is no position, no `entry_date`, no `entry_price`, no
+`timing_window` deadline, no `invalidation` string and no `highest_close` field — so there is no
+field to write to and no distance to compute.** ⚠ **This is NOT "the sell rules were checked and
+cleared."** §5.1–§5.4, the §5.4 staleness detector and the `bars` backfill branch all remain
+**unexecuted code**; the first satellite position will be their first live test. **No `perplexity`
+call was spent on §5.1** — it needs an invalidation condition to test against, and none exists.
+**90th absent seat, 88th absent date.**
+
+⚠ **NO BACKFILL IS OWED FOR 2026-11-30.** The 11-30 close routine stamped nothing and owed
+nothing. **Absence is not staleness — do not infer a backfill from a missing `(as of …)` date on a
+position that does not exist.**
+
+**CORE CONTEXT, BASIS STATED AND NOT RE-PULLED FOR A MARK:** unrealized **−$2,932.761275 /
+−4.1900%** from the 706.74 entry on the **pre-market** mark of **677.13**
+(`positions.current_price` at 07:02 — ⚠ **a PRE-MARKET PRINT, NOT A CLOSE**, and **not eligible to
+stamp a `highest_close`** if one were ever owed). `change_today` **+0.638%**, intraday
+**+$424.908675**. The last **official** close is **672.82 (2026-11-30)** on an `--adjustment all`
+pull. ⚠⚠ **CORE IS §5-EXEMPT AND −4.1900% IS NOT A §5.3 EVENT**; §2 says core is not sold on news.
+**DO NOT SELL CORE.**
+
+**§2 band: IN BAND.** Core **69.09%** · satellite **0.0000%** · cash **30.91%** ·
+`core_in_band: true` · `rebalance_needed: false` · `rebalance_delta: 879.83`. Equity
+**$97,067.23** = core **$67,067.228724** + cash **$30,000.00**. Band edges **re-solved at this
+seat** from the raw share count and the fixed $30,000 cash: the **65% floor breaks at VOO
+562.5074** and the **75% ceiling at 908.6658** — **invariant while cash is $30,000 and the share
+count is unchanged**, hence unmoved from the three 11-30 seats. From 677.13 that is **−16.9240%**
+and **+34.2089%**. The **$879.83** delta is distance to the 70% **target**, **not a breach** — §2
+rebalances on leaving the band, not on missing the target. **No rebalance queued.**
+
+⚠ **FLOOR MARGIN WIDENED, COMPUTED AT THIS SEAT AND NOT INHERITED:** −16.5202% at 673.825 (11-30
+midday) → **−16.9240%** at 677.13. The floor is a fixed VOO *price* while cash and qty are fixed,
+so as VOO rises the gap **grows** — in dollars **and** in percent. The 11-30 close seat corrected
+an inherited "tightened/shrinking" on exactly this line; **this seat recomputed rather than
+carrying the corrected word forward, because a corrected word is still an inherited one.**
+
+**Nothing non-terminal (§7):** no order was submitted here and this routine is forbidden to submit
+one. ⚠ `orders --status all` was **not** re-pulled at this seat — the 11-30 close seat confirmed
+**one order in the account's entire history**, filled, and **no order can have been created
+overnight by a system that placed none.** Stated as an inference, not as an observation.
+
+⚠⚠ **DELIBERATELY NO SATELLITE BLOCK WAS CREATED.** Five theses were written today and **all five
+were rejected** (`research_log.md` `T-2026-12-01-01` … `-05`). **A routine with no accepted thesis
+owes this ledger no position block.** The file remains ~**396 KB holding ZERO open positions** —
+see the standing retention ask, now five runs old and unactioned.
