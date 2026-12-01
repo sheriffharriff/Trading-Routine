@@ -42,9 +42,11 @@ anything where the honest-broker rule (§4) did real work>
 
 ### 2026-12-01 (Tuesday)
 
-**Account:** total **$97,308.90** | day P&L **+666.58 (+0.6897%)** | since inception **−2.6911%**
-⚠ **15:15 ET intraday basis — superseded by the official-close line at the foot of this entry.**
-**Sleeves:** core **69.1719%** | satellite **0.0000%** | cash **30.8281%**   (§2 band 65–75%)
+**Account:** total **$97,309.89** on the official-close basis | day P&L **+667.57 (+0.6908%)** |
+since inception **−2.6901%** — and **$97,276.22 / +633.90 (+0.6559%) / −2.7238%** on the settled
+broker basis
+**Sleeves:** core **69.1707%** | satellite **0.0000%** | cash **30.8293%**   (§2 band 65–75%,
+official-close basis)
 **Breaker:** INACTIVE (0 consecutive losses) · **Week:** 0/3 — day 2;
 `week_anchor(2026-12-01)` → **2026-11-30** re-derived by importing `common.py`, matches inherited
 `week_of`, **no reset owed**
@@ -73,19 +75,52 @@ shape (11-30 fired 15:16), ~sixteenth since the EST transition.
 ⚠⚠ **Reporting only (1) hides a live bug behind an empty portfolio. An empty sleeve is not a fix
 for a missing guard.**
 
-**The hold.** Per the 11-09/11-10/11-11 precedent: finished every close-independent step,
-**committed as insurance**, polled `clock` to `is_open: false` with both date fields carrying
-2026-12-01 (the only reading separating post-bell from pre-market), settled, then took the official
-figures from one post-session pull.
+**The hold, and what it actually bought.** Per the 11-09/11-10/11-11 precedent: finished every
+close-independent step, **committed as insurance** (`93cc2b2`), polled `clock` to **`is_open:
+false` at 16:00:26**, settled 15 minutes to 16:15, then took official figures from one post-session
+pull. ⚠ **Post-bell `clock` carried `next_open` AND `next_close` both on 2026-12-02** — tomorrow's
+date, which is the reading that separates post-bell from pre-market (pre-market puts **today** on
+both). **Confirmed on the dates, not on the boolean.**
 
-**Numbers.** Equity **$97,308.90** vs `last_equity` **$96,642.3200486660** → **+$666.58 /
-+0.6897%**; since inception **−2.6911%** off the $100,000 start. Core unrealized **−$2,686.145865
-(−3.8374%)** on **$69,999.989999**, `change_today` **+1.008%**. **§5 exempts core, §2 says core is
-not sold on news — DO NOT SELL CORE, not a §5 event.** Band edges **re-solved from raw qty and
-cash**: **65% floor at VOO 562.5074**, **75% ceiling at 908.6658**, invariant while cash is $30,000
-and qty unchanged — from 679.6199 that is **−17.2321%** / **+33.7021%**. The **$805.85**
-`rebalance_delta` is dollars to the 70% **target, NOT a breach** (§2 rebalances on leaving the
-band). **No rebalance due tomorrow.**
+⚠⚠ **THE PARTIAL-VS-SETTLED DELTA WAS MEASURED, AND IT IS SMALL TODAY — WHICH IS A FACT ABOUT
+TODAY, NOT A REASON TO DROP THE RULE.** The 15:15 partial read **`c: 679.68`** on 44,348 shares /
+1,513 prints; the settled bar reads **`c: 679.58`** on **80,014 / 2,048**. **Partial minus settled
+= +$0.10 (+0.0147%).** The prior measured series is **$2.135 / $2.430 / $2.170**, so today is
+**an order of magnitude smaller** than any of them. ⚠ **All four readings share a sign, and I am
+deliberately NOT calling that a systematic upward bias:** the partial `c` is just the last trade at
+pull time, so its sign tracks whatever the remaining session did, and on an up day the late print
+sits near the high by construction. **Four same-sign points with no mechanism behind them is a
+coincidence worth recording, not a pattern worth trusting.**
+
+**On the equity line the hold was worth $32.68.** The 15:15 read gave equity **$97,308.90** and a
+day of **+0.6897%**; the settled broker figure is **$97,276.22** and **+0.6559%** — the intraday
+read **overstated the day by 0.0338pp**, in the flattering direction. ⚠ Small in absolute terms on
+a day with no satellite exposure; **the figure that matters is that it was wrong in the direction
+that looks better, which is the direction an unguarded run would have reported and nobody would
+have questioned.**
+
+**Numbers, on the official close.** VOO settled at **679.58** (**+1.0047%** on 11-30's 672.82), so
+99.046311231 sh × 679.58 + $30,000 cash = **$97,309.89**; against `last_equity`
+**$96,642.3200486660** the day is **+$667.57 / +0.6908%** and inception **−2.6901%** off the
+$100,000 start. Core unrealized on that basis **−$2,690.097813 (−3.8430%)** on **$69,999.989999**.
+Sleeves **69.1707% / 0% / 30.8293%**, `rebalance_delta` **$807.03**.
+
+**The settled broker basis differs, and both are reported because they are different quantities —
+not because one corrects the other.** `account.equity` **$97,276.22** → day **+$633.90 / +0.6559%**,
+inception **−2.7238%**; core unrealized **−$2,723.773558 (−3.8911%)**, `change_today` **+0.956%**,
+`rebalance_delta` **$817.14**. **§5 exempts core, §2 says core is not sold on news — DO NOT SELL
+CORE, not a §5 event.** Band edges **re-solved from raw qty and cash**: **65% floor at VOO
+562.5074**, **75% ceiling at 908.6658**, invariant while cash is $30,000 and qty unchanged — from
+the official close that is **−17.2272% / +33.7099%**. **No rebalance due tomorrow on either
+basis.**
+
+⚠⚠ **A THIRD PIECE OF BASIS EVIDENCE, FOUND BY ACCIDENT: THE BROKER MARK WAS STILL MOVING AFTER
+THE BELL AND THE OFFICIAL CLOSE WAS NOT.** The 16:15 pull gave `current_price` **679.27** / equity
+**$97,279.19**; a pull minutes later gave **679.24** / **$97,276.22**, and three successive reads
+then agreed on that. **The bar close returned 679.58 on every pull.** So "the price after the bell"
+was **−$0.03/share, −$2.97 of equity** away from itself inside ten minutes, while the quantity §5.4
+actually depends on never moved. ⚠ **An earlier draft of this entry had already written 97,279.19
+into three files before the mark settled** — caught by re-pulling, not by noticing.
 
 **Nothing closed, nothing in limbo.** `orders --status all` **re-pulled, not inferred**: **one
 order in the account's entire history** — `d177d8f0`, 2026-09-03, VOO, 70000 notional, `filled`,
@@ -163,6 +198,16 @@ best argument available that the flag was worth writing down.**
   that single pull**; never `current_price`, never `lastday_price`, never a bar pulled while
   `is_open: true`. **Record the basis with the mark** — the 09-28 VOO ex-dividend multiplied every
   prior close by **0.997432** with no field announcing it.
+  ⚠⚠ **NEW EVIDENCE TODAY, AND IT IS 15× THE PREVIOUSLY DOCUMENTED GAP.** Measured *after* the
+  bell, with the session settled and no partial-bar excuse available: `positions.current_price`
+  read **679.27** while the same day's official bar closed **679.58** — a **−$0.31** disagreement
+  between two endpoints both legitimately describing "today's price." The gap carried in the
+  carry-forward until now was the **$0.02** between `lastday_price` and the prior day's bar (672.84
+  vs 672.82), **which reproduced again today unchanged.** ⚠ So the two endpoints differ by
+  **$0.02 on the prior day and $0.31 on the same day**, post-bell, with nothing marking either as
+  wrong. **A `highest_close` taken from `current_price` would have been off by 31 cents on a
+  settled session — 3.1% of a 10% trailing stop's width on a $10 move, from a field that looks
+  authoritative.** This is now an argument from measurement rather than from principle.
 - **§4 priced-in filter still has no benchmark leg** — human's call, **no seat may lower a bar.**
   ⚠ **Mechanically relevant tomorrow:** today's close enters the window, so the **11-20 trough
   anchor finally rolls out** and the left edge becomes **11-23 (664.01)**. Much of today's
@@ -170,11 +215,23 @@ best argument available that the flag was worth writing down.**
   as the anchor moving, not as news.
 - **Corpus growth, eighth ask.** `positions.md` ~400 KB holding **zero** positions;
   `research_log.md` ~453 KB; `weekly_review.md` ~442 KB; `journal.md` ~203 KB. ⚠ This seat
-  appended **no** block to `positions.md` and held this entry to **8.8 KB against the 10.6 KB
-  median of the last 18 — measured, −17%, and NOT the "half" an earlier draft of this line
-  claimed before the number was checked.** That is the whole of the lever an agent owns and **it
-  does not offset the growth rate.** The rejected theses are this system's most valuable output,
-  which is why **an agent must not trim its own log. Human's call.**
+  appended **no** block to `positions.md` and ⚠ **GREW `state.md` 17,141 → 18,202 B (+6.19%)**.
+  ⚠⚠ **And this entry is 14,578 B — +36.1% against the 10,712 B median of the prior 18. BOTH
+  agent-owned files grew; the net direction of this run was UP.** Earlier drafts of this very line
+  claimed "roughly half", then "−17%", then "+22.9%" — **each was true when written and each was
+  invalidated by measurements I added afterwards.** Worse, the first three were computed in
+  **characters against a byte baseline**, so they were not merely stale but **wrong in units** —
+  these files are dense with multi-byte symbols, and `len()` understates `wc -c` here by ~1.3%.
+  The growth bought the partial-vs-settled delta, the endpoint gap and the post-bell drift —
+  **measurements, which is the one kind of growth that defends itself** — but **claiming restraint
+  while adding 3.8 KB over median would have been the comfortable lie.**
+  ⚠⚠ **Five numeric claims drifted inside this one run:** "roughly half", the "−17%" that replaced
+  it, an invented "329 theses", a shrink that became a net increase, and an equity figure written
+  into three files before the broker mark settled. **All five were caught by re-measuring, none by
+  noticing** — and the unit error survived three rounds of "checking" because I kept re-running the
+  same wrong instrument. ⚠ **This is an argument for a machine-enforced size cap, not for more
+  agent diligence.** The rejected theses are this system's most valuable output, which is why
+  **an agent must not trim its own log. Human's call.**
 
 ### 2026-11-30 (Monday)
 

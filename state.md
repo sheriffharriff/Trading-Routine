@@ -12,11 +12,13 @@ The block below is parsed by `scripts/common.py` and gates real behavior
 ⚠⚠ **KEEP `last_run` TO ONE LINE.** Compacted from 324 KB on 11-13, regrew ×7.8, compacted again
 11-20 (to 9,112 B), regrew ×1.9 by 12-01 (17,141 B). The 11-27 review flagged this as recurring
 error 8 and asked the human for a hard cap. **This seat holds `last_run`/`prior_run` to one
-sentence each and shrank the file again — measured, stated at the foot. A value needing a paragraph
-belongs in `journal.md`.**
+sentence each, and ⚠⚠ **this file nonetheless GREW to 18,202 B (+6.19% against the 17,141 B it
+inherited).** A mid-run trim of −2.2% was **wiped out by the official-close figures added after the
+bell**, and the honest summary is that **the agent-side lever did not hold today.** A value needing
+a paragraph belongs in `journal.md`.**
 
 ```
-last_run: 2026-12-01 15:15 ET 4-market-close-journal — selftest 5/5 exit 0, fired ~59 min EARLY into an OPEN market so Step 2 could not stamp a close and the run HELD to the bell before taking official figures; zero satellite positions so no high-water mark was owed either way, nothing closed, nothing non-terminal (orders re-pulled), core in band, breaker INACTIVE 0/3, cap 0/3.
+last_run: 2026-12-01 15:15 ET 4-market-close-journal — selftest 5/5 exit 0, fired ~59 min EARLY into an OPEN market so Step 2 could not stamp a close and the run HELD to is_open:false at 16:00:26 plus a 15-min settle before taking official figures (measured gain: the 15:15 partial bar read 679.68 vs the settled 679.58, and intraday equity overstated the day by 0.0338pp); zero satellite positions so no high-water mark was owed either way, nothing closed, nothing non-terminal (orders re-pulled), core in band 69.17%, breaker INACTIVE 0/3, cap 0/3, ClickUp summary posted.
 prior_run: 2026-12-01 11:42 ET 3-midday-management — selftest 5/5 exit 0, market OPEN, ledger and Alpaca agreed on ZERO open satellite positions so Steps 2-5 had no operand and no exit was taken or due, core in band 69.13%, breaker INACTIVE.
 week_of: 2026-11-30
 new_positions_this_week: 0
@@ -59,23 +61,44 @@ open_thesis_ids: none
   flag, no `partial: true`.** Volume **44,348 / 1,513 prints = 51.9% of 11-30's settled 85,472 /
   2,098**, i.e. **below the 11-27 half session's 53,677.** ⚠ **Caught on `clock`, NOT on bar
   shape** — the 11-25 seat proved liquidity heuristics **invert**; the volume figures are
-  corroboration, never the test. ⚠ **Direction matters: 679.68 is +$6.86 ABOVE the 11-30 settled
-  close, so a stamp would have been too HIGH, and a too-high mark fails toward SELLING** (§5.4
-  exits a position that never fell).
+  corroboration, never the test.
+- ✅ **AND THE SAME BAR WAS RE-PULLED AFTER THE BELL, SO THE ERROR IS NOW MEASURED RATHER THAN
+  ESTIMATED.** Settled 12-01 bar: **`c: 679.58`, v 80,014, n 2,048**. **Partial minus settled =
+  +$0.10 (+0.0147%)** — an order of magnitude **smaller** than the prior series (**$2.135 /
+  $2.430 / $2.170**). ⚠⚠ **All four readings share a sign and that is NOT asserted as a systematic
+  bias:** the partial `c` is the last trade at pull time, so its sign tracks whatever the rest of
+  the session did. **A too-high mark still fails toward SELLING** (§5.4 exits a position that never
+  fell), so the direction of the hazard is unchanged even though today's magnitude was trivial.
+- ⚠⚠ **NEW, AND 15× THE DOCUMENTED ENDPOINT GAP: post-bell, `positions.current_price` read
+  679.27 while the same day's official bar closed 679.58 — a −$0.31 disagreement on a SETTLED
+  session**, no partial-bar excuse available. The previously carried gap was **$0.02**
+  (`lastday_price` 672.84 vs the 11-30 bar 672.82), **which reproduced again today unchanged.**
+  **This upgrades "never stamp from `current_price`" from principle to measurement.**
 - **§5 ABSENT ON ALL FOUR RULES, NOT PASSING.** No invalidation string, no `timing_window`, no
   `entry_price`, no `highest_close`. **Absent is a third state**, distinct from
   current-and-unchanged and from stale; the §5 machinery remains **unproven code.** ⚠ **No streak
   number is asserted here:** three seats today gave three different counts (routine 1 "90th absent
   session", routine 3 "92nd absent seat / 88th absent date"). **The counter is inherited and
   drifting and was not re-derived.**
-- **§2 BAND IN BAND, edges re-solved from raw qty and cash.** core **69.17%** · satellite
-  **0.00%** · cash **30.83%** · `core_in_band: true` · `rebalance_needed: false`. **65% floor
-  breaks at VOO 562.5074**, **75% ceiling at 908.6658** — invariant while cash is $30,000 and qty
-  unchanged. The **$805.85** `rebalance_delta` is dollars to the 70% **target, NOT a breach** (§2
-  rebalances on leaving the band). **NO REBALANCE IS DUE TOMORROW.**
-- ⚠⚠ **CORE −3.8374% IS NOT A §5 EVENT.** Unrealized **−$2,686.145865** on a **$69,999.989999**
-  basis; `change_today` **+1.008%**. **§5 exempts core outright and §2 says core is not sold on
-  news. DO NOT SELL CORE.**
+- **§2 BAND IN BAND ON BOTH BASES, edges re-solved from raw qty and cash.** `core_in_band: true` ·
+  `rebalance_needed: false`. **65% floor breaks at VOO 562.5074**, **75% ceiling at 908.6658** —
+  invariant while cash is $30,000 and qty unchanged; from the official close **−17.2272% /
+  +33.7099%**. The `rebalance_delta` is dollars to the 70% **target, NOT a breach** (§2 rebalances
+  on leaving the band). **NO REBALANCE IS DUE TOMORROW.**
+- **DAY'S NUMBERS, BOTH BASES — DIFFERENT QUANTITIES, NOT A CORRECTION OF EACH OTHER.**
+  **Official close:** VOO **679.58** (**+1.0047%** on 11-30's 672.82) → 99.046311231 sh × 679.58 +
+  $30,000 = **$97,309.89**, day **+$667.57 / +0.6908%** vs `last_equity` **$96,642.3200486660**,
+  inception **−2.6901%**, core unrealized **−$2,690.097813 (−3.8430%)**, sleeves **69.1707% / 0% /
+  30.8293%**, delta **$807.03**. **Settled broker:** equity **$97,276.22**, day **+$633.90 /
+  +0.6559%**, inception **−2.7238%**, core unrealized **−$2,723.773558 (−3.8911%)**,
+  `change_today` **+0.956%**, sleeves **69.1600% / 0% / 30.8400%**, delta **$817.14**.
+- ⚠⚠ **THIRD BASIS DATUM, FOUND BY ACCIDENT: THE BROKER MARK WAS STILL MOVING AFTER THE BELL AND
+  THE OFFICIAL CLOSE WAS NOT.** 16:15 pull: `current_price` **679.27** / equity **$97,279.19**.
+  Minutes later: **679.24** / **$97,276.22**, then three successive reads agreed. **The bar close
+  returned 679.58 on every pull.** ⚠ **97,279.19 had already been written into three files before
+  the mark settled — caught by re-pulling, not by noticing.** **Never stamp from `current_price`.**
+- ⚠⚠ **CORE −3.84% / −3.89% (official-close / broker basis) IS NOT A §5 EVENT.** **§5 exempts core
+  outright and §2 says core is not sold on news. DO NOT SELL CORE.**
 - ✅ **NOTHING CLOSED, NOTHING IN LIMBO (§7) — OBSERVED, NOT INFERRED.** `orders --status all`
   **re-pulled**: **one order in the account's entire history** — `d177d8f0` 2026-09-03 VOO notional
   70000, `status: filled`, 99.046311231 @ 706.74, `canceled_at`/`failed_at`/`expired_at` null.
@@ -101,7 +124,7 @@ audit), `trade_log.md`, `research_log.md` (today's five rejects), `plan_today.md
 - **Step 0 selftest: PASSED 5/5, exit 0.**
 - **Step 1: market OPEN, not a holiday** → no holiday skip; summary owed.
 - **Step 2 high-water: NOTHING STAMPED** — no operand *and* no close existed. **No backfill debt.**
-- **Step 3 numbers: computed** on the official-close basis after the hold.
+- **Step 3 numbers: computed** on both the broker and official-close bases after the hold.
 - **Step 4 housekeeping:** no week reset; streak 0, breaker INACTIVE, no alert; **no unresolved
   orders.**
 - **Step 5 journal: appended** (~8.8 KB, −17% against the 10.6 KB median of the last 18).
@@ -133,12 +156,23 @@ audit), `trade_log.md`, `research_log.md` (today's five rejects), `plan_today.md
    fields carry today; make `is_open: true` an explicit abort-Step-2 branch.** ⚠ Today the hold
    substituted for the guard — **a mitigation every seat must re-derive is not a guard**, and it
    only worked because the run had 44 minutes to spare.
-3. ⚠⚠ **FOR THE HUMAN — CORPUS GROWTH, EIGHTH ASK, NONE ACTIONED.** `positions.md` ~400 KB holding
-   **ZERO** open positions; `research_log.md` ~453 KB (largest by growth rate); `weekly_review.md`
-   ~442 KB, never archived; `journal.md` ~209 KB; and a **hard one-line cap on `last_run`** held by
-   choice rather than by rule for the eighth run running. ⚠ This seat appended **nothing** to
-   `positions.md`, held the journal entry **−17% against median**, and shrank this file — **the
-   whole of the lever an agent legitimately owns, and not enough to offset the growth rate.**
+3. ⚠⚠ **FOR THE HUMAN — CORPUS GROWTH, EIGHTH ASK, NONE ACTIONED.** exact bytes, since this run
+   tripped over its own unit mismatch: `positions.md` **399,994 B** holding **ZERO** open positions;
+   `research_log.md` **452,750 B** (largest by growth rate); `weekly_review.md` **441,537 B**, never
+   archived; `journal.md` **217,412 B**; and a **hard one-line cap on `last_run`** held by choice
+   rather than by rule for the eighth run running. ⚠ This seat appended **nothing** to
+   `positions.md`, and that is the ONLY retention claim it is entitled to make. ⚠⚠ **BOTH
+   agent-owned files GREW: this one 17,141 → 18,202 B (+6.19%), and the 12-01 journal entry came in
+   at 14,578 B, +36.1% against the 10,712 B median of the prior 18. THE NET DIRECTION OF THIS RUN WAS
+   UP.** The excess is measurements rather than prose — the partial-vs-settled delta, the
+   endpoint gap, the post-bell drift — **which is the defensible kind of growth, but it is not
+   restraint and is not claimed as such.**
+   ⚠⚠ **FIVE size-or-count claims drifted inside this single run:** "roughly half", the "−17%" that
+   replaced it, an invented "329 theses", a "−5.7%" shrink that became a −2.2% shrink and then a
+   net increase, and an equity figure written into three files before the broker mark settled.
+   **All five were caught by re-measuring and none by noticing.** ⚠ **A written number goes stale
+   the moment its subject changes, and nothing in the file warns the next reader that it has.**
+   That is an argument for a machine-enforced cap, not for more agent diligence.
    ⚠⚠ **The rejected theses are the most valuable output this system produces, which is exactly why
    the retention question cannot be answered by an agent trimming its own log. Human's call.**
 4. ⚠⚠ **FOR THE HUMAN — THE §4 PRICED-IN FILTER HAS NO BENCHMARK LEG. OPEN ESCALATION; NO SEAT MAY
