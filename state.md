@@ -178,5 +178,19 @@ describes.** **NET: the corpus grew, on a day with no order and no thesis.**
    PICKS NO WINNER EITHER.** The note chain reads 89 → 90 → 91 → 93 → 94; the 2026-11-23 digest
    header reads **103 · 104 · 105** for that one date. **Both cannot be right. Flagged, not
    resolved** — silently renumbering a disputed counter destroys the evidence it was disputed.
-10. **TOMORROW (2026-12-03) IS A NORMAL FULL SESSION** — post-bell `clock` gives `next_open`
+10. ⚠⚠ **DO NOT DIAGNOSE A PUSH FAILURE FROM THE SESSION BRANCH BEING ABSENT ON THE REMOTE.
+    THIS SEAT NEARLY FIRED A FALSE `push-failure` ALERT ON EXACTLY THAT.** The session branch is
+    **merged into `main` and then deleted**, so after a successful push
+    `git ls-remote --heads`, `git fetch <branch>` and `gh api .../git/ref/heads/<branch>` all
+    legitimately **404 while the work is safe on `main`** — and a re-push then reports
+    `* [new branch]` with a genuine-looking GitHub hint **every time**, because the ref really is
+    new again. **All four signals look exactly like a lost push and none of them is one.**
+    ⚠ **The only correct check is the CONTENT on `main`:**
+    `gh api 'repos/<owner>/<repo>/contents/state.md?ref=main' --jq .content | base64 -d`, then
+    diff it against the local file — today both `state.md` and `journal.md` came back
+    **byte-identical**, and `main` carried both merge commits. ⚠ **`commit.py` reported
+    `pushed: true` truthfully; the agent's inference was the thing that was wrong.** A false
+    `push-failure` alert would have sent the human chasing a non-existent outage.
+
+11. **TOMORROW (2026-12-03) IS A NORMAL FULL SESSION** — post-bell `clock` gives `next_open`
     **2026-12-03T09:30**, `next_close` **2026-12-03T16:00**. **No rebalance queued and none due.**
