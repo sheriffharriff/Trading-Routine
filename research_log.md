@@ -51,6 +51,270 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-02 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$97,244.29** at the
+selftest's read). `clock` **07:01:42** — `is_open: false`, `next_open` **2026-12-02T09:30:00-05:00**,
+`next_close` **2026-12-02T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**, and `next_close` 16:00 confirms a full session. Read the DATES, not the
+boolean. ⚠ Run fired **07:01, ~59 min early** — the standing schedule fault, benign for this routine.
+
+**WEEK ROLLOVER — NO RESET DUE, RE-DERIVED, NOT INHERITED.** `week_anchor(2026-12-02)` → **2026-11-30**
+(imported from `common.py`) = inherited `week_of`. Day 3; `new_positions_this_week` stays **0 of 3**.
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` · `control.md` Notes **(none)** · `alerts.md` **no open incidents**.
+**Nothing structural blocked a buy today. Zero were taken, on the merits.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0** (the single
+`highest_close` grep hit is the **template line at `positions.md:53`**, not a position).
+`alpaca.py positions` returns **one row, VOO 99.046311231 sh @ 706.74** — the §2 core, §5-exempt.
+**No disagreement to resolve.** §5.1–§5.4 remain **ABSENT, NOT PASSING**; Step 4 had **no operand**
+and **no `perplexity` call was spent on §5.1**, which needs an invalidation string to test against.
+⚠ **No absent-streak number is asserted** — the inherited counters were found drifting on 12-01 and
+were not re-derived here.
+
+**FUNNEL SPEND: four sweeps, one drill query, ten `move` calls, one `bars` call, two `asset` calls.**
+
+---
+
+#### ⚠⚠⚠ THE HEADLINE: YESTERDAY'S PREDICTION ABOUT THE PRICED-IN FILTER CAME TRUE ON SCHEDULE — AND THE SAME FILTER THEN PRODUCED UNAMBIGUOUS **TRUE** POSITIVES. BOTH HALVES MATTER.
+
+The 12-01 run predicted that today's close would roll the **2026-11-20 trough (635.01)** out of the
+`--sessions 5` window and that much of yesterday's `priced_in: true` table would **un-fire with
+nothing having changed in the world.** **It did, exactly.**
+
+| | 12-01 window (11-20 → 11-30) | 12-02 window (11-23 → 12-01) |
+|---|---|---|
+| VOO left edge | **635.01** (lowest close of the month) | **664.01** |
+| VOO right edge | 672.82 | 679.58 |
+| VOO `move_pct` | **+5.95%** | **+2.34%** |
+| VOO `priced_in` | **true** | **false** |
+
+**The index flipped from flagged-late to passing on an anchor change alone.** That is the artifact
+the standing escalation names, now observed rather than inferred.
+
+⚠⚠ **AND THE OPPOSITE RESULT ALSO LANDED TODAY, WHICH IS THE PART THAT MAKES THE ESCALATION
+STRONGER RATHER THAN WEAKER.** Against the now-benign +2.34% benchmark, today's rejects are flagged
+late while moving **far more** than the index — the reverse of yesterday, when six of seven rejects
+moved *less* than the index and were flagged anyway:
+
+| Name | 5-session `move_pct` | `priced_in` | vs VOO's +2.34% |
+|---|---|---|---|
+| RKLB | **+17.23%** | true | **+14.89pp** |
+| LUNR | **+17.13%** | true | **+14.79pp** |
+| VLO | **+7.10%** | true | **+4.76pp** |
+| MPC | **+6.21%** | true | **+3.87pp** |
+| DINO | **+5.87%** | true | **+3.53pp** |
+| PSX | **+5.82%** | true | **+3.48pp** |
+
+**Same verdict string, opposite meaning.** Yesterday `priced_in: true` was mostly the anchor talking;
+today it is the names talking. ⚠ **The candidate benchmark-leg fix would have rejected all six of
+today's names too** — it discriminates rather than loosening, which is the argument for it. **No bar
+was lowered at this seat: §4 as written (absolute >4%) decided every rejection below, and the
+relative column is recorded as the escalation's evidence, never as the test.**
+
+⚠ `session_move` calls `get_bars(symbol, sessions+1)`, so `--sessions 5` spans **six closes / five
+intervals**. Carried forward unchanged.
+
+#### ⚠ TWO BASIS DATA POINTS, UNSOLICITED
+
+1. **`lastday_price` 679.33 vs the official 12-01 bar close 679.58 — a −$0.25 endpoint gap on a
+   SETTLED session.** The carried gap was **$0.02** (11-30). **The gap is not a constant**, and
+   "never stamp a `highest_close` from a `positions` endpoint" is reinforced a third time.
+2. **The settled 12-01 bar was revised after 12-01's close routine read it:** `c` **679.58
+   unchanged**, but `v` 80,014 → **79,883** and `n` 2,048 → **2,030**. **The close is the stable
+   field; volume and trade count are not.** A liquidity heuristic built on `v`/`n` would be built on
+   a moving figure — further reason the 11-25 seat's finding (liquidity heuristics invert) stands.
+
+---
+
+### T-2026-12-02-01 — the US robot / automation complex ← China's advanced-robot export licensing — REJECTED
+**Company A / the news:** China's Commerce Ministry and customs authority added specified advanced
+robots, components, software and technology to the dual-use export-control regime, **effective
+2026-12-29**. ⚠ **Reuters dates the announcement 2026-11-30**, not Dec 1–2 — two days old on arrival.
+**It is a licensing requirement, NOT a ban.** Scope is narrow and technical: legged robots at
+**≥80 kg with battery / 65 kg without**, **≥20 km/h**, **≥60 cm jump**, **≥30 cm climb**, or stable
+at **≥55°C / ≤−30°C**; wheeled or wheel-legged at **≥25 km/h**, **≥100 cm jump**, **≥80 cm climb**;
+**specially designed integrated robotic joints**; and related software (robot OS, training,
+simulation, sensor integration, navigation, arm/joint control, dexterous hands).
+(AP, Reuters, CNBC, exportcompliancedaily, TrendForce, Bloomberg Law, LA Times, Ars Technica)
+**Company B / the candidate:** none establishable. **That is the finding.**
+
+**1. Mechanism:** not written — part 2 fails first and the candidate set is empty.
+**2. Dollar path:** ⚠⚠ **UNWRITABLE, AND NOT FOR LACK OF ASKING.** One drill query was spent
+specifically on it and **returned an itemised list of what does not exist**: no China share of
+global supply in the controlled categories, no China share of US supply, **no annual dollar value**,
+**no unit volume**, and no US-destined portion. The source states plainly that *"any numerical
+estimate of affected trade would be speculative."*
+**3. Timing window:** not reached.
+**4. Invalidation:** not reached.
+
+**Hard filters:** not reached — the candidate set is empty, so there is nothing to measure.
+
+**Outcome: REJECTED on part 2, with rule (v) independently sufficient.** Three findings worth the
+space:
+
+1. ⚠⚠ **THE DRILL QUERY REFUSED THE INFERENCE I WOULD OTHERWISE HAVE SUPPLIED MYSELF.** Asked for
+   US-listed competitors, the source answered that *"a company manufacturing industrial robotic arms,
+   warehouse automation, surgical robots, or autonomous vehicles should not be treated as a direct
+   competitor without evidence that it sells robots matching the controlled categories."* **That is
+   §4's second-clause test arriving from outside my own reasoning.** ROK, TER and SYM were the names
+   this seat was reaching for; **all three are industrial-arm or warehouse automation, i.e. exactly
+   the substitution the source names as unsupported.** **The money this saved is the whole case for
+   spending the query rather than assuming the sweep's silence was the answer.**
+2. ⚠ **rule (v):** no US-listed company above $10B is identified as a buyer, reseller or
+   disclosed-dependent on the restricted robots. The named affected supply base is **Unitree** —
+   **private and Chinese.**
+3. ⚠⚠ **THE HEADLINES AND THE SUBSTANCE DISAGREE, AND THE SUBSTANCE IS NARROWER.** Bloomberg Law
+   ran *"China Curbs Humanoid Robot Exports"* and CNBC *"china-humanoid-robot-export-controls"*,
+   but **AP reports finished two-legged humanoids are generally EXEMPT** unless assemblable into
+   controlled configurations. TrendForce frames the real victim as **Chinese domestic makers' own
+   overseas growth** — i.e. **the first-order effect is negative for unlisted and China-listed
+   firms, and the beneficiary leg has no sourced US instance.** **Had the thesis been built from the
+   headline rather than the rule text, it would have been built on a category that is not controlled.**
+
+---
+
+### T-2026-12-02-02 — VLO · MPC · PSX · DINO (US refiners) ← Russian refinery outages — REJECTED
+**Company A / the news:** Russian refining disruption following attacks — **15 of 35 major
+refineries** disrupted or fully shut in November, **total utilisation down 45%**; Omsk and Kirishi
+lost ~**two-thirds** of capacity, Ryazan **90%**; **at least 20 regions** on fuel shortages or
+station restrictions; **Gazprom Neft reinstated gasoline purchase limits on 2026-12-01.**
+(newsukraine.rbc.ua, The Moscow Times)
+**Company B / the candidate:** US refiners — Valero, Marathon Petroleum, Phillips 66, HF Sinclair.
+
+**Hard filters — applied BEFORE the thesis, per §4, and they ended it:**
+- **Priced-in (§4): FAIL on all four, and this one is real.** VLO **+7.10%**, MPC **+6.21%**,
+  DINO **+5.87%**, PSX **+5.82%** over 11-23 → 12-01. All exceed the 4% threshold outright, and all
+  exceed it **by 3.5–4.8pp over VOO's +2.34% in the identical window** — so unlike yesterday's
+  table this is **not** the anchor talking.
+- **Correlation (§4):** vacuous — zero open satellite positions, no `driver` field to collide with.
+- **Universe (§3):** not reached.
+
+**Outcome: REJECTED on the §4 priced-in filter, with rule (iii) independently sufficient.**
+
+⚠ **This was the one candidate today with a mechanism that survives the one-sentence test** —
+*"Russian refinery outages reduce global gasoline and diesel supply, widening the crack spreads that
+set Valero's refining margin"* — and whose part 2 was comfortably material (refining is the
+overwhelming majority of each name's revenue) and whose part 3 sat inside the horizon (Q4 results,
+late January). ⚠⚠ **Saying so is the point of the entry: a thesis can be structurally sound in all
+four parts and still be a bad trade because the filter that runs first says you are late.** §4 puts
+the filters before the thesis precisely so that this ordering is not available to be reversed, and
+**the honest record is that this seat ran the filter first and the four parts were never written.**
+
+⚠ **rule (iii), and it is the deeper kill:** the source itself describes **November** disruptions and
+their continuing effects — *"it gives no end date"* — not a 12-01/12-02 action. Russian refinery
+attrition has been running for over a year. **The five-session move is the market pricing a
+months-old condition, which is what being late looks like from the inside.** The only genuinely new
+datum is Gazprom Neft's purchase limits, and that is a **Russian domestic retail** measure with no
+US revenue line attached to it.
+
+---
+
+### T-2026-12-02-03 — RKLB (Rocket Lab) · LUNR (Intuitive Machines) ← NVIDIA's "Kyber Galaxy" space-based data centres — REJECTED
+**Company A / the news:** NVIDIA's Kyber Galaxy push into space-based data centres (Invezz,
+2026-12-01). **Company B / the candidate:** RKLB and LUNR — ⚠ **named explicitly by the source as
+"second-order beneficiaries"**, not constructed at this seat.
+
+**Hard filters — applied first, and they ended it:**
+- **Priced-in (§4): FAIL, and by the widest margin of the day.** RKLB **+17.23%** (49.62 → 58.17),
+  LUNR **+17.13%** (9.75 → 11.42) over 11-23 → 12-01 — **+14.89pp and +14.79pp over VOO.** §4's
+  words are *"you are late"*; a 17% five-session move is not a close call on either basis.
+- **Universe (§3): not reached, and deliberately not asserted.** Both are `us_equity`, NASDAQ,
+  `active`, `tradable`. ⚠ **No market cap was sourced for either, because the priced-in filter
+  killed both before §3 was reached, and a cap figure written here would be an unsourced number.**
+  LUNR trades at **$11.42**, which makes a sub-$10B cap very likely — **recorded as an expectation,
+  not as a §3 finding.**
+
+**2. Dollar path (recorded because it would have failed too):** the source *"does not specify which
+revenue segment of either company would benefit"* and states **no revenue share, no analyst model,
+no contract and no quantified impact** — the beneficiary claim is **asserted rather than
+substantiated.** **3. Timing window:** space-based data centres are a multi-year programme;
+**outside two quarters.**
+
+**Outcome: REJECTED on the §4 priced-in filter; parts 2 and 3 each independently sufficient.**
+
+⚠⚠ **THIS IS THE RESULT OF THE SWEEP-4 EXPERIMENT AND IT DESERVES A PLAIN READING.** Sweep 4 — the
+one that demands the *source* have already named company B and its segment — ran for the second
+session. It returned **exactly one qualifying structure** (as on 12-01, when its single hit
+disqualified itself on §3). **Today its single hit disqualified itself on the priced-in filter
+instead.** ⚠ **Two sessions, two single hits, two self-applied kills, zero theses — and that is the
+sweep working, not failing.** It is still the cheapest route available to the honest answer, because
+the alternative is building the second-order leg at this seat, which is the failure mode §4's
+honest-broker paragraph exists to name. **Worth running again.** ⚠ But note what the hit *was*: a
+*"why Nvidia stock is surging 4%"* article. **A source naming company B is a necessary condition,
+not a sufficient one — the sweep finds the structure, it does not vouch for the analysis.**
+
+---
+
+### T-2026-12-02-04 — the laser-component / critical-minerals tier ← China's germanium, gallium and yttrium controls — REJECTED
+**Company A / the news:** China's export controls on germanium, gallium and yttrium continue to bite
+semiconductor materials, components and equipment. **Quantified downstream effects:** Japan's yttrium
+imports **down more than 90%**; **CO₂-laser delivery times up to 40 months**; germanium-based laser
+component shortages specifically reported. (en.etnews.com, asiaai.fyi)
+**Company B / the candidate:** none reached.
+
+**Outcome: REJECTED on rule (iii), before any candidate was named.**
+
+⚠ **The source is explicit that this is an ONGOING restriction with no new dated action** —
+*"the sources describe an ongoing restriction and resulting delays, not a stated temporary
+suspension"*, and **no end date.** The controls originate in 2023–24. **What is new today is the
+*reporting of effects*, not a transaction or a policy change** — rule (iii)'s exact shape, and the
+most seductive version of it, because the quantified figures (−90%, 40 months) make it *read* like
+fresh news.
+
+⚠⚠ **AND THE SECOND-ORDER LEG WOULD HAVE BEEN MINE, NOT THE SOURCE'S — WHICH IS THE REAL REASON TO
+STOP.** No source names a beneficiary. To get a candidate I would have had to supply the chain
+myself: *CO₂ lasers scarce → fiber lasers substitute → therefore a fiber-laser maker.* **That chain
+is two inferences long and needs an "and also" to stand up, so §4 rejects the mechanism sentence
+before §3 is consulted.** For the record of what the reach would have cost: **IPGP** is the
+substitution name and is **well below the $10B floor**; **COHR** was already rejected on 11-09 and
+**sells CO₂ optics itself, so germanium scarcity is a COST to it, not a tailwind** — the reach would
+have had the sign backwards. **Zero drill queries were spent here. The answer was already written.**
+
+---
+
+### T-2026-12-02-05 — sweep: the macro complex, two export-control legs, three unlisted or non-US counterparties, and two European plant actions — REJECTED
+**Seven items, disposed as one, ZERO drill queries spent.**
+
+| Item | Shape | Disposal |
+|---|---|---|
+| **The macro complex** — October JOLTS **7.74M** vs ~7.4M est. (highest since May 2024); November ISM manufacturing **55.4** vs 55.0, new orders 56.9, employment 54.2; 10-year back **above 5%**; Dec 9 FOMC priced **>90%** for +25bp, **9.1%** for +50bp | **No Company A** | **part 1.** A repricing is not a transaction. The sources state plainly that *"no individual US companies were identified as directly announcing a knock-on operational or financial impact."* The standing macro object, unchanged. |
+| **NVDA export-control subpoenas**; Huang before lawmakers; CFO reaffirms demand exceeds supply; **Megaspeed $13.3B** of contracts for NVDA AI hardware incl. an Alibaba subsidiary | First-order + §3 on every counterparty | **rule (iv)** on NVDA (the headline name, not a second-order candidate). **Megaspeed is private**; the Alibaba subsidiary is **non-US**. ⚠ **AND A rule (iii) FLAG ON THE FIGURE THE MECHANISM WOULD RUN ON:** the source reports NVDA remaining performance obligations *"rose 15% YoY to **$2.671 billion**"* — **implausibly small for NVDA at current scale.** Not corrected here, because correcting it is not this seat's job; **recorded as a reason not to build on it.** |
+| **Phoenix Tailings / St George Mining** binding long-term rare-earth supply agreement, Araxá (Brazil) → the planned Freedom Project; Phoenix's **$375M / 500,000 sq ft** Eastman Business Park separation facility | §3 on both legs | **§3.** **Phoenix Tailings is PRIVATE** (Massachusetts); **St George Mining is Australia-listed.** ⚠ And **part 2 independently**: the sources disclose **no value, volume, pricing or duration for the agreement itself** — the $375M is Phoenix's own October capex, a different object. |
+| **Shell Energy Europe / RWE–KKR JV** — 15-year PPAs, ~**690 MW** = 25% of Norfolk Vanguard East & West's combined **2.8 GW** | rule (v) + part 2 | **rule (v):** the source *"does not name the specific RWE–KKR legal entity."* ⚠ **part 2 is the cleaner kill: Shell is the power BUYER.** The item touches a **cost** line, and 690 MW of UK offshore power is immaterial against Shell's revenue base. A 15-year PPA is also **outside the two-quarter horizon** (part 3). |
+| **Ford — closure of its last German passenger-car line at Cologne**, ~**2,300 jobs** | part 3 | **part 3 / rule (vi).** Planned for **mid-2028** — roughly six quarters beyond the §4 horizon. No vehicle volume or supply share reported, so part 2 fails too. |
+| **Stellantis — production pauses at Mulhouse, Sochaux and Rennes; Sochaux night shift eliminated**, December 2026–January 2027 | part 2 + wrong sign | **part 2:** *"no vehicle quantity or global/US supply share reported."* ⚠ STLA is US-listed and above the floor, but it is **the victim, not a second-order beneficiary**; the beneficiaries would be European competitors, and the ones that matter (Renault, VW) are **non-US**. |
+| **Boysen Battery Components Hungary Kft.** — Nyíregyháza battery-components plant suspended on environmental and fire-safety findings, **HUF 60M** fines | §3 + part 2 | **§3:** private, Hungarian. **part 2:** no battery-component volume or supply share reported, and no reopening date. |
+
+---
+
+#### WHAT THIS RUN FOUND, STATED WITHOUT PADDING
+
+**Five theses written, ZERO accepted, zero BUY intents, and no bar was lowered to reach that number.**
+Four sweeps and one drill query against a full §6 cap, an inactive breaker and $30,000 of undeployed
+satellite cash — **nothing structural prevented a trade today; the candidates did.**
+
+The disposals divide cleanly, and the division is the useful part:
+
+- **Two died on the §4 priced-in filter** (refiners, RKLB/LUNR) — and for the **first recorded time
+  against a benign benchmark**, so they are **true positives**, not the anchor artifact that
+  dominated yesterday's table.
+- **Two died on part 2 for want of a number that does not exist anywhere** (robots, after a drill
+  query spent specifically to find out; the Shell PPA).
+- **One died on rule (iii)** as an ongoing condition re-reported as news (germanium/yttrium) — the
+  most seductive item of the day, because its quantified effects read like fresh disclosure.
+- **The residue died on §3** (private or non-US counterparties) **or part 1** (the macro complex,
+  which has no Company A and will not acquire one).
+
+⚠⚠ **THE MOST USEFUL SINGLE LINE IN TODAY'S LOG:** the robot drill query **named the exact
+substitution this seat was about to make** — ROK, TER and SYM are industrial-arm and
+warehouse-automation names, and the source states unprompted that such companies *"should not be
+treated as a direct competitor without evidence."* **The reach was caught by a source, not by my own
+discipline, and it is worth paying for queries that can do that.**
+
 ### 2026-12-01 (07:02 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$97,068.38** at the
