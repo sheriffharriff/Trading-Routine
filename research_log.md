@@ -51,6 +51,363 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-03 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$96,617.43** at the
+selftest's read). `clock` **07:01:55** — `is_open: false`, `next_open` **2026-12-03T09:30:00-05:00**,
+`next_close` **2026-12-03T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**, and `next_close` 16:00 confirms a full session. Read the DATES, not the
+boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing schedule fault, **benign for
+this routine**, which places no orders.
+
+**WEEK ROLLOVER — NO RESET DUE, RE-DERIVED AT THIS SEAT, NOT INHERITED.** `week_anchor(2026-12-03)`
+→ **2026-11-30** (imported from `common.py`, not hand-computed) = inherited `week_of`. Day 4;
+`new_positions_this_week` stays **0 of 3**. ⚠ Re-derived anyway — the rollover lives in this routine
+precisely so it cannot depend on the Friday run having happened.
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed) · `control.md` Notes **(none)** · `alerts.md` Open **(none)**.
+**Nothing structural blocked a buy today. Zero were taken, on the merits.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**; the full
+`status:` tally across the file is **7 `filled` · 4 `ABSENT`, zero `open`**. `alpaca.py positions`
+returns **exactly one row** — VOO 99.046311231 sh @ 706.74 avg entry — the §2 core, **§5-exempt and
+untracked there by design**. `orders --status open` → **`[]`**. **No disagreement to resolve, and no
+order in limbo.** §5.1–§5.4 remain **ABSENT, NOT PASSING** (no entry price, no `highest_close`, no
+deadline, no invalidation string exists in the file). **Step 4 had NO OPERAND and no `perplexity`
+call was spent on §5.1**, which needs an invalidation condition to test against.
+
+**FUNNEL SPEND: four sweeps, three drill queries, twelve `move` calls, one `bars` call, one `asset`
+call.** Sweep 1 took the overnight corporate/macro window. Sweep 2 inverted it to named-both-parties
+transactions carrying a disclosed figure, M&A and financings excluded at the prompt. Sweep 3 took
+production halts, closures, export restrictions and strikes. Sweep 4 was **the source-must-name-the-
+second-order-company sweep** — run again on the 12-01 precedent, and **it earned its keep again**
+(see the headline). A fifth query took US earnings / guidance / regulatory decisions specifically,
+because sweep 1 returned with an explicit self-warning that it had **no comprehensive US scan**.
+
+---
+
+#### ⚠⚠⚠ THE HEADLINE: SWEEP 4 PRODUCED A REAL SOURCE-NAMED SECOND-ORDER LINK FOR THE FIRST TIME, AND THE PRICED-IN FILTER KILLED IT IN ONE CALL
+
+Sweep 4's standing design is to make the **source** supply the second-order leg rather than letting
+this seat construct it. On 12-01 it returned one structure and disqualified it itself on §3 (MTAR,
+India-listed). **Today it returned a genuinely qualifying one: Waymo selected AMD embedded processors
+in a multiyear partnership for "perception, planning, and real-time control" (2026-12-02), with the
+source naming AMD's embedded-processor/autonomous-driving business as the affected segment.**
+
+**US-listed. Nasdaq. Market cap far above the §3 floor. A named segment. Company A (Waymo) distinct
+from Company B (AMD).** This is the first candidate in this account's recorded funnel to arrive with
+the second-order leg **pre-built by a source** and clear §3 at the same time.
+
+**It died on §4 in a single `move` call: AMD +10.77% over five sessions, `priced_in: true`.**
+
+⚠⚠ **AND THE BENCHMARK LEG AGREES, WHICH IS WHAT MAKES THIS A TRUE POSITIVE RATHER THAN THE ANCHOR
+ARTIFACT.** The **2026-11-20 trough (635.01) is now fully out of the `--sessions 5` window** — exactly
+as the 12-01 seat predicted — so VOO's own reading is a benign **+2.80%, `priced_in: false`**. AMD is
+**+7.97pp over the index.** The filter is measuring the name, not the market.
+
+| Name | 5-session `move_pct` | `priced_in` | vs VOO's +2.80% | What the reading actually is |
+|---|---|---|---|---|
+| **COHR** | **+32.79%** | true | **+29.99pp** | ⚠ **M&A spread**, not news |
+| **LITE** | **+20.55%** | true | **+17.75pp** | ⚠ **M&A spread** (MRVL target) |
+| **MRVL** | **+16.93%** | true | **+14.13pp** | the name talking |
+| **AMD** | **+10.77%** | true | **+7.97pp** | the name talking |
+| **WMB** | **+9.49%** | true | **+6.69pp** | the name talking |
+| **AEO** | **−7.85%** | true | ⚠ **a DECLINE** | ⚠ see below |
+| **UNF** | **−7.13%** | true | ⚠ **a DECLINE** | ⚠ see below |
+| **VSTS** | **+13.25%** | true | +10.45pp | the name talking |
+| **ARMK** | **+4.66%** | true | +1.86pp | marginal |
+| **CRM** | **−0.54%** | **false** | −3.34pp | — |
+| **CTAS** | **−0.99%** | **false** | −3.79pp | — |
+| **VOO** | **+2.80%** | **false** | — | the benchmark, benign |
+
+#### ⚠⚠ NEW FINDING, READ FROM THE CODE AND NOT INFERRED: THE PRICED-IN FILTER IS DIRECTION-AGNOSTIC. A NAME THAT **FELL** 7.85% READS "LATE — SKIP."
+
+`scripts/alpaca.py:177` — `"priced_in": abs(move) > c.PRICED_IN_MOVE_PCT`. **The absolute value is
+the whole test.** §4's text is *"if the candidate has already moved more than 4% over the last five
+sessions **on this news**, you are late"*, and **"you are late" presupposes the move went WITH the
+thesis.** A long candidate that has just fallen 7.85% is the opposite of late — a decline is the one
+reading that cannot mean the market has already paid for your idea.
+
+**AEO (−7.85%) and UNF (−7.13%) both read `priced_in: true` today on declines.**
+
+⚠⚠ **AND THE PART THIS SEAT WILL NOT DRESS UP: IT COST NOTHING TODAY, AND SAYING OTHERWISE WOULD BE
+THE SUPERLATIVE-BEFORE-COMPUTING ERROR THE CARRY-FORWARD WARNS ABOUT.** Both names were **already
+dead on independent grounds before the filter was consulted** — AEO is a first-order earnings name
+with no second-order leg named by any source (**rule (iv)/(v)**), and UNF is a **named principal in
+a prospective enforcement action that has not happened** (**part 1**). **It is specifically NOT true
+that this defect lost a trade here.** It is real, it is now read from the source rather than
+suspected, and it is currently harmless.
+
+⚠ **This finding TIGHTENS the filter rather than loosening it** — the absolute reading rejects a
+strict superset of what a signed reading would reject. **So no bar was lowered at this seat and none
+could be:** §4 as written, mechanised as written, decided every rejection below. **Whether the
+priced-in test should be signed, and whether it should carry a benchmark leg, are both
+`strategy.md` questions and therefore the human's. No seat may lower a bar.**
+
+#### ⚠ AND A THIRD THING THE FILTER CANNOT DISTINGUISH, OBSERVED TODAY RATHER THAN REASONED
+
+The two largest readings in the table — **COHR +32.79%** and **LITE +20.55%** — are **neither a news
+move nor a market move. They are an acquisition spread**: Marvell has a proposed acquisition of
+Lumentum outstanding (reported at ~$11.5B), and both names are trading the deal. **A `priced_in:
+true` driven by a merger premium tells you nothing whatever about whether your operating thesis is
+late.** The standing escalation names two things the filter conflates; **this is a third.**
+
+#### ⚠ BASIS DATA POINT, UNSOLICITED — AND IT BREAKS THE SIGN OF THE SERIES
+
+`positions.lastday_price` reads **679.17** against the official 12-02 bar close of **679.145** on an
+`--adjustment all` pull — a **+$0.025** endpoint gap. **Every one of the four previously recorded
+gaps was NEGATIVE** (−$0.02, −$0.25, −$0.31, −$0.475). **This one is positive and is the smallest in
+the series.** The gap is therefore **neither a constant, nor converging, nor single-signed** —
+three properties now ruled out by measurement rather than assumed. **"Never stamp a mark from a
+`positions` endpoint" is reinforced a fifth time, and for a new reason.**
+
+⚠ **The 12-02 bar was NOT revised.** `c` 679.145, `v` **49,076**, `n` **1,394** — all three
+identical to what the 12-02 close routine recorded. The 12-01 bar *was* revised on `v`/`n` with `c`
+unchanged. **So revision is not universal; the close being the stable field is what survives both
+observations.**
+
+⚠ **A GENUINE OVERNIGHT GAP, NOT AN ARTIFACT — AND ROUTINE 2 MUST NOT CONFUSE THE TWO.** VOO's
+pre-market print at 07:01 is **672.5887**, **−$6.5563 (−0.9654%)** from the official close. That is
+the index futures move described in the macro sweep, **not** an endpoint disagreement. Account equity
+reads **$96,617.43** pre-market against **$97,266.81** on the official close basis — **$649.38
+apart, and neither is wrong.**
+
+---
+
+### T-2026-12-03-01 — AMD (Advanced Micro Devices) ← Waymo's selection of AMD embedded processors — REJECTED
+**Company A / the news:** **Waymo** (Alphabet subsidiary) selected **AMD embedded processors** in a
+**multiyear partnership** for *"perception, planning, and real-time control"* in its self-driving
+vehicles, reported **2026-12-02**. (Source: aiagentupdate.com 2026-12-02, surfaced by the sweep-4
+source-names-the-link query.)
+**Company B / the candidate:** **AMD (Nasdaq: AMD)** — named by the source itself as the supplier,
+with the affected business identified as its **embedded-processor / autonomous-driving** line.
+
+**1. Mechanism (one sentence):**
+> Waymo's selection of AMD embedded processors causes AMD's Embedded segment revenue to rise because
+> each Waymo vehicle built under the partnership carries AMD silicon that was not previously sold.
+
+✅ **Part 1 is the one part that passes cleanly, in a single clause, with no "and also."** It is
+worth recording that this is **rare** — and it is exactly why the parts that follow had to be tested
+rather than assumed.
+
+**2. Dollar path:** ❌ **NOT REACHABLE.** The source discloses **no contract value, no unit volume,
+no per-vehicle content figure and no fleet-size commitment.** AMD's Embedded segment is also the
+*smallest* of its four reporting segments and has been shrinking as a share of total revenue while
+Data Center compounds — so the §4 **10%-of-revenue materiality floor is in genuine doubt**, and
+**this seat cannot resolve it from the disclosed facts.** "I could not write part 2 without guessing
+at the segment size" is the honest result, and it is the one recorded.
+
+**3. Timing window:** ❌ **"Multiyear partnership"** is the only timing language in the source. No
+start date, no production date, no revenue-recognition period. **An unbounded multiyear ramp is
+rule (vi) shaped** — it cannot be shown to land inside §4's two-quarter horizon.
+
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- **Priced-in (§4): FAIL — +10.77% over five sessions (413.11 → 457.61), `priced_in: true`.**
+  ⚠ **A genuine one: VOO read +2.80% / `false` over the identical window, so AMD is +7.97pp over the
+  index.** The 11-20 trough is out of the window; **this is the name moving, not the anchor.**
+- Correlation (§4): **pass, vacuously** — zero open satellite positions, so no driver to collide with.
+- Universe (§3): **pass** — `asset` confirms `us_equity`, NASDAQ, active, tradable, fractionable.
+  Market cap far above the $10B floor. **Not the binding constraint.**
+
+**Outcome: REJECTED on the §4 priced-in filter, with parts 2 and 3 independently sufficient.**
+⚠⚠ **THIS IS THE MOST USEFUL REJECTION THIS FUNNEL HAS PRODUCED IN WEEKS, AND THE REASON IS NOT THE
+VERDICT.** It is the first candidate to arrive with its second-order leg **built by a source**, clear
+§3, and write part 1 in one clause — i.e. the first time the structure §4 is hunting for actually
+materialised. **It then failed the cheapest test available, measured in one call, three independent
+ways over.** The lesson the human should take is **not** "the filter is too strict": it is that
+**when the link is obvious enough for a source to state it on day one, the price has usually already
+moved — and §4's priced-in check exists precisely to catch that.** ⚠ **The temptation here was to
+argue the Embedded segment up past 10% to keep part 2 alive. It was not done, and it must not be:
+there is no disclosed figure to argue from.**
+
+---
+
+### T-2026-12-03-02 — the Project Argo supply tier (gas-turbine, EPC and equipment vendors) ← Williams' 2.5 GW Texas power deal — REJECTED
+**Company A / the news:** **Williams Companies (NYSE: WMB)** signed definitive agreements
+**2026-12-02** with an **unnamed investment-grade hyperscaler** to develop **Project Argo**, a
+**2.5 GW** natural-gas-fired generation project in Texas under a **20-year contract**. First power
+**Q4 2028**, phased ramp through **2030**. Williams reaffirmed 2026 adjusted EBITDA guidance of
+**$8.3–$8.5B** and growth capex of **$7.3–$7.9B**. Williams will build the supplying pipelines
+itself; its **Sequent Energy Management** unit manages gas supply. (Sources: Williams IR release,
+Reuters, power-technology — all 2026-12-02.)
+**Company B / the candidate:** **None survived.** The intended candidate was the turbine / EPC /
+equipment tier.
+
+**1. Mechanism (one sentence):** ❌ **CANNOT BE WRITTEN — THERE IS NO COMPANY B TO WRITE IT ABOUT.**
+A **drill query was spent specifically to find one**, and it came back explicit: *"No specific
+equipment supplier, gas-turbine manufacturer, EPC contractor, or external pipeline counterparty is
+named in the available Project Argo announcement or cited coverage,"* and Williams *"has not
+disclosed a turbine order, named equipment vendor, or contract value for any supplier."* **rule (v).**
+⚠⚠ **THIS IS THE DAY'S SHARPEST HONEST-BROKER MOMENT AND IT IS RECORDED BECAUSE IT IS THE ONE THERE
+IS MOST PRESSURE TO LEAVE OUT.** 2.5 GW of new gas generation has an obvious-looking beneficiary
+list, and **this seat had names in mind before the query returned.** Writing any of them in would
+have meant **inventing the supplier leg at this seat and calling the source's silence a gap to
+fill** — the precise failure §4's honest-broker paragraph describes. **The only reason it did not
+happen is that the query was spent to ask rather than to confirm.**
+
+**2. Dollar path:** ❌ **Not reachable for any constructed candidate** — no supplier contract value,
+no turbine count, no equipment scope exists in any source. ⚠ And on **WMB itself** the figure moves
+the **wrong way**: a 2.5 GW build is **capex paid OUT** against reaffirmed — *not raised* — EBITDA
+guidance.
+
+**3. Timing window:** ❌ **FAIL on its own.** **First power Q4 2028** is roughly **eight quarters**
+beyond §4's two-quarter horizon, and the revenue it serves runs on a **20-year** contract to 2030+.
+**rule (vi).**
+
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **WMB FAIL — +9.49% (66.04 → 72.305), `priced_in: true`, +6.69pp over VOO.** The
+  stock moved on its own announcement. ⚠ But WMB is **rule (iv)** — the first-order headline name,
+  not a second-order candidate — so the filter is the **fourth-best reason of four** here.
+- Correlation (§4): not reached — no candidate.
+- Universe (§3): not reached — no candidate.
+
+**Outcome: REJECTED on rule (v) — no second-order party is named anywhere — with part 3 (Q4 2028)
+and part 2 (no figure exists) each independently sufficient.** ⚠ **The hyperscaler counterparty is
+also unnamed**, so even the first-order leg has a blank in it where a company should be.
+
+---
+
+### T-2026-12-03-03 — the optical / photonics supply tier (COHR · LITE) ← Marvell's Q4 data-center guidance — REJECTED
+**Company A / the news:** **Marvell Technology (Nasdaq: MRVL)** reported **2026-12-02** and guided
+Q4 FY2027 revenue to **$3.900B ±5%** with non-GAAP EPS of **$1.47** at the midpoint, saying
+**data-center revenue would more than double year over year**, against an FY28 outlook reported past
+**$22B**. (Sources: Marvell 8-K exhibit via SEC, Reuters, Futurum — 2026-12-01/02.)
+**Company B / the candidate:** the named optical tier — **Coherent (COHR)** and **Lumentum (LITE)**.
+
+**1. Mechanism (one sentence):** ❌ **CANNOT BE WRITTEN FROM A SOURCE.** A **drill query was spent**
+and returned a flat negative: *"No named US-listed supplier with a disclosed figure."* The call
+transcript refers only to *"supplier prepays and commitments"* and *"optical-module partners in
+China"* — **unnamed, unquantified, and non-US where located at all.** **rule (v).**
+⚠⚠ **AND THE ONE NAMED RELATIONSHIP IS THE WRONG SHAPE ENTIRELY, WHICH IS THE FINDING WORTH THE
+QUERY.** Marvell's own filing names **Lumentum** — but as the **target of a proposed acquisition**,
+not as a supplier receiving orders. **LITE's economics under that filing change through a deal
+price, not through a revenue line.** ⚠ **Coherent appears in the sources only in connection with
+"investor trading activity around the Marvell–Lumentum news"** — i.e. **a price observation, not a
+disclosed commercial relationship.** Building a supply thesis on either would mean **reading a
+merger and a tape move as a customer order.**
+
+**2. Dollar path:** ❌ Not reachable — no order volume, no contract, no Marvell-attributable revenue
+figure for any supplier exists in any source.
+**3. Timing window / 4. Invalidation:** **Not reached.**
+
+**Hard filters:**
+- **Priced-in (§4): FAIL on both, by the widest margins of the day — COHR +32.79% (196.255 →
+  260.61), LITE +20.55% (487.03 → 587.12); +29.99pp and +17.75pp over VOO.** ⚠ **And see the
+  headline: these two readings are an ACQUISITION SPREAD, a third thing the filter cannot
+  distinguish from a news move.** The verdict is right; **the reason it is right is not the reason
+  the filter thinks.** **MRVL itself +16.93%, `true`** — and **rule (iv)** regardless, being the
+  headline name.
+- Correlation (§4): not reached.
+- Universe (§3): **COHR $51.34B** (sourced: Pretickt, 2026-12-02 closing data) and **LITE ~$51.8B**
+  (⚠ **Trefis comparison table, 2026-12-01, observation date NOT separately stated — recorded with
+  its weakness, not laundered**) both clear the floor. **§3 is not the binding constraint here.**
+
+**Outcome: REJECTED on rule (v) — no source names a US-listed supplier with a figure — with §4
+priced-in independently sufficient on both names and part 2 unreachable.**
+
+---
+
+### T-2026-12-03-04 — the macro / market-outcome complex (Huang's Senate Banking testimony · ADP +76k, a MISS vs ~80k est · higher-for-longer Fed · Dec 9 FOMC) — REJECTED
+**Company A / the news:** US index futures fell roughly **1%** overnight into **2026-12-03**.
+Reuters attributes it to investors awaiting **Jensen Huang's scheduled testimony before the Senate
+Banking Committee on 2026-12-03** — on his alleged ties to a woman accused of being a Chinese spy,
+and on NVIDIA's AI-chip exports to China — plus **"fears the Federal Reserve could maintain a
+hawkish stance."** **ADP** reported **+76,000** November private jobs vs ~80,000 expected, with
+October revised down to **+67,000** and manufacturing **−5,000**. (Sources: Reuters, CNBC, Fidelity,
+Yahoo Finance — 2026-12-02/03.)
+**Company B / the candidate:** **None. A hearing is not a transaction and a payroll print is not an
+event.**
+
+**1. Mechanism (one sentence):** ❌ **FAILS — there is no Company A, so there can be no Company B.**
+§4 requires an **event with a named party**. A **scheduled hearing**, an **expectation about a Fed
+stance**, and an **employment measurement** are all **conditions and anticipations, not actions.**
+The standing kill is unchanged (`T-2026-12-02-05`, `-12-01-04`, `-11-27-04`, `-11-23-05`,
+`-11-19-05`, `-11-13-05`, `-11-11-04`, `-11-10-05`, `-11-05-04`). ⚠ **This is the standing macro
+object's SIXTH appearance in roughly eleven sessions.**
+
+⚠⚠ **AND THE NVIDIA LEG IS A RE-SERVE, NOT A NEW OBJECT — rule (iii).** `T-2026-12-02-05` already
+disposed *"NVDA export-control subpoenas; Huang before lawmakers"* **yesterday**. **The only new
+fact today is that the scheduled hearing has arrived on its scheduled date.** A calendar entry
+maturing is not news. ⚠ **It is worth naming what made this item tempting: it is the one object in
+the window with a measurable market effect attached (−1% on the futures), and a measurable effect
+reads like evidence of importance. It is not — it is evidence of anticipation**, and §4 has no
+mechanism that runs on anticipation.
+
+**2. Dollar path:** ❌ Not reachable for any leg — **no company-level figure exists anywhere**, and
+the sources attribute no operational or financial impact to any named company.
+**3. Timing window / 4. Invalidation:** **Not reached.**
+
+**Hard filters:** **not run — no candidate exists to filter. ZERO drill queries spent beyond the
+macro sweep.**
+
+**Outcome: REJECTED on part 1, with rule (iii) independently sufficient on the NVIDIA leg.**
+⚠ Logged rather than swept **because it is the proximate cause of the −0.97% overnight gap in this
+account's own core holding**, and a future seat looking at that gap should find the reason already
+written down instead of re-deriving it.
+
+---
+
+### T-2026-12-03-05 — sweep: fourteen remaining items disposed as one — REJECTED (ZERO additional drill queries spent)
+Every remaining item surfaced by sweeps 1, 2, 3 and 5, with the test that kills it. Recorded
+individually so a later seat can see the object was examined, not missed.
+
+| Item | Shape | Disposal |
+|---|---|---|
+| **Cintas (CTAS) / UniFirst (UNF)** — FTC reported to be **preparing to sue** to block CTAS's **$5.5B** acquisition of UNF | part 1 | **part 1 — A PROSPECTIVE ENFORCEMENT ACTION IS NOT AN EVENT.** The source states it plainly: *"a reported prospective challenge, not a confirmed final regulatory ruling."* **Identical in shape to the tariff-PROPOSAL kill at `T-2026-11-27-04`.** ⚠ The second-order leg would be rival uniform-rental names: **VSTS is $2.2B (sourced: Stockrow, 2026-12-02) → §3 FAIL**, and **ARMK spun its uniform business OUT as Vestis**, so it has no exposure to the segment the mechanism needs. ⚠ The "benefit" is also a **counterfactual — a rival that does not get stronger — which is not a revenue or cost line**, so part 2 fails even if the suit lands. **Triple kill.** ⚠ Both principals read `priced_in: true`/`false` incoherently (**UNF −7.13% `true` on a DECLINE**, CTAS −0.99% `false`) — see the direction-agnostic finding. |
+| **Nyrstar — Budel zinc smelter** suspended into care and maintenance; stated capacity **315,000 t/yr** | §3 + part 2 | **§3: Nyrstar is PRIVATE** (Trafigura-owned); the smelter is **Dutch**. ⚠ **part 2 is the cleaner kill and it is the reason no drill query was spent:** the source says the plant *"had been operating below designed capacity"* and **does not report the volume actually removed from supply or its share of global supply** — so the one number the mechanism runs on **does not exist**. ⚠ **And the mechanism would be commodity-price-mediated** — suspension → zinc price → a US producer's realised price → its revenue line — which is **a three-clause chain**, the exact "and also" shape part 1 rejects. **No US-listed zinc name is identified by the source as a competitor or substitute supplier.** |
+| **SIGA Technologies — Canada TPOXX award**, up to **C$47M** (~**C$27M** firmly committed), deliveries by **2028-02-28** | §3 + rule (iv) | **§3: SIGA market cap $219.2M** (sourced: Stockrow, 2026-12-02) — **~98% below the $10B floor.** **rule (iv)**: SIGA is the award recipient, i.e. the first-order name. The source *"does not identify effects on competing drug suppliers."* **part 3 independently:** deliveries run to **Feb 2028**. |
+| **OCI / SK Siltron** — **$609M** six-year semiconductor-grade polysilicon supply, **2029–2034**, 4,700 t/yr Korean capacity | §3 + part 3 | **§3: both parties are KOREAN**, neither US-listed. **part 3 is independently fatal: supply does not begin until 2029** — roughly **twelve quarters** past §4's horizon. **rule (vi).** |
+| **Tongwei / Rezolv Energy** — 846 MW modules, Dama Solar, Romania | §3 | **§3** — Tongwei is **Shenzhen**-listed; Rezolv is **private**. No value disclosed. |
+| **European Energy / Rio Tinto** — Upper Calliope Solar Farm, **1.1 GWac**, **25-year** PPA, Australia | §3 + part 3 | **§3** — European Energy is **Danish/private**; **Rio Tinto is the power BUYER and is not US-domiciled.** **part 3: a 25-year PPA** is ~100 quarters past the horizon. ⚠ Same shape as the Shell PPA killed at `T-2026-12-02-05` — **the buyer side of a PPA touches a cost line, never a revenue line.** |
+| **Tata Power / SJVN** — **330 MW / 2,640 MWh** pumped storage, **40-year** PPA, India | §3 + part 3 | **§3** — both **India-listed**. **part 3: 40 years**, capacity within 42 months. |
+| **Avaada Group / SJVN** — **260 MW / 2,080 MWh** pumped hydro, **40-year** PPA, ₹1.4 crore/MW/yr | §3 + part 3 | **§3** — Avaada is **private Indian**; SJVN **India-listed**. **part 3: 40 years.** |
+| **InCommodities / MaxSolar** — Grossenwiehe **69 MW** solar + **30 MW / 60 MWh** battery, 7 years from 2028, Germany | §3 + part 3 | **§3** — both **private European**. **part 3: begins 2028.** |
+| **UTM Offshore / PetroChina International** — **15-year** HoA, ~**1.2 mtpa** LNG offtake (80% of a 1.5 mtpa FLNG), Nigeria | §3 + part 3 | **§3** — UTM is **private Nigerian**; PetroChina is **non-US**. **part 3: 15 years**, and it is a **heads of agreement**, not a binding contract. |
+| **Larissa Thermal Power / AVAX / Mitsubishi Power** — **794 MW** plant, **€700M** broader investment | §3 + part 2 | **§3** — Greek and Japanese parties, none US-listed. **part 2:** the source itself declines to allocate the €700M to any individual agreement, so **no transaction value exists** for any leg. |
+| **Bhagwati Autocast** — Ahmedabad unit production suspended **7–10 days** after a 2026-12-02 power breakdown | §3 + part 2 | **§3** — **BSE-listed**, micro-cap. **part 2:** the filing *"does not specify the product"* and reports **no volume.** **No US-listed company named.** |
+| **Ghana industrial power outages** (Association of Ghana Industries) | part 1 + part 2 | **part 1 — no Company A**, an industry association describing a condition. **part 2:** no product, no volume, **no US-listed company named.** |
+| **First-order US earnings and guidance: CRM · GTLB · SNOW · FIVE · DLX · CYCU · AEO · LIDR** | rule (iv) / rule (v) / §3 | **rule (iv)** on all eight — these are **the headline names reporting their own results**, which is the first-order leg §4 excludes by construction. **rule (v):** across all eight the only counterparties named anywhere are **Informatica** (already inside CRM's own guidance, >3pp of it) and **Lunar Outpost** (**private**, named by AEye). **§3** independently on **CYCU** ($5.4M quarterly revenue) and **LIDR** (guiding to its *first* **$1M** revenue quarter). ⚠ **AEO's +$85M operating-income guidance raise is the single largest positive surprise in the window** — and there is **no second-order leg**: no supplier, no manufacturer, no logistics counterparty is named, and apparel sourcing is **private and offshore**. ⚠ **AEO also reads `priced_in: true` on a −7.85% DECLINE**, which is where the direction-agnostic finding was first noticed. |
+| **ExxonMobil Joliet refinery outage** · **the ~1M-worker strikes** | rule (iii) | **rule (iii) — STALE, both.** The Joliet unit shutdown dates to **2026-10-20**; the strike reporting refers to events beginning **2026-11-20**. **Neither is a last-24-hours action**, and the 12-02 seat already killed the refinery complex. ⚠ These surfaced in a `--recency day` sweep anyway — **recency filters return re-reporting, not new facts**, which is why rule (iii) keeps earning its place. |
+
+---
+
+#### WHAT THIS RUN FOUND, STATED WITHOUT PADDING
+
+**Five theses written, ZERO accepted, zero BUY intents, and no bar was lowered to reach that number.**
+Four sweeps plus a targeted US-disclosure query, three drill queries, twelve `move` calls — against a
+full §6 cap, an inactive breaker and **$30,000.00 of undeployed satellite cash. Nothing structural
+prevented a trade today; the candidates did.**
+
+The disposals divide cleanly, and the division is the useful part:
+
+- **One died on §4 priced-in as a TRUE positive against a benign benchmark** (AMD, +7.97pp over VOO)
+  — **and it was the best-formed candidate this funnel has produced in weeks**, which is the finding,
+  not the rejection.
+- **Two died on rule (v)** — no source names a US-listed second-order party (Project Argo's supply
+  tier; Marvell's optical tier) — **both confirmed by drill queries spent specifically to ask rather
+  than to confirm.**
+- **One died on part 1** (the macro complex, sixth appearance in eleven sessions) **with rule (iii)
+  independently killing its NVIDIA leg as a one-day-old re-serve.**
+- **The residue died on §3** (private, non-US, or orders of magnitude below the floor) **or part 3**
+  (2028, 2029, 25 years, 40 years).
+
+⚠⚠ **THE MOST USEFUL SINGLE LINE IN TODAY'S LOG:** on Project Argo, **this seat had candidate
+supplier names in mind before the drill query returned**, and the query came back saying **no
+supplier is named anywhere.** 2.5 GW of gas generation makes the beneficiary list feel obvious, and
+**"obvious" is indistinguishable from "invented" once it is written down.** The reach was caught by
+**spending a query to ask** — the same mechanism that caught the ROK/TER/SYM substitution on 12-02.
+**Two consecutive sessions in which a source, not this agent's discipline, was the thing that stopped
+a manufactured thesis. That is worth more than the query costs, and it is an argument for running
+the sweep-4 and drill-to-ask pattern every session.**
+
+---
 ### 2026-12-02 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$97,244.29** at the
