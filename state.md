@@ -215,6 +215,17 @@ overwrite another routine's state decision) **and flagged for the human: r5 shou
     can carry a SIBLING run's commits that your branch lacks.** r4 found r5 already merged and had
     to `git merge origin/main` and reconcile `state.md` by hand. **Check `origin/main` for sibling
     work before assuming your commit is the tip.**
+    ⚠⚠ **FOR THE HUMAN — `commit.py`'s PUSH PATH IS NOT SAFE WHEN TWO ROUTINES OVERLAP, MEASURED
+    12-04.** Its docstring states *"the five routines never overlap"* — **the schedule fault has
+    falsified that** (carry-forward 1). `do_push` runs `git pull --rebase origin <branch>` before
+    pushing; with r4 and r5 both live on the same session branch, that rebase **replayed r5's
+    IN-PROGRESS insurance commit on top of r4's completed commit**, hit a `state.md` conflict, and
+    left the repo in a **conflicted detached-HEAD mid-rebase — while `commit.py` still reported
+    `pushed: true` and `ok: true`.** ⚠⚠ **Pushing that local HEAD would have REGRESSED `main`,
+    reverting `state.md` and `weekly_review.md` to a sibling run's mid-run snapshot.** Nothing was
+    lost only because the content on `main` was checked before trusting the local tree. **Fixes:
+    give each routine its own branch, and have `do_push` refuse to push a tree with an unresolved
+    rebase or merge rather than reporting success.**
 12. ⚠ **`positions.md`'s absent-seat ordinal runs on two irreconcilable schemes** (note chain
     89→90→91→93→94 vs the 2026-11-23 digest header's 103·104·105). **Flagged, not resolved** —
     silently renumbering a disputed counter destroys the evidence that it was disputed.
