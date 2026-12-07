@@ -217,7 +217,13 @@ at equity **$96,021.30**. ⚠ **Neither is wrong, and nothing in code reads thes
     settle it: `commit.py` reported `pushed: true` while the work was on neither the remote branch
     nor `main`; a manual push "fixed" it; then **the very next commit reproduced the identical
     signature and landed on `main` with NO manual push and no intervention.** So the signature is a
-    **MERGE LAG, not a push failure**, and the earlier manual push was unnecessary. ⚠⚠ **The rule
+    **MERGE LAG, not a push failure**, and the earlier manual push was unnecessary. ⚠⚠ **CONFIRMED A
+    THIRD TIME AND THE WINDOW IS NOW MEASURED, at this seat:** `commit.py` returned `pushed: true`
+    at 08:41, the first read of `origin/main` **still carried the 07:01 seat's `last_run`**, and the
+    content landed as **`bac003a` between 100s and 120s later, with no manual push and no
+    intervention of any kind.** **Budget ~2 minutes of lag, poll it, and do nothing else.** The
+    prior seat's two checks "fell inside the window" but never timed it; **this is that number, and
+    it is why a seat that reads `main` once and panics is simply reading too early.** ⚠⚠ **The rule
     that conjunction suggested — "absent branch AND absent content on `main` are a push failure" —
     IS WRONG AND MUST NOT BE FOLLOWED; it fired twice on two HEALTHY pushes** and would have raised
     a false `push-failure` alert. ⚠ `pushed: true` is still not evidence on its own; **neither is a
