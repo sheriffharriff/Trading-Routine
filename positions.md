@@ -85,6 +85,18 @@ check that the pull returned the right session. A stored baseline is a *label*, 
 
 *(none — no **satellite** positions have been opened yet. Core VOO exists and is deliberately not tracked here, per the top-of-file rules and the fill note further down.)*
 
+**— 2026-12-07 11:41 ET · `3-midday-management` · RECONCILED, AGREES · **11 non-empty lines / 1,131 B AS FIRST WRITTEN, counted after that write; the correction below then GREW it, and the FINAL committed figure is stamped in `state.md`, OUTSIDE this file, because a precise self-reference is a fixed point.** ⚠⚠ **THIS HEADER'S FIRST DRAFT SAID "four lines, by design" — PREDICTED FROM INTENT BEFORE THE COUNT, AND FALSE BY A FACTOR OF ~3.** It is **REPLACED, not left beside its correction**, and it is recorded rather than quietly fixed because it is carry-forward 5 arriving again, in the one clause that reports on itself, written by a seat that had **just read the warning** — which is the strongest available evidence that the lesson does not survive a seat describing its own output. —**
+Zero satellite blocks (`grep -ci 'status: *open'` → **0**) vs **one** Alpaca row, VOO 99.046311231 sh
+@ 706.74 — the §2 core, **§5-exempt, struck from the working list, not cleared.** §5.1–§5.4 **ABSENT,
+NOT PASSING**: no entry price, no deadline, no invalidation string, and **no `highest_close` has ever
+been stamped** (11 occurrences of the field, one numeric, and it is the template's `0.00`), so **Step 2
+owed no `bars` backfill and Steps 3–5 had NO OPERAND.** ⚠ **Market was OPEN at fire time** (`clock`
+11:40:57, `is_open: true`) — **the first seat today that could have exited, and none was due.**
+`orders --status open` → `[]`. ⚠ **No digest block opened and nothing collapsed:** the file was
+**399,994 B** describing an empty ledger when this seat read it (`wc -c`, not inherited), and the
+lawful minimum write for a day with no positions is a few lines. ⚠ **Neither ordinal scheme in
+carry-forward 12 was incremented** — silently picking one would destroy the evidence that it is disputed.
+
 **— 2026-11-24 07:02 ET · `1-premarket-research` · RECONCILED, AGREES · one line, by design. —**
 Zero satellite blocks (`grep -ci 'status: *open'` → **0**) vs **one** Alpaca row, VOO 99.046311231 sh
 @ 706.74 — the §2 core, **§5-exempt, struck from the working list, not cleared.** §5.1–§5.4 **ABSENT,
