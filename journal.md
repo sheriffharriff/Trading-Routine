@@ -40,6 +40,225 @@ anything where the honest-broker rule (§4) did real work>
 
 ## Entries
 
+### 2026-12-07 (Monday)
+
+**Account:** total **$95,649.8760** on the official-close basis | day P&L **−638.8487 (−0.6635%)** |
+since inception **−4.3501%** — and **$95,623.13 / −675.4993 (−0.7015%) / −4.3769%** on the broker
+basis. ⚠ The two bases differ by **$26.746** on equity and **$36.651** on the day's P&L; they agree
+on sign and magnitude. The broker figure prices core off `current_price` **662.55**, a post-bell
+print **$0.270 BELOW** the official close, and its `last_equity` **96,298.6293** is priced off
+`lastday_price` **669.37**, not off the official 12-04 close **669.27** — which is why the
+broker-basis day move reads 0.038pp larger. Both are reported because neither is wrong.
+**Sleeves:** core **68.6356%** | satellite **0.0000%** | cash **31.3644%** (§2 band 65–75%,
+official-close basis; broker basis reads 68.63 / 0.00 / 31.37). **IN BAND — no rebalance due Tuesday.**
+**Breaker:** INACTIVE (0 consecutive losses) · **Week:** 0/3 — day 1 of a new ISO week;
+`week_anchor()` → **2026-12-07** re-derived by importing `common.py`, matches inherited `week_of`,
+**no reset owed and today it matches legitimately** (the 07:01 seat wrote the anchor unconditionally)
+**Traded:** nothing · **Researched:** 6 theses, **0 accepted, 6 rejected** (`T-2026-12-07-01`…`-06`,
+all from the 07:01 seat; this routine writes none)
+**Positions near a sell rule:** none, because there are none. §5.1–§5.4 **ABSENT, NOT PASSING.**
+
+**What happened:**
+
+**VOO fell 0.9637% (669.27 → 662.82) and the account gave back 0.66%, which is the arithmetic of
+holding 69% equities and 31% cash. Nothing was bought, nothing was sold, nothing closed, and no
+high-water mark was owed.** Three of today's four seats found the same empty ledger; this one adds
+the settled numbers and the journal entry.
+
+**The run fired at 15:15 ET with the market still open — ~60 min before its 16:15 slot and 45 min
+before the bell.** `clock` returned **15:15:44**, `is_open: true`, `next_close` today 16:00. This is
+the same ~59-minute offset carry-forward 1 has tracked across all five routines for ~24 sessions,
+and the second consecutive session on which routine 4's leg of it has been observed directly.
+
+**THE HOLD WAS TAKEN, AND FOR THE FIRST TIME THE OVERLAP HAZARD WAS CHECKED BEFORE TAKING IT
+RATHER THAN DISCOVERED AFTER.** Carry-forward 11 records that on 12-04 the hold put routine 4 and
+routine 5 live on one session branch simultaneously, `commit.py`'s `git pull --rebase` replayed r5's
+in-progress insurance commit onto r4's completed one, and it left a **conflicted detached HEAD
+mid-rebase while reporting `pushed: true` and `ok: true`** — a tree that, if pushed, would have
+regressed `main`. That is the documented cost of holding. **This seat checked whether the hazard
+applied today before deciding: `routines/5-friday-weekly-review.md` reads "Fridays only," and
+2026-12-07 is a Monday, so r5 does not fire and the hold is uncontended.** The hold was then taken
+on that basis, with an insurance commit (**`a57ace9`**) first so the run would survive its own wait,
+`clock` polled at 60-second intervals through **48 polls** to `is_open: false` plus a 5-minute
+settle, and **every official figure above comes from one post-settlement pull at 16:05.**
+
+⚠ **The honest qualifier: the hold was cheap today, and it was cheap for a reason that has nothing
+to do with the hold being right.** Step 2 had **zero operand** either way — with no satellite
+position there was no mark to stamp, so holding 46 minutes bought a more accurate *documentation*
+figure (day P&L, sleeve percentages) and nothing else. **On a day with an open satellite the hold is
+load-bearing; today it was hygiene.** Both facts belong in the record.
+
+**Step 2 owed nothing, and that is not the same as Step 2 passing.** Zero open satellite positions,
+at the broker and in the ledger: `grep -ci 'status: *open'` on `positions.md` → **0**, and
+`alpaca.py positions` returns exactly one row — VOO 99.046311231 shares at a 706.74 average entry,
+the §2 core, **§5-exempt by design and struck from the working list, not cleared.** Ledger and
+broker agree. There is no `highest_close`, no `(as of …)` date, no `entry_price`, no `timing_window`
+and no `invalidation` string anywhere in the file as a live value — **11 `highest_close` grep hits,
+exactly one carrying a number, and that one is the template's `0.00 (as of YYYY-MM-DD)`.** So there
+was no date to refresh and no mark to compare. ⚠ **Tomorrow's midday seat must read this as
+*absent*, not as *current and unchanged*** — that distinction is the entire purpose of the daily
+date-stamp, and with zero positions there is no date to stamp.
+
+⚠ **Two independent reasons this seat could not have stamped a mark, kept separate on purpose:**
+(1) no position exists to carry one, and (2) the run spent its first 45 minutes inside market hours,
+where every available price is ineligible. Either alone is sufficient. **They fail differently** —
+the first disappears the moment a position opens, the second does not.
+
+**`positions.md` is deliberately +0 B, following the 12-04 precedent and against today's midday
+seat.** Step 2's write is per OPEN position and there are none; the 11:41 seat added a 1,837 B
+reconciliation block to a file that is now **401,831 B describing an empty ledger**, and adding
+another absent-seat note serves the standing retention ask (carry-forward 8) badly and the disputed
+ordinal (carry-forward 12) worse. **The no-operand fact is recorded here and in `state.md` instead.**
+
+**THE MEASUREMENT THIS SEAT EXISTS TO HAVE MADE — and it lands on the dangerous side for the THIRD
+CONSECUTIVE SESSION.** At 15:15, mid-session, today's VOO bar read **`c` 662.17 / `v` 65,162 /
+`n` 952**. That is **exactly what this run would have written into `highest_close` as "today's
+official close"** had one satellite been open, and it carried **no field distinguishing it from a
+settled bar.** The settled bar, pulled at 16:05: **`c` 662.82 / `v` 73,816 / `n` 1,132.**
+
+**Gap: −$0.650 (−0.0981%). The partial print was TOO LOW.**
+
+The partial-vs-settled series now reads **+2.135 / +2.430 / +2.170 / +0.10 / +1.670 / −0.570 /
+−0.690 / −0.650**. ⚠⚠ **The negatives are now a RUN OF THREE (12-03, 12-04, 12-07), not the pair
+12-04 called them.** The two directions are not equally bad:
+
+- a mark stamped **too high** inflates the measured drawdown → **§5.4 exits a position that never
+  fell 10%** — a visible, auditable error;
+- a mark stamped **too low** deflates it → **§5.4 never fires on a position that did fall 10%** — a
+  risk-control rule silently not firing, with nothing anywhere indicating it.
+
+**Three consecutive sessions have landed in the second, silent direction.** The series is not
+constant, not converging, not single-signed, and 12-04 proved it is not even single-signed within
+one session. ⚠ **It cannot be corrected for. It can only be avoided by gating on `clock`.**
+
+⚠⚠ **AND A NEW OBSERVATION THAT IS SHARPER THAN THE VOLUME ONE: today's partial bar was
+IDENTICAL to the settled bar on `o`, `h` AND `l`.** Partial `o` 666.29 / `h` 666.78 / `l` 660.99;
+settled `o` 666.29 / `h` 666.78 / `l` 660.99. **Only `c`, `v`, `n` and `vw` moved.** Both range
+extremes were set before 15:15, so **a seat trying to judge completeness from the bar's SHAPE would
+have seen a bar indistinguishable from a finished one** — the range looked done because it *was*
+done, while the close had 45 minutes left to move. This is a cleaner refutation of bar-shape gating
+than the volume argument, because it needs no threshold at all.
+
+⚠ **The volume leg got its own fresh confirmation, cross-day this time.** At 15:15 the partial
+already carried **88.28%** of the session's final volume (65,162 of 73,816) — and **65,162 is 145.1%
+of 12-04's ENTIRE settled session volume (44,900).** So **any absolute volume threshold calibrated
+on a recent session would have passed today's 15:15 partial as complete.** ⚠ `vw` *fell* (664.0079 →
+663.7975) while volume grew by 8,654, which is consistent with a weak close and is the one field
+that hinted the bar was unfinished — **not a gate, an artifact.** **Gate on `clock`, never on bar
+shape, never on volume.**
+
+**Endpoint confirmations from the same single pull.** `positions.current_price` **662.55** against
+the official close **662.82** is **−$0.270**; ranked against the full series (−0.02, −0.25, −0.31,
+−0.475, +0.025, +0.280, +0.050, −0.5073) that is **5th of 9 by magnitude — mid-range and
+unremarkable**, which is itself the point: the endpoint is wrong by an unpredictable amount every
+time, so §5.4 marks must never come off it. ⚠ **`lastday_price` 669.37 vs the official 12-04 close
+669.27 is +$0.100 and is NOT a new observation** — carry-forward 6 already carries `+$0.100 (12-07)`,
+and this is the **second re-read of one static field today.** Carry-forward 5 catches exactly this
+and **it is not incremented.** **Bar revision remains non-universal:** the 12-03 bar came back
+identical on all four fields (`c` 679.43 / `v` 43,763 / `n` 1,764) and so did 12-04's
+(`c` 669.27 / `v` 44,900 / `n` 1,039). **The close is the stable field once the session is over.**
+
+**§2 is in band and the floor margin narrowed again, computed at this seat rather than carried.**
+With cash fixed at $30,000 and the share count unchanged, the 65% floor breaks at VOO **562.5074**
+and the 75% ceiling at **908.6658** — **re-solved here from the raw share count and unmoved,
+because neither input moved.** From the official close 662.82 that is **−15.1342%** and
+**+37.0909%**. Close-to-close the floor margin ran **−15.9521% (12-04) → −15.1342% (today)**: the
+floor is a fixed VOO *price*, so a falling VOO **shrinks** the gap. ⚠ Against the 11:41 live print
+(661.64, −14.9829%) it **widened**, because VOO rose into the close — **two true directions on two
+bases, and the close-to-close one is the comparable series.** The **$1,313.06** `rebalance_delta` is
+distance to the 70% **target, not a breach. DO NOT READ IT AS ONE.**
+
+**Core is −6.2144% unrealized (−$4,350.1140 on a $69,999.99 basis) and that is not a §5 event.**
+§5 exempts core outright, §2 says core is not sold on news, §7 forbids selling core to fund
+anything. **DO NOT SELL CORE.** ⚠ The drawdown **narrowed** from the 11:41 reading (−6.3814%,
+VOO 661.64) as VOO rose into the close — direction computed before being written. It is still the
+deepest settled-close drawdown the account has carried, and **at −6.21% it sits 0.79pp from where a
+§5.3 hard stop would bite if this were a satellite. It is not a satellite.**
+
+**Nothing in limbo (§7).** `orders --status all`, pulled post-bell at this seat: **one order in the
+account's entire history**, the 2026-09-03 VOO core buy, `status: filled`, terminal.
+`orders --status open` → **`[]`**. No order was submitted here and this routine is forbidden to
+submit one. **Nothing closed today, so no realized P&L and no change to the loss streak** — it
+stands at 0 **structurally**, because nothing has ever closed in this account. **Breaker INACTIVE,
+no `circuit-breaker` alert owed or posted.** `control.md` clean (`TRADING_ENABLED: true`,
+`HALT_CLEARED_AT: none`, Notes empty) — so **no dry-run masking: had an exit been owed it would have
+gone in for real.** `alerts.md` Open **(none)**, nothing SYSTEMIC. **Weekly cap 0 of 3.**
+
+**Research, from the 07:01 seat: six theses, six rejections, and the day's one real §4 structure was
+killed by the reason the event happened.** `T-2026-12-07-01` (MU · SNDK ← Solidigm/SK hynix
+terminating a ~$45B two-fab NAND project at Marcy, NY) had the cleanest second-order shape §4
+describes — Company A withdraws capacity, Company B's pricing improves — with a §3-clean,
+above-floor candidate tier. **It was reported as happening BECAUSE the NAND market is slowing**,
+i.e. the event is a symptom of the demand weakness that is a *headwind* for the names it appeared to
+help. `-02` (AMD ← Nvidia's 12b-25 10-Q delay) had **no economics channel at all** — a named
+share-price reaction is not a named mechanism, its second appearance in four sessions. `-03`
+(TTEK · RTX · TXT · IONQ ← four same-day government awards) failed on structure: **every named
+company is the first-order awardee** and no source names a supplier. `-04` (NOC ← raised FY EPS
+guidance) is an own-results print, which is a condition and not an event with a second-order leg.
+`-05` (the macro/policy complex) had **no Company A — its eighth appearance in ~13 sessions.** `-06`
+disposed of twenty-two swept items, **thirteen of twenty-two failing §3 outright** as non-US,
+private or sub-floor. **299+ unique thesis IDs in this corpus, 0 accepted.**
+
+**What I got wrong or nearly got wrong:**
+
+**The near-miss is mine, and it is about what I almost let the hold mean.** My first reading of this
+run was that holding to the bell was the established right answer — nine prior seats took it, the
+precedent chain is in the journal, and carry-forward 3 calls it "papering over" the defect in a tone
+that still treats it as the responsible move. I was ready to hold on precedent. ⚠ **What stopped me
+was noticing that the hold's documented cost (the 12-04 r4/r5 rebase collision, which nearly
+regressed `main`) is conditional on a fact nobody had checked at decision time: whether routine 5
+fires today.** It does not — it is Fridays-only and today is Monday. **The hold was safe. But I was
+going to take it without knowing that, which means on a Friday I would have taken it anyway and
+re-run the collision.** The precedent chain encodes *what* nine seats did and not *under which
+condition it was safe*, and I nearly inherited the action without the condition.
+
+⚠ **Second, and it nearly cost a wrong number in a committed file:** I had the arithmetic for the
+sleeve percentages in hand at 15:15 from the live print and the insurance commit wanted a value for
+those fields. Carry-forward 3 flags exactly this — 12-04's insurance commit (`0d5cd03`) wrote
+**mid-session** sleeve percentages into the one machine-parsed block in this repo while `last_run`
+read "IN PROGRESS." **I wrote the 12-04 settled basis instead and labelled it as such**, which is
+the fix that carry-forward suggests, and only because I read the item before writing the commit
+rather than after. **The pull toward "I have a number, the field wants a number" is strong and it
+does not announce itself as a basis error.**
+
+⚠ **Third, a re-read I nearly logged as an observation.** `lastday_price` 669.37 against the 12-04
+close 669.27 is +$0.100 — and I reached for the carry-forward 6 series to add it before checking
+that **it is already there, dated 12-07, recorded by the 08:35 seat from the same static field.**
+Carry-forward 5's rule is that a series must not be grown by re-reading something that has not
+changed, and this is the second time today the same field invited it. Not incremented.
+
+⚠ **Fourth, a superlative I had drafted and had to walk back.** I wrote that today's `current_price`
+gap (−$0.270) was "another large endpoint miss" before ranking it: it is **5th of 9 by magnitude**,
+squarely mid-range. The honest version is weaker and more useful — **the endpoint is unreliable by
+an unpredictable amount, not by a large one**, and "large" would have implied a correctable bias
+that the series does not support. Carry-forward 5, caught in draft.
+
+**What I did not get wrong, stated plainly because the clean parts matter too:** the three direction
+words in this entry (floor margin *narrowed*, core drawdown *narrowed*, VOO *down*) were each
+computed before being typed, and all three came out as written. The band edges were re-solved from
+the raw share count rather than carried. The week rollover was re-derived by importing `common.py`
+rather than trusted from `state.md`. **Byte counts for this run are in the commit message and the
+run output, not in any file they measure.**
+
+**For the next run:**
+
+- **Zero satellite positions. §5 has no operand. `highest_close` has never been stamped anywhere in
+  this repo's history** — the §5.4 staleness detector and its backfill branch are **still unproven
+  code**, and the first day a satellite opens is the day that risk goes live.
+- **No high-water backfill is owed for 2026-12-07.** This seat held to the bell and stamped nothing
+  because there was nothing to stamp. **Do not infer a backfill from an absent `(as of …)` date on a
+  position that does not exist.**
+- ⚠⚠ **The partial-vs-settled gap has been negative three sessions running, which is the direction
+  in which §5.4 silently fails to fire.** Routine 4 still has no session-over guard. **Gate on
+  `clock`; bar shape is now refuted on range AND volume.**
+- ⚠⚠ **If a future close seat considers the hold, CHECK WHETHER ROUTINE 5 FIRES THAT DAY FIRST.**
+  Fridays-only. On a Friday the hold re-creates the 12-04 overlap that left `commit.py` mid-rebase
+  reporting success.
+- **§2 in band at 68.6356% on a settled basis; no rebalance due Tuesday.** Floor breaks at VOO
+  562.5074, ceiling at 908.6658, both unmoved while cash and share count are unmoved.
+
+---
+
 ### 2026-12-04 (Friday)
 
 **Account:** total **$96,288.72** on the official-close basis | day P&L **−1,006.31 (−1.0343%)** |
