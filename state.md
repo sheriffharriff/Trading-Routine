@@ -19,8 +19,8 @@ that saga is now settled, so it is stated once and short. Nothing substantive wa
 verbatim audit trail lives in `git log` and `journal.md`.
 
 ```
-last_run: 2026-12-07 11:41 ET 3-midday-management — market OPEN (`is_open: true`, next_close 16:00). ZERO satellite positions, so §5.1-§5.4 had NO OPERAND: no exit was owed, missed or suppressed, and no `highest_close` backfill was owed because no position has ever carried one. Exits-only run; opened nothing by design.
-prior_run: 2026-12-07 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL, §7 bars trading when the market is closed, so ZERO orders; staleness gate PASSED and the plan carried zero intents, so the skip cost nothing.
+last_run: 2026-12-07 15:15 ET 4-market-close-journal — ⚠ IN PROGRESS / INSURANCE COMMIT. Fired ~60 min early with `is_open: true` (45 min pre-bell); HOLDING for the post-bell signature rather than stamping a partial bar as a close. Sleeve fields below are the **12-04 SETTLED** basis, deliberately NOT a mid-session print (carry-forward 3). If this line is still here, the session died during the hold.
+prior_run: 2026-12-07 11:41 ET 3-midday-management — market OPEN; ZERO satellite positions, so §5.1-§5.4 had NO OPERAND and no `highest_close` backfill was owed; opened nothing by design.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
