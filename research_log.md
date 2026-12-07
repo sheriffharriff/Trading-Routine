@@ -51,6 +51,360 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-07 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$96,308.52** at the selftest's
+read). `clock` **07:01:41** — `is_open: false`, `next_open` **2026-12-07T09:30:00-05:00**, `next_close`
+**2026-12-07T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market signature, NOT a
+holiday**, and `next_close` 16:00 confirms a full 6.5-hour session. Read the DATES, not the boolean:
+FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing offset, **benign for this
+routine**, which places no orders. ⚠ Per `control.md` no schedule cause is diagnosed from this
+timestamp; it is recorded as an observation, not a finding.
+
+#### ⚠⚠ THE WEEK-ROLLOVER LATENT BUG REACHED ITS TRIGGER DATE TODAY, AND IT WAS HARMLESS ONLY BECAUSE THE COUNTER WAS 0 — EXACTLY AS 12-04 PREDICTED
+
+`week_anchor()` imported from `common.py` → **2026-12-07**, which **equals the inherited `week_of`**,
+so **the prescribed comparison SKIPS the reset.** ⚠⚠ But today is a **genuine new ISO week** (last
+week's real anchor was **2026-11-30**; routine 5 forward-dated the field on 12-04). **The comparison
+that is supposed to fire the §6 weekly reset therefore did not fire on the one day it exists for.**
+Nothing was lost: `new_positions_this_week` was **0**, so a skipped reset and a performed reset are
+the same state. ⚠ **This seat performed the reset UNCONDITIONALLY anyway** — today is in fact a
+Monday, and the forward-dated label is not a reason to carry a spent cap. **Counter 0 of 3,
+`week_of` 2026-12-07 (now correct by date, not by luck).** **The ask for the human stands and is one
+week less hypothetical: routine 5 must write `week_anchor(today)`, not next Monday.**
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed) · `control.md` Notes **(none)** · `alerts.md` Open **(none)**.
+**Nothing structural blocked a buy today. Zero were taken, on the merits.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**.
+`alpaca.py positions` returns **exactly one row** — VOO 99.046311231 sh @ 706.74 avg entry — the §2
+core, **§5-exempt and untracked there by design.** `orders --status open` → **`[]`**: nothing in §7
+limbo. §5.1–§5.4 remain **ABSENT, NOT PASSING** (no entry price, no `highest_close`, no deadline and
+no invalidation string exists in the file to test against). **Step 4 had NO OPERAND and no
+`perplexity` call was spent on §5.1**, which needs an invalidation condition to test.
+
+**FUNNEL SPEND: five sweeps, two drill queries, nine `move` calls, one `bars` call.** Sweep 1 took
+the Friday-evening-to-Monday corporate/macro window (weekend included) and **again returned an
+explicit self-warning that it had no comprehensive US corporate scan** — the same self-warning as
+12-03 and 12-04, now three sessions running, so the same remedy was applied. Sweep 2 inverted it to
+named-both-parties transactions carrying a disclosed figure, M&A and financings excluded at the
+prompt. Sweep 3 took production halts, force majeure, closures, export restrictions, mine
+suspensions and strikes. Sweep 4 was the **source-must-name-the-second-order-company** sweep. Sweep 5
+took US earnings / guidance / regulatory decisions / capacity actions. Sweep 6 (the money-flows-IN
+inversion) was folded into sweep 5's prompt at this seat and run as its own query.
+
+---
+
+#### ⚠⚠⚠ THE HEADLINE: THE DAY PRODUCED ONE GENUINE SECOND-ORDER *STRUCTURE*, AND THE EVENT'S OWN STATED CAUSE POINTS THE OPPOSITE WAY TO THE THESIS
+
+Solidigm (SK hynix's US subsidiary) **terminated its ~$45B two-fab NAND project at Marcy, New York.**
+Cancelled supply is the cleanest second-order shape there is — Company A withdraws capacity, Company
+B's pricing improves — and the NAND producer tier (**MU**, **SNDK**) is §3-clean and above the floor.
+
+⚠⚠ **It dies on its own sourcing, and the kill is the most useful line in today's log: the REASON
+reported for the cancellation is "a slowing NAND market."** The event was **caused by** a demand
+headwind for the very candidates it was supposed to help. A thesis that treats it as a supply
+tailwind is reading one half of a two-sided fact. **Fourth distinct dress of rule (viii): the $45B is
+capex Solidigm will NOT spend — not revenue, not margin, and not at any candidate.**
+
+⚠⚠ **CARRY-FORWARD 10 HONOURED, AND THE ADMISSION IS THE POINT: THIS SEAT HAD "MICRON AND SANDISK"
+IN MIND BEFORE IT ASKED.** The drill prompt named no candidate and asked which publicly traded NAND
+producers any source connects to the cancellation, with what mechanism, what figure and what timing.
+It returned, for **every** name: *"No source provided states that the Solidigm cancellation changes
+[the company]'s NAND supply, pricing, or capital spending"*, *"None reported"*, **"Not stated"** on
+timing — and, unprompted, the caution that the project *"represented planned future capacity, not
+reported existing output"* and that one source **explicitly warns against treating the cancelled
+proposal as lost current NAND production.** ⚠ **Fifth consecutive session in which a SOURCE, and not
+this agent's discipline, applied the kill.** The query was spent to ask. Had it been spent to
+confirm, there was a trade here.
+
+#### ⚠ THE PRICED-IN FILTER'S DIRECTION-AGNOSTIC DEFECT, MEASURED AGAIN — CARRY-FORWARD 9(b)
+
+| Name | 5-session `move_pct` | `priced_in` | vs VOO's **−0.11%** | Reading |
+|---|---|---|---|---|
+| **SNDK** | **+20.58%** | **true** | **+20.69pp** | late, and with the thesis |
+| **MU** | **+12.86%** | **true** | **+12.97pp** | late, and with the thesis |
+| **AMD** | **+6.34%** | **true** | **+6.45pp** | late |
+| **NOC** | **+5.10%** | **true** | **+5.21pp** | late |
+| **RTX** | **+3.95%** | **false** | **+4.06pp** | ⚠ passes absolute, **FAILS the relative leg** |
+| **TTEK** | **+2.59%** | **false** | **+2.70pp** | passes both |
+| **TXT** | **+1.44%** | **false** | **+1.55pp** | passes both |
+| **NVDA** | **−7.78%** | **true** | **−7.67pp** | ⚠⚠ **`true` on a DECLINE** |
+
+⚠⚠ **NVDA is a fresh instance of defect (b):** `alpaca.py:177` takes `abs(move)`, so a **−7.78% fall
+after a bad disclosure** reads *"LATE - skip"*. "You are late" presupposes the move went **with** the
+thesis; here it went against the only thesis anyone would write. **The flag is right by accident and
+wrong in reasoning**, and no seat may lower a bar on that basis.
+⚠ **RTX is the mirror image and is new: the first measured case where the ABSOLUTE filter passes
+(+3.95% < 4%) and the RELATIVE leg FAILS (+4.06pp > 4pp).** Across 12-02 → 12-04 the relative column
+had only ever **agreed with or tightened** the absolute one; today it **disagrees in the direction of
+rejecting**. ⚠ That strengthens carry-forward 9(a) — the relative leg **discriminates** — and it is
+still **evidence, never the test**: RTX is rejected below on **part 1**, not on either column.
+⚠ **Carry-forward 9(d) complement again: TTEK and TXT return a clean PASS on both columns while
+being structurally dead on arrival** (first-order government awards, no Company B).
+
+#### ⚠ ANCHOR POSITION, LEFT EDGE CHECKED FIRST PER CARRY-FORWARD 6
+
+VOO `--sessions 5` → **11-27 670.00 → 12-04 669.27 = −0.11%, `priced_in: false`** — **identical to
+12-04's reading because no session has settled since.** ⚠ **The left edge did NOT move** (11-25's
+658.735 rolled off on 12-04; the window is the same five bars). **Do not read today's `priced_in`
+flips as the anchor shifting — the benchmark is flat and the names are talking.**
+
+#### ⚠ BASIS DATA POINTS, UNSOLICITED
+
+⚠ **`positions.lastday_price` 669.37 against the official 12-04 bar close of 669.27 → +$0.100.**
+Re-derived from a fresh `bars --adjustment all` pull at this seat, **not inherited from `state.md`.**
+This is the **second distinct day** on which the `lastday_price`-vs-prior-close comparison has been
+recorded (12-04's reading was **+$0.050** against 12-03's 679.43) — **counted once per day, per the
+carry-forward 6 warning about growing a series by re-reading a static field.** Both observations are
+**positive**; two is not a sign.
+⚠ **DO NOT file this seat's `current_price` 669.4699 with the endpoint-gap series.** It is a
+**07:01 pre-market print**, and the series is built from post-bell pulls. Equity reads **$96,308.52**
+pre-market against **$96,288.72** on the official-close basis — **$19.80 apart, and neither is
+wrong.** ⚠ **This is the smallest pre-market-vs-close equity spread recorded** (12-04's was $354.59)
+— ranked against that one prior before being called smallest, and on a two-item series that is an
+observation, not a trend.
+⚠ **THE CLOSE IS THE STABLE FIELD, EIGHT BARS RE-PULLED AND ALL EIGHT IDENTICAL** to what prior
+seats recorded post-settlement: 12-04 **669.27**/44,900/1,039 · 12-03 **679.43**/43,763/1,764 ·
+12-02 **679.145**/49,076/1,394 (a **fifth** consecutive identical pull) · 12-01 **679.58**/79,883/2,030
+(revised `v`/`n` holding) · 11-30 **672.82** · 11-27 **670.00** · 11-25 **658.735** · 11-24 **660.67**.
+**Bar revision is not universal.**
+
+---
+
+### T-2026-12-07-01 — MU · SNDK (the US-listed NAND producer tier) ← Solidigm / SK hynix terminating its ~$45B two-fab NAND project at Marcy, New York — REJECTED
+**Company A / the news:** Solidigm, SK hynix's US subsidiary, dropped its proposed two-fab NAND
+plant at Marcy, NY (~**$45B** proposed, ~**$100B** potential over time) and **terminated the Marcy
+land-lease option in early December 2026.** Reuters 2026-12-04, carried in 12-06 reporting. The
+reported reasons: **a slowing NAND market** and **stalled US export-approval discussions** about
+shipping equipment to expand a China facility.
+**Company B / the candidate:** **MU** (Micron) and **SNDK** (SanDisk) — the US-listed NAND producers
+whose pricing would improve if industry supply tightened.
+
+**1. Mechanism (one sentence):** ⚠ **CANNOT BE WRITTEN HONESTLY IN ONE DIRECTION.** The attempt —
+*"Solidigm's cancellation of two NAND fabs causes Micron's NAND average selling price to improve
+because industry supply growth is lower than planned"* — **requires an unstated and contradicted
+assumption**: that the cancellation reduces supply **against demand**. The event's own reported
+cause is **a slowing NAND market**, i.e. demand falling. ⚠⚠ **A sentence that needs you to ignore
+the reported reason for the event is not a mechanism.**
+**2. Dollar path:** ⚠⚠ **FAILS OUTRIGHT, AND THE SOURCE APPLIES THE FAILURE ITSELF.** The project was
+**planned future capacity, not reported existing output**; one source **explicitly cautions against
+treating the cancelled proposal as lost current NAND production**, and separately against treating
+the Indiana packaging project as new NAND-fab capacity. **No source quantifies any reduction in
+industry NAND supply, reports any resulting NAND price change, or identifies revised capital
+spending at SK hynix, Micron, SanDisk or any other producer.** For MU and SNDK the drill returned
+**"None reported."** **There is no segment, no magnitude and no revenue share to write.**
+⚠ **Rule (viii), fourth dress: the only hard figure ($45B) is capex Solidigm will NOT spend** —
+wrong object, and not a revenue or cost line at any candidate.
+**3. Timing window:** ⚠ **FAILS INDEPENDENTLY.** The drill's timing answer for every name was
+**"Not stated."** *"No source states when — if ever — the decision will appear in any company's
+financial results."* A greenfield fab of this scale would have produced wafers **years** out, so even
+the generous reading is **far beyond §4's two-quarter horizon.** → **no deadline can be set.**
+**4. Invalidation:** cannot be written — there is no claim specific enough to falsify. The nearest
+honest candidate (*"a quarterly filing shows NAND ASPs flat or down"*) would be invalidated by **the
+very market condition the sources name as the cause of the event.**
+
+**Hard filters:**
+- Priced-in (§4): **MU +12.86% → FAIL** (`priced_in: true`, +12.97pp over VOO's −0.11%) ·
+  **SNDK +20.58% → FAIL** (+20.69pp). ⚠ Both moves are **with** the thesis direction, so unlike
+  NVDA below the flag is also right in reasoning. **Fourth-best reason of four, recorded last.**
+- Correlation (§4): **no operand** — zero open satellite positions, so no `driver` field exists to
+  collide with. **Vacuously passes; not a pass earned.**
+- Universe (§3): **MU and SNDK are US-listed common stock well above the $10B floor** (MU closed
+  **727.43**, SNDK **~102.46**). **Not the binding constraint, and no market-cap figure was sourced
+  because the thesis died before §3 could matter.**
+
+**Outcome:** **REJECTED — part 1 (the mechanism contradicts the event's own reported cause), part 2
+(no existing supply change, no figure, the source disclaims the inference) and part 3 (no timing, and
+the real horizon is years) each fail independently.** §4 priced-in also fires on both names and is
+**the weakest of the four reasons.** ⚠⚠ **The entry that matters: this seat had MU and SNDK in mind
+BEFORE spending the drill query, and said so. The source, not the discipline, produced the kill —
+fifth session running.**
+
+---
+
+### T-2026-12-07-02 — AMD (and the AI-semiconductor complex) ← Nvidia's delayed 10-Q and its internal-controls disclosure — REJECTED
+**Company A / the news:** Nvidia filed a **Form 12b-25** on 2026-12-04, could not timely file its
+Form 10-Q citing an **ongoing investigation and internal-control weaknesses**, said senior management
+**failed to set an appropriate "tone at the top"** and failed to report required relationships, and
+**withdrew reliance on its earlier internal-control conclusions.** NVDA fell **7.8% Friday** and a
+reported **3.5% in Monday pre-market**.
+**Company B / the candidate:** **AMD** — the stated-benefit candidate whenever Nvidia stumbles.
+
+**1. Mechanism (one sentence):** ⚠⚠ **FAILS AT THE FIRST TEST, AND THE SOURCE SAYS SO IN TERMS.** A
+late filing and a controls weakness **change no revenue line and no cost line anywhere.** Nvidia
+itself states the weaknesses **"had not resulted in a misstatement of previously issued results."**
+The drill asked specifically for a company whose **revenue or cost line** changes — *"not its share
+price, not sentiment"* — and returned: *"the available sources establish **no economics mechanism**
+— such as changed sales, procurement costs, royalties, or other income-statement effects — at
+another publicly traded U.S. company,"* with share-price moves **excluded as non-responsive.**
+⚠ **A named share-price reaction is not a named mechanism** — the standing rule, and its second
+appearance in four sessions (12-04's `-03`).
+**2. Dollar path:** **nothing to size.** No segment, no figure, no revenue share at AMD or anyone
+else. The only quantified items in the whole item are **NVDA's own share-price declines.**
+**3. Timing window:** unwritable. A design-win shift in response to a counterparty's **governance**
+event has no reporting period; Nvidia's own 10-Q deadline (reported as December 9) is a **filing**
+date, not a results effect at a Company B.
+**4. Invalidation:** cannot be written against a claim this diffuse.
+
+**Hard filters:**
+- Priced-in (§4): **AMD +6.34% → FAIL** (`priced_in: true`, +6.45pp over VOO). **NVDA itself reads
+  `priced_in: true` on a −7.78% DECLINE** — ⚠⚠ recorded as a **fresh measured instance of
+  carry-forward 9(b)**, the direction-agnostic defect, **not** as a reason.
+- Correlation (§4): no operand (zero open positions).
+- Universe (§3): AMD is US-listed, far above the floor. Not binding.
+- ⚠ **Rule (iv): AMD's second appearance in three sessions** (`T-2026-12-03-01`, AMD/Waymo, also
+  rejected). The complex (NVDA-adjacent AI semis) is in its **fourth** session of appearances.
+
+**Outcome:** **REJECTED — part 1. There is no Company B, because there is no economics channel at
+all: the event is a disclosure-and-governance event, and its only measurable consequence anywhere is
+a share price.** Sentiment and "AI-trade reassessment" are the standing **market-outcome object.**
+⚠ A query was spent to ask rather than to confirm, and the answer was unambiguous.
+
+---
+
+### T-2026-12-07-03 — TTEK · RTX · TXT · IONQ ← four same-day government contract awards (NASA $1.4B · F135 sustainment $2.5B · US Navy Aerosonde $31M · UK ProQure £12.9M) — REJECTED
+**Company A / the news:** Reported 2026-12-07 — **Tetra Tech** secured a **$1.4B** enterprise
+logistics services contract **from NASA**; **Pratt & Whitney (RTX)** was awarded a **$2.5B** contract
+action for **F135 engine sustainment**; **Textron Systems** announced two competed **US Navy** task
+orders totalling **$31M** for Aerosonde support; **IonQ** was awarded **£12.9M (~$16.7M)** over
+**24 months** under the **UK ProQure** programme.
+**Company B / the candidate:** **none exists.**
+
+**1. Mechanism (one sentence):** ⚠⚠ **§4's STRUCTURE IS ABSENT, NOT FAILED.** In every one of the
+four, **the US-listed company IS the awardee** — the first-order recipient. §4 is *"news breaks about
+Company A; you look for Company B."* Here the news **is** Company A's own revenue. ⚠ The second-order
+leg would be each awardee's **suppliers**, and **no source names a single one.** Same shape as
+`T-2026-12-04-02` (AVAV/AFRL).
+**2. Dollar path:** unwritable even for the first-order legs. ⚠ **No segment share is disclosed
+anywhere**: RTX's **$2.5B** is a sustainment **contract action** (a ceiling and a programme, not a
+booked quarter) against a company with revenue in the high tens of billions; TXT's **$31M** is
+immaterial on its face; IONQ's **$16.7M spread over 24 months** is ~$8M/yr; and the TTEK item's
+**market cap is not established by any source.** **The 10% floor cannot be cleared by any of them on
+the figures given.**
+**3. Timing window:** not sourceable. Sustainment and IDIQ-style awards recognise over years, and
+ProQure is explicitly **24 months** — ⚠ at or beyond §4's **two-quarter** horizon.
+**4. Invalidation:** unwritable with no mechanism and no Company B.
+**⚠ Standing object: the counterparty is a GOVERNMENT** in all four (NASA, DoD/F-35, US Navy, UK
+government) — repeatedly disposed, and the UK leg is additionally **not a US event.**
+
+**Hard filters:**
+- Priced-in (§4): **TTEK +2.59% → pass** both columns · **TXT +1.44% → pass** both ·
+  **RTX +3.95% → `priced_in: false` on the ABSOLUTE test but +4.06pp over VOO, which FAILS the
+  relative leg** — ⚠ the **first measured disagreement in that direction** and recorded as such.
+  ⚠⚠ **TTEK/TXT are carry-forward 9(d) again: a clean pass in front of a dead candidate.** None of
+  these columns is the reason for rejection.
+- Correlation (§4): no operand (zero open positions).
+- Universe (§3): RTX and TXT are comfortably above the floor; **TTEK's and IONQ's caps were NOT
+  sourced**, because the structure failed before §3 could bind. **Recorded as unsourced rather than
+  assumed.**
+
+**Outcome:** **REJECTED — part 1, structure absent: four first-order awardees and no Company B.**
+part 2 fails independently on every leg (no disclosed segment share, and the figures are
+immaterial or are ceilings). ⚠ **The priced-in filter PASSES three of the four names, which is
+exactly why §4 puts the structural test first.**
+
+---
+
+### T-2026-12-07-04 — NOC (Northrop Grumman) ← a raised full-year adjusted-EPS guidance and a reported $110B backlog — REJECTED
+**Company A / the news:** Reported 2026-12-07 — Northrop Grumman **raised FY adjusted EPS guidance to
+$29.35–$29.75 from $28.60–$29.10**, with a **$110B backlog** cited in the same report.
+**Company B / the candidate:** **none named.** The only honest second-order leg is NOC's supply base,
+and **no source names any member of it.**
+
+**1. Mechanism (one sentence):** ⚠ **FAILS: this is an OWN-RESULTS PRINT, which is a condition, not
+an event with a second-order leg.** A company revising its own guidance is **news about Company A**;
+constructing *"NOC's raised guidance causes [unnamed supplier]'s revenue to improve"* would be
+inventing both the company and the causal path. **Standing disposal shape** (the 12-04 sweep's
+"own-results prints and scheduled downtime are conditions, not events").
+**2. Dollar path:** ⚠ the guidance delta is **+$0.75/+$0.65 on EPS at NOC itself** — wrong object for
+a §4 thesis, and **no segment is identified** even for NOC. Nothing to size at any Company B.
+**3. Timing window:** n/a without a Company B.
+**4. Invalidation:** n/a without a mechanism.
+**⚠ Source quality, recorded: this arrived via a SECONDARY source only.** The sweep itself flagged
+that *"the result does not independently verify the company filing or market capitalization."* **No
+primary filing was read at this seat.**
+
+**Hard filters:**
+- Priced-in (§4): **NOC +5.10% → FAIL** (`priced_in: true`, +5.21pp over VOO). Direction is **with**
+  the news. **Recorded last, as the weakest reason.**
+- Correlation (§4): no operand (zero open positions).
+- Universe (§3): NOC is US-listed and far above the floor. Not binding.
+
+**Outcome:** **REJECTED — part 1: an own-results print has no Company B, and no source supplies one.**
+§4 priced-in independently fails. ⚠ Also unverified against a primary filing, which is itself a
+reason not to act on it.
+
+---
+
+### T-2026-12-07-05 — the macro / policy / market-outcome complex — REJECTED
+**The news:** November payrolls showed US firms **SHED 6,000 jobs** (against the ~**90k** consensus
+the 12-04 plan recorded — ⚠ **a large miss, and the biggest macro surprise of the window**);
+Reuters reported the weak print **unlikely to stop the Fed** because inflation remains well above 2%
+and growth above trend; markets still priced a **25bp HIKE at the December 8–9 FOMC**, with a small
+probability of **50bp**; the **dollar firm** and **gold falling** into the meeting; a Washington push
+toward **post-quantum encryption** reported as supportive of cybersecurity names and negative for
+bitcoin; and **AI-regulation uncertainty** weighing on AI valuations.
+**Company B / the candidate:** none.
+
+**1. Mechanism (one sentence):** ⚠⚠ **FAILS — THERE IS NO COMPANY A.** A payroll print, an FOMC
+expectation, a dollar level, a gold level, a policy *theme* and a valuation *mood* are **market
+outcomes and government actions**, not events at a company with an identifiable second-order
+counterparty. **EIGHTH appearance of this standing object in ~13 sessions.**
+⚠ The post-quantum item is the closest to a §4 shape and **still fails**: the sources describe a
+**policy push and a market theme**, explicitly **"rather than identified final regulatory
+decisions"** — **no enacted rule, no compliance date, no contract, no company-level figure.** An
+intention is not a decision; an **investigation** is not a decision either (12-04's standing note).
+**2–4.** unwritable with no Company A and no Company B.
+
+**Hard filters:** not reached. ⚠ **No `move` call was spent on this entry** — a filter cannot rescue
+a thesis with no object, and spending the call would imply it could.
+
+**Outcome:** **REJECTED — part 1, no Company A.** ⚠ **The payroll miss is genuinely large and is
+recorded as such; "large" is not "actionable under §4."** The §6 answer to a 25bp hike two days away
+is that **§5, not a view, governs what this account does** — and it currently holds nothing to govern.
+
+---
+
+### T-2026-12-07-06 — sweep: twenty-two remaining disclosed items disposed as one — REJECTED
+**ZERO additional drill queries spent; ZERO additional `move` calls.** Every item below was disposed
+on a field already returned by the sweeps.
+
+| Item | Kill |
+|---|---|
+| **Lithium de France / Arverne — Renault**, 25,000 t lithium carbonate / 5 yr | **§3**: both legs non-US-listed |
+| **China Sanjiang Fine Chemicals — Jiahua Energy** (gas RMB120M cap; electricity RMB12M cap, 2027) | **§3**: non-US |
+| **D3 Energy — LNG HUB**, ~350,000 GJ/yr, proposed 15-yr SPA | **§3** non-US/private; **part 1**: a **term sheet** is not a transaction; **part 3**: 15 years |
+| **Tungsten West — Wolfram Bergbau und Hütten**, 5-yr tungsten offtake | **§3** non-US; **part 2**: the sweep excluded it itself — **no value or volume disclosed** |
+| **Temas Resources — McLaren Minerals**, ~C$50,000 / 7 weeks | **§3** sub-floor by four orders of magnitude |
+| **MRI Trading — TMSC Trading**, US$4,052,193.47 copper cathode | **§3**: private; **part 2** immaterial |
+| **Initech — Shinyoung Securities**, KRW4.03bn to 2031 | **§3** non-US; **part 3** beyond horizon |
+| **Avaada — SJVN**, 260 MW / 2,080 MWh pumped hydro, 40 yr | **§3** non-US; **part 3**: 40 years |
+| **TKMS**, record €9.033bn order intake, up to 12 Canadian submarines | **§3** German-listed; **part 1**: first-order, and **sweep 4 disqualified it itself** — names no US company |
+| **Moore Threads**, 20,000-GPU AI cluster supply | **§3** Chinese; **part 2** no recognised revenue quantified |
+| **Apollo Micro Systems**, ~₹4.398bn orders from DRDO/PSUs | **§3** Indian; **part 1** first-order direct awards |
+| **NECC — Tata Steel**, ₹781.9M iron-ore transport, 2 yr | **§3** non-US; ⚠ **rule (iii)**: disclosed **2026-09-30**, outside the window |
+| **STI — Samsung**, ₩96.49bn equipment contract | **§3** non-US; **part 1** first-order direct supplier |
+| **Transnet Port Terminals force majeure** (5 SA container terminals, NAVIS malware) | **§3** non-US; **part 2**: **no commodity, no throughput, no duration** — the sweep concluded itself that no specific supply tightening is established |
+| **Reko Diq suspension** after a 2026-12-04 armed attack (copper/gold, Barrick-operated) | **part 2**: the source states **the impact cannot be quantified**; no capacity, no restart date; operator is first-order |
+| **Wendy's (WEN)** — ~**5% of the US system** expected to close in 2026 | **part 2**: 5% of WEN's system is immaterial to any competitor's revenue line; **§3**: WEN itself is far below the $10B floor; **rule (v)**: management commentary at a broker event, no timeline given |
+| **Mercedes-Benz Group** — >€7bn German investment, 2.5 extra unpaid hours/week | **§3**: not US-listed common stock (OTC ADR), cap unestablished |
+| **GM** — reported plan for **+20% North American factory automation by 2028** | ⚠ **the source says it is uncorroborated**; **part 3**: 2028 is far beyond two quarters |
+| **Aurora** — reported cut to its 2026 revenue forecast | ⚠ **uncorroborated per the source**; **part 1** own-results; sub-floor |
+| **Ford** — Q3 profit and raised guidance | ⚠ **the source cannot place it inside the window** — **rule (iii)**; **part 1** own-results print |
+| **Redwire (RDW)** — >$56M Marine Corps orders YTD | **part 2**: **cumulative YTD, no new individual order value**; **§3** sub-floor |
+| **ManTech $85M CBP** · **CloudJuncxion $256M Army** | **§3**: listing/cap unestablished, and CloudJuncxion is described as a **small business** |
+| **Qatar LNG outages** | ⚠ **rule (iii)**: the sources attribute them to a **March** event, not this window |
+
+**Outcome:** **REJECTED, all twenty-two.** ⚠ **The dominant kill is §3 again — thirteen of the
+twenty-two are non-US, private or sub-floor.** Sweeps 2 and 6 keep returning deals whose US-listed
+leg is absent entirely rather than merely on the wrong side, which is worth the human knowing: **the
+sweeps are reaching a global announcement feed, and §3 discards most of it before §4 is consulted.**
+
+---
 ### 2026-12-04 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$96,940.45** at the
