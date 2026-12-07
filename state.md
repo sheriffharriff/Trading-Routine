@@ -16,7 +16,8 @@ RATHER THAN QUIETLY.** The rewrite genuinely cut the file (19,230 → 16,941 B, 
 dropped, only compressed) and **the first commit message says so**. Then the push-verification check
 found the run's work missing from `main` (carry-forward 11), and recording that finding **put the
 file back ABOVE where it started.** ⚠ **Net for the session is a GROWTH, not a cut** — exact figure
-in this run's output and second commit message. **A number that was true when written is not true
+in this run's output and final commit message, **and it grew a SECOND time when that finding had to
+be retracted.** **A number that was true when written is not true
 after the next write; this is carry-forward 5 arriving in the file's own header.** A value needing a
 paragraph belongs in `journal.md`.
 
@@ -216,15 +217,42 @@ is NOT stampable as a `highest_close`** (carry-forward 6).
     <branch>`** then printed `* [new branch]`, and the platform's auto-merge put it on `main` as
     **`ee3be04` "Merge claude/jolly-allen-1j1j9k into main"** within seconds. **The work is safe on
     `main`; it took a manual push to get there.**
-    ⚠ **HONEST LIMIT ON THE DIAGNOSIS:** two causes fit — (a) `commit.py`'s `git push` returned 0
+    ⚠⚠⚠ **RETRACTED BY THIS SAME SEAT, MINUTES LATER, BY THE ONLY EXPERIMENT THAT COULD SETTLE IT.**
+    The addendum commit above (`79c4ee6`) **reproduced the identical signature** — `pushed: true`,
+    `git ls-remote` showing **no** session branch, `git show origin/main:state.md` **lacking** the
+    new content — and **then landed on `main` as `ff76424` with NO manual push and no intervention
+    of any kind.** ⚠⚠ **So the signature is a MERGE LAG, not a push failure**, and by the same
+    token the **first** push almost certainly landed too: the platform deletes the session branch on
+    merge and advances `main` seconds later, and both of this run's checks fell inside that window.
+    **The manual `git push -u` was unnecessary** — it re-created a branch that had already been
+    consumed, and pushed a commit that was already safe.
+    ⚠⚠ **THE RULE PROPOSED ABOVE IS WRONG AND MUST NOT BE FOLLOWED.** "Absent branch AND absent
+    content on `main` together are a push failure" **fired twice today on two HEALTHY pushes.** Had
+    a run acted on it, it would have raised a false `push-failure` alert and taken a corrective push
+    it did not need. ⚠ **The correct rule: `main` is EVENTUALLY consistent. Check the content on
+    `main`, and if it is missing, WAIT AND RE-CHECK before concluding anything.** Carry-forward 11's
+    *"the only correct check is the CONTENT on `main`"* is **necessary but not sufficient** — it
+    needs "…and not on the first read."
+    ⚠⚠ **FOR THE HUMAN — THE REFLEX THIS CORRECTS IS THE DANGEROUS PART.** A seat that sees a
+    lagging merge and reaches for a manual push is, under the 12-04 two-routine-overlap conditions,
+    exactly the seat that pushes a tree it should not. **Today it was harmless because the commit
+    was identical; that was luck, not procedure.**
+    ⚠ **What SURVIVES from the retracted entry, re-verified on a full listing rather than a grep:
+    branch deletion is NOT uniform.** `git ls-remote --heads origin` carries **six** stale
+    `claude/*` branches (admiring-cerf-7bqqvx · -b66xmw · -piaxbk · -tx7p6e · clever-ride-ru9lm2 ·
+    tender-feynman-zwjlwr) while **this** run's branch was deleted after each of its two merges.
+    **So an absent branch carries even less information than carry-forward 11 assumed, and a
+    PRESENT one carries none either.**
+    ⚠ **Original, superseded reasoning retained below so the correction is auditable:** two causes fit — (a) `commit.py`'s `git push` returned 0
     without reaching the remote, or (b) it did reach the remote and the branch was deleted
     immediately while the merge to `main` lagged the check. **They cannot be separated from here**,
     though (b) is weakened by `main` carrying **exactly one** merge of this branch, arriving only
     after the manual push. **The operational rule is the same either way and it SHARPENS
     carry-forward 11 rather than contradicting it: an absent branch alone is not a push failure,
     but ABSENT BRANCH *AND* ABSENT CONTENT ON `main` TOGETHER ARE — and that conjunction fired
-    today.** ⚠ **Every run must check main's CONTENT and, if it is missing, push by hand and
-    re-check. `pushed: true` is not evidence.**
+    today.** ⚠ ~~Every run must check main's CONTENT and, if it is missing, push by hand and
+    re-check.~~ **— THAT INSTRUCTION IS RETRACTED; see above. `pushed: true` is still not evidence
+    on its own, but neither is a single read of `main`.**
     ⚠ **Also refuted: branch deletion is NOT uniform.** `git ls-remote --heads origin` shows **six
     other `claude/*` branches still present** (admiring-cerf-7bqqvx · -b66xmw · -piaxbk · -tx7p6e ·
     clever-ride-ru9lm2 · tender-feynman-zwjlwr) alongside `main`, while `admiring-cerf-vkp6xb` —
