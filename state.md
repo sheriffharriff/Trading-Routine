@@ -11,9 +11,14 @@ refuses to submit while the circuit breaker is active). Keep the `key: value` fo
 ⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count is
 reported in this run's output and commit message, **never inside this file** — a precise
 self-reference is a fixed point (carry-forward 5). **The ask for a cap enforced in code is still
-unactioned, 2 reviews running.** ⚠ **This seat CUT the file rather than growing it** (12-04's merge
-had pushed it to 19,230 B); nothing in carry-forward was dropped, only compressed. A value needing
-a paragraph belongs in `journal.md`.
+unactioned, 2 reviews running.** ⚠⚠ **THIS SEAT'S OWN SIZE CLAIM WAS FALSIFIED BY ITS OWN VERIFICATION STEP, AND IS CORRECTED HERE
+RATHER THAN QUIETLY.** The rewrite genuinely cut the file (19,230 → 16,941 B, nothing in carry-forward
+dropped, only compressed) and **the first commit message says so**. Then the push-verification check
+found the run's work missing from `main` (carry-forward 11), and recording that finding **put the
+file back ABOVE where it started.** ⚠ **Net for the session is a GROWTH, not a cut** — exact figure
+in this run's output and second commit message. **A number that was true when written is not true
+after the next write; this is carry-forward 5 arriving in the file's own header.** A value needing a
+paragraph belongs in `journal.md`.
 
 ```
 last_run: 2026-12-07 07:01 ET 1-premarket-research — six theses written and all six rejected; no BUY, SELL or REBALANCE intent queued, and the §6 weekly reset was performed unconditionally because the prescribed comparison would have skipped it.
@@ -200,6 +205,32 @@ is NOT stampable as a `highest_close`** (carry-forward 6).
     ⚠⚠ **Pushing that local HEAD would have REGRESSED `main`.** **Fixes: give each routine its own
     branch, and have `do_push` refuse to push a tree with an unresolved rebase or merge rather than
     reporting success.**
+    ⚠⚠ **MEASURED AGAIN 12-07, AND IN A NEW SHAPE: `commit.py` REPORTED `pushed: true` WHILE THE
+    WORK WAS ON NEITHER THE REMOTE BRANCH NOR `main`.** Sequence, all of it verified rather than
+    assumed: `commit.py` returned `{"committed": true, "pushed": true, "push_detail": ""}` at 07:11
+    → `git fetch origin main` then **`git show origin/main:plan_today.md` still read
+    `plan_date: 2026-12-04` and `grep -c '^### T-2026-12-07'` on main's `research_log.md` returned
+    **0** → `git ls-remote --heads origin 'claude/jolly-allen-1j1j9k'` returned **nothing** and
+    `git fetch` that branch said *"couldn't find remote ref"* → **no rebase or merge was in
+    progress** (so this is NOT the 12-04 detached-HEAD shape). A manual **`git push -u origin
+    <branch>`** then printed `* [new branch]`, and the platform's auto-merge put it on `main` as
+    **`ee3be04` "Merge claude/jolly-allen-1j1j9k into main"** within seconds. **The work is safe on
+    `main`; it took a manual push to get there.**
+    ⚠ **HONEST LIMIT ON THE DIAGNOSIS:** two causes fit — (a) `commit.py`'s `git push` returned 0
+    without reaching the remote, or (b) it did reach the remote and the branch was deleted
+    immediately while the merge to `main` lagged the check. **They cannot be separated from here**,
+    though (b) is weakened by `main` carrying **exactly one** merge of this branch, arriving only
+    after the manual push. **The operational rule is the same either way and it SHARPENS
+    carry-forward 11 rather than contradicting it: an absent branch alone is not a push failure,
+    but ABSENT BRANCH *AND* ABSENT CONTENT ON `main` TOGETHER ARE — and that conjunction fired
+    today.** ⚠ **Every run must check main's CONTENT and, if it is missing, push by hand and
+    re-check. `pushed: true` is not evidence.**
+    ⚠ **Also refuted: branch deletion is NOT uniform.** `git ls-remote --heads origin` shows **six
+    other `claude/*` branches still present** (admiring-cerf-7bqqvx · -b66xmw · -piaxbk · -tx7p6e ·
+    clever-ride-ru9lm2 · tender-feynman-zwjlwr) alongside `main`, while `admiring-cerf-vkp6xb` —
+    merged by `2cf6293` — is gone. **So "merged then deleted" describes some branches, not all**,
+    and absence of a branch carries even less information than carry-forward 11 assumed.
+
 12. ⚠ **`positions.md`'s absent-seat ordinal runs on two irreconcilable schemes** (note chain
     89→90→91→93→94 vs the 2026-11-23 digest header's 103·104·105). **Flagged, not resolved** —
     silently renumbering a disputed counter destroys the evidence that it was disputed. ⚠ **This
