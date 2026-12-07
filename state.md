@@ -144,7 +144,13 @@ at equity **$96,021.30**. ⚠ **Neither is wrong, and nothing in code reads thes
    MEASURE AFTER THE WRITE.** Instances: 10-20, 10-28, 11-11, 11-12, 12-02 ×2, 12-03, 12-04 ×4,
    12-07 ×2 at 07:01, **and ×3 at this seat** (the §2 floor margin, which **narrowed**; the core
    drawdown, which **deepened**; VOO itself, **down** 0.4038% pre-market — all three recomputed here
-   and two of them reversed the 07:01 seat's direction word within 94 minutes). ⚠ **A number that
+   and two of them reversed the 07:01 seat's direction word within 94 minutes). ⚠⚠ **AND A FOURTH AT
+   THIS SEAT, IN THE PUREST FORM THE CORPUS HAS RECORDED: the addendum commit message states
+   `state.md 22174->22661 B` AND THAT NUMBER IS WRONG — the true size is 22767 B, missed by 106 B.**
+   It was **predicted from the text about to be inserted instead of measured after the write**,
+   which is the one thing this item says not to do, **in a commit message that cannot be amended.**
+   ⚠ **Recorded rather than quietly corrected, because the wrong figure is now immutable in
+   `git log` and a future seat will otherwise read it against a file that disagrees.** ⚠ **A number that
    lands close is indistinguishable from one that is correct**, and **a precise self-reference is a
    fixed point** — put a byte count outside the file.
 6. ⚠⚠ **`highest_close` IS ENTIRELY UNSTAMPED** (no position has ever carried one). First-stamp
