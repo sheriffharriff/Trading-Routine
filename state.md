@@ -19,8 +19,8 @@ that saga is now settled, so it is stated once and short. Nothing substantive wa
 verbatim audit trail lives in `git log` and `journal.md`.
 
 ```
-last_run: 2026-12-07 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL, §7 bars trading when the market is closed, so ZERO orders; staleness gate PASSED and the plan carried zero intents, so the skip cost nothing today.
-prior_run: 2026-12-07 07:01 ET 1-premarket-research — six theses written and all six rejected; no BUY, SELL or REBALANCE intent queued, and the §6 weekly reset was performed unconditionally because the prescribed comparison would have skipped it.
+last_run: 2026-12-07 11:41 ET 3-midday-management — market OPEN (`is_open: true`, next_close 16:00). ZERO satellite positions, so §5.1-§5.4 had NO OPERAND: no exit was owed, missed or suppressed, and no `highest_close` backfill was owed because no position has ever carried one. Exits-only run; opened nothing by design.
+prior_run: 2026-12-07 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL, §7 bars trading when the market is closed, so ZERO orders; staleness gate PASSED and the plan carried zero intents, so the skip cost nothing.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -34,65 +34,76 @@ cash_pct: 31.1563
 open_thesis_ids: none
 ```
 
-⚠ **BASIS CHANGE, DELIBERATE, ANSWERING CARRY-FORWARD 3:** the three sleeve fields above are now on
-the **last OFFICIAL CLOSE** (VOO **669.27**, 2026-12-04 — equity **$96,288.72**), not on the live
-print. A market-closed seat has no settled mark of its own, and a persisted field should carry the
-one basis that is reproducible from a later seat. **The prior seat wrote the pre-market print
-(68.8495) and flagged it; this seat writes the settled basis and flags the change instead.** For the
-record this seat's own **08:35 pre-market print** was VOO **666.57** → **68.7569 / 0.0 / 31.2431**
-at equity **$96,021.30**. ⚠ **Neither is wrong, and nothing in code reads these fields.**
+⚠ **SLEEVE BASIS — UNCHANGED FIELDS, AND THAT IS THE POINT.** The three sleeve fields above still
+read **68.8437 / 0.0 / 31.1563** because this seat kept the prior seat's **last OFFICIAL CLOSE**
+basis (VOO **669.27**, 2026-12-04, re-pulled here and identical) rather than overwriting it with a
+mid-session print. **This is a midday seat with `is_open: true`, so it has no settled mark of its
+own** — and carry-forward 3 records the harm in writing mid-session percentages into the one
+machine-parsed block in this repo. For the record, this seat's own **11:41 live read** was core
+**$65,545.88** / equity **$95,545.88** → **68.60 / 0.0 / 31.40**. ⚠ **Neither is wrong, nothing in
+code reads these fields, and the live figure is in prose where it cannot be mistaken for a settled
+one.** `--days 1` returned **today's partial bar (661.69)**, not a close — carry-forward 6's rule
+held on first contact.
 
 ---
 
-## Where things stand (2026-12-07, routine 2, pre-bell)
+## Where things stand (2026-12-07, routine 3, midday, market OPEN)
 
-- ⚠⚠ **THE MARKET WAS CLOSED AT FIRE TIME AND NO ORDER WAS PLACED.** `clock` 08:35:56 ET:
-  `is_open: **false**`, `next_open` **2026-12-07T09:30:00-05:00**, `next_close`
-  **2026-12-07T16:00:00-05:00**. **Both fields carry TODAY's date — the PRE-MARKET signature, NOT a
-  holiday**, and `next_close` 16:00 confirms a full 6.5-hour session. **strategy.md §7 forbids
-  trading when the market is closed and it overrides both prompts, so this was not a judgment call.**
-- ⚠⚠ **AND THE SKIP COST NOTHING, WHICH IS THE ONLY REASON IT IS NOT AN INCIDENT TODAY.** The plan
-  carried **ZERO BUY / ZERO SELL / ZERO REBALANCE** intents, `core_established` was already `true`,
-  and §2 was in band. **Every one of Steps 3–7 had an empty operand.** ⚠ **Do not generalise from
-  that to the skip being harmless** — see carry-forward 13.
-- **STALENESS GATE PASSED.** `plan_date` **2026-12-07** = today in ET. **No `stale-plan` alert owed
-  and none posted.** Step 2's skip-everything branch did not fire.
-- **Step 3 SKIPPED** (`core_established: true` — the core was bootstrapped 2026-08-06 at VOO 706.74,
-  the one real fill in this repo's history). **This path never runs again.**
-- **Step 4 NO OPERAND · Steps 5–6 NOTHING TO REVALIDATE.** `grep -ci 'status: *open'` on
-  `positions.md` → **0**; broker returns **exactly one row**, the §2 core VOO **99.046311231 @
-  706.74**, §5-exempt and struck from the working list. **`orders --status open` → `[]` pulled at
-  this seat: nothing is in §7 limbo.** **LEDGER AND BROKER AGREE — nothing to reconcile.**
-- **Step 7 NO REBALANCE DUE.** `core_in_band: **true**`, `rebalance_needed: **false**`. Core
-  **68.7569%** live / **68.8437%** settled, both inside 65–75%. The **$1,193.61** delta is
-  **distance to the 70% target, NOT a breach.** ⚠ **Floor breaks at VOO 562.5074, ceiling at
-  908.6658 — re-solved here from the raw share count and the fixed $30,000 and UNMOVED, because
-  neither input moved.** From the 08:35 print that margin is **−15.6116%**, which **NARROWED** from
-  −15.9771% at 07:01 (VOO gave up its pre-market gain) — **computed, not assumed.** **No intraday
-  move of any plausible size brings §2 into play, so polling to the bell could not have changed one
-  thing today.**
-- ⚠ **CORE −5.6838% (−$3,978.69 on a $69,999.99 basis) IS NOT A §5 EVENT.** §5 exempts core; §2 says
-  core is not sold on news. **DO NOT SELL CORE.** The drawdown **DEEPENED** from −5.3018% at the
-  12-04 close and from −5.2740% at 07:01: VOO is **666.57** pre-market against a **669.27** close,
-  i.e. **−0.4038%** — an index move, computed not assumed. ⚠ **At −5.68% this would be 1.3pp from a
-  §5.3 hard stop if it were a satellite. It is not. Exempt is exempt.**
-- **VOO ANCHOR UNCHANGED, THIRD IDENTICAL READING: `move --sessions 5` → 11-27 670.00 → 12-04
-  669.27 = −0.11%, `priced_in: false`.** ⚠ **Identical to 12-04 and to 07:01 because no session has
-  settled since and the left edge did not move.** **Check the left edge before reading any
-  `priced_in` flip as news.**
-- **LAST OFFICIAL CLOSE RE-PULLED AT THIS SEAT AND IDENTICAL: 12-04 = 669.27** (`bars --days 1
-  --adjustment all`; `v` 44,900, `vw` 670.619013). **The close is the stable field.**
-- **FUNNEL: 346 theses, 0 accepted, 67 research dates.** ⚠ **Carried from the 07:01 seat, NOT
-  re-counted here** — routine 2 wrote no thesis. **RE-COUNT IT YOURSELF rather than continuing the
-  arithmetic.**
-- ✅ Selftest **5/5, exit 0**, equity 96,021.30, `trading_blocked: false`. `control.md` clean:
-  `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none`, Notes **(none)**. `alerts.md` Open **(none)**,
-  nothing SYSTEMIC. **Breaker INACTIVE 0/3. Weekly cap 0 of 3.**
-- **WEEK ROLLOVER: NO RESET OWED.** `week_anchor()` imported and run at this seat → **2026-12-07**;
-  inherited `week_of` → **2026-12-07**. **They match legitimately today**, because the 07:01 seat
-  had already written the correct anchor. Counter was already 0. ⚠ **Today is the day carry-forward
-  2's latent bug was due to bite, and it is now PAST without damage** — but only because the counter
-  was zero. **The fix is still owed.**
+- ⚠⚠ **NOTHING TO MANAGE, AND NOTHING SHOULD HAVE FIRED AND DIDN'T.** `grep -ci 'status: *open'` on
+  `positions.md` → **0**, re-run at this seat. Broker returns **exactly one row**: the §2 core VOO
+  **99.046311231 @ 706.74**, **§5-exempt, struck from the working list per the routine's own
+  instruction, not cleared.** **LEDGER AND BROKER AGREE.**
+- **§5.1-§5.4 ABSENT, NOT PASSING.** No entry price, no `highest_close`, no deadline and no
+  invalidation string exists, so **Step 3 had no operand, Step 4 no exit to execute and Step 5
+  nothing to re-status.** ⚠ **"Absent" is not "passing"** — the four rules were not evaluated to a
+  clean result, there was simply nothing to evaluate them against.
+- **NO HIGH-WATER BACKFILL WAS OWED, AND IT WAS CHECKED RATHER THAN ASSUMED.** `grep` finds 11
+  `highest_close:` strings in `positions.md` and **exactly one carries a number — the template's
+  `0.00 (as of YYYY-MM-DD)`.** **No position has ever carried a real mark**, so Step 2's stale-mark
+  failure mode has no surface here. ⚠ **It will the first day a satellite is opened**, and that is
+  the day the §5.4 silent-disable risk becomes live.
+- **MARKET WAS OPEN AT FIRE TIME — the one seat today that COULD have exited.** `clock` 11:40:57 ET
+  `is_open: **true**`, `next_close` **2026-12-07T16:00**, `next_open` **12-08 09:30**. ⚠ **This run
+  fired ~49 min early (12:30 → 11:41, carry-forward 1) and for routine 3 that remains the benign
+  rung of the fault: 11:41 is inside the session, so the early fire did not cost an exit.** Per
+  `control.md`, no schedule cause is diagnosed from this timestamp — it is one more observation on a
+  ~24-session pattern, not a new finding.
+- **NO QUOTE CALL WAS SPENT.** Step 1 says `quote --symbols <every open satellite ticker>`; the
+  ticker list is **empty**, so the call had no argument and was correctly not made. Core is not a
+  satellite and §5 does not reach it.
+- ⚠ **CORE -6.3814% (-$4,466.99 on a $69,999.99 basis) IS NOT A §5 EVENT AND THE DRAWDOWN DEEPENED
+  AGAIN.** -5.3018% at the 12-04 settled close → -5.6838% at 08:35 → **-6.3814% now**, i.e. VOO
+  **661.64** live against a **669.27** close = **-1.1401%** on the session — computed here, not
+  inherited, and the direction word written after the arithmetic. ⚠⚠ **At -6.38% this would be
+  0.62pp from a §5.3 hard stop if it were a satellite — the closest the account has ever come to
+  that line.** **It is not a satellite. §5 exempts core, §2 says core is not sold on news, and §7
+  forbids selling core to fund anything. DO NOT SELL CORE.**
+- **§2 IN BAND, NO REBALANCE DUE, AND NOT THIS RUN'S JOB EITHER.** `core_in_band: **true**`,
+  `rebalance_needed: **false**`; core **68.60%** live / **68.8437%** settled, both inside 65-75%.
+  Band edges **re-solved at this seat** from the raw share count and the fixed $30,000 cash:
+  **floor VOO 562.5074, ceiling 908.6658 — UNMOVED, because neither input moved.** Margin to the
+  floor from the live print is **-14.9829%**, which **NARROWED** from -15.6116% at 08:35 as VOO fell
+  — computed, not assumed. ⚠ **A rebalance would belong to routine 2 in any case; this run is
+  exits-only.**
+- **NO ORDER IS IN §7 LIMBO.** `orders --status open` → **`[]`**, pulled at this seat. Nothing was
+  submitted by this run, so nothing needed verifying to a terminal state.
+- ✅ Selftest **5/5, exit 0**, equity 95,537.95, `trading_blocked: false`. `control.md` clean:
+  `TRADING_ENABLED: **true**`, `HALT_CLEARED_AT: none`, Notes **(none)** — so **no dry-run
+  masking: had an exit been owed, it would have been submitted for real.** `alerts.md` Open
+  **(none)**, nothing SYSTEMIC. **Breaker INACTIVE 0/3. Weekly cap 0 of 3.**
+- **WEEK ROLLOVER: NO RESET OWED, AND VERIFIED AT THIS SEAT.** `week_anchor()` imported and run →
+  **2026-12-07** (today is a **Monday**); inherited `week_of` → **2026-12-07**. **They match, and
+  today they match legitimately**, because the 07:01 seat wrote the correct anchor unconditionally.
+  Counter was already 0. ⚠ Carry-forward 2's latent bug is **past its trigger date without damage**;
+  the fix is still owed.
+- ⚠⚠ **`positions.md` IS 399,994 B DESCRIBING AN EMPTY LEDGER — measured with `wc -c` at this seat,
+  not inherited — and `weekly_review.md` IS 470,096 B.** Carry-forward 8 is unchanged and still the
+  human's to resolve. **This seat added ONE reconciliation block to `positions.md` and collapsed
+  nothing** — no seat has standing to truncate another's prose, and Step 6 of the rollover does not
+  name either file. ⚠ **FINAL COMMITTED FIGURE, STAMPED HERE BECAUSE A PRECISE SELF-REFERENCE INSIDE
+  A FILE IS A FIXED POINT (carry-forward 5): the block is 11 non-empty lines / 1,837 B and
+  `positions.md` is now 401,831 B.** The in-file header carries 1,131 B **as first written** and says
+  so; this is the number a later seat should trust.
 
 ## Carry forward
 
@@ -150,7 +161,16 @@ at equity **$96,021.30**. ⚠ **Neither is wrong, and nothing in code reads thes
    It was **predicted from the text about to be inserted instead of measured after the write**,
    which is the one thing this item says not to do, **in a commit message that cannot be amended.**
    ⚠ **Recorded rather than quietly corrected, because the wrong figure is now immutable in
-   `git log` and a future seat will otherwise read it against a file that disagrees.** ⚠ **A number that
+   `git log` and a future seat will otherwise read it against a file that disagrees.** ⚠⚠ **AND AGAIN AT THIS SEAT, 12-07 11:41, CAUGHT IN DRAFT RATHER THAN AFTER THE COMMIT:** the
+   `positions.md` note's header was written **"four lines, by design"** from intent; the block is
+   **11 non-empty lines**, false by ~3×. **Replaced, not left beside its correction** — and the
+   correction then grew the block it was describing, which is why the final figure now lives in
+   this file and not in that one. ⚠ **The seat had read this item minutes earlier and still wrote
+   the predicted number**, so the only control that has ever worked remains: **do not type a count
+   until after the write, and keep it outside the file it measures.** ⚠ **Three direction words at
+   this seat were computed BEFORE being written and came out as stated** (core drawdown *deepened*,
+   floor margin *narrowed*, VOO *down* 1.14%) — the discipline holds for arithmetic it does not own,
+   and fails on arithmetic about itself. ⚠ **A number that
    lands close is indistinguishable from one that is correct**, and **a precise self-reference is a
    fixed point** — put a byte count outside the file.
 6. ⚠⚠ **`highest_close` IS ENTIRELY UNSTAMPED** (no position has ever carried one). First-stamp
