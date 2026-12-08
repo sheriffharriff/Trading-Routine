@@ -85,6 +85,24 @@ check that the pull returned the right session. A stored baseline is a *label*, 
 
 *(none — no **satellite** positions have been opened yet. Core VOO exists and is deliberately not tracked here, per the top-of-file rules and the fill note further down.)*
 
+**— 2026-12-08 11:40 ET · `3-midday-management` · RECONCILED, AGREES · deliberately short; the
+byte figure for this write is stamped in `state.md` and the commit message, OUTSIDE this file,
+because a precise self-reference is a fixed point (carry-forward 5). —**
+Zero satellite blocks (`grep -ci 'status: *open'` → **0**) vs **one** Alpaca row, VOO
+99.046311231 sh @ 706.74 — the §2 core, **§5-exempt, struck from the working list per the
+routine's own instruction, not cleared.** §5.1–§5.4 **ABSENT, NOT PASSING**: no entry price, no
+deadline, no invalidation string. ⚠ **Step 2 owed no `bars` backfill, counted not inherited:
+`grep -c 'highest_close'` → 167 matches but exactly ONE field line, `positions.md:53`, still the
+template's `0.00` — no mark has ever been stamped, so the stale-mark failure mode (every check
+passing while §5.4 is silently disabled) cannot be live.** ⚠⚠ **Market was OPEN at fire time**
+(`clock` 11:40:48, `is_open: true`, `next_open` TOMORROW) — **the only seat today that could
+lawfully have exited, and none was due; this null comes from an empty ledger, not a shut door.**
+`orders --status open` → `[]`; `--status all` → 1 terminal order, the 2026-09-03 core buy.
+⚠ **No digest block opened, nothing collapsed:** the file was **401,831 B** describing an empty
+ledger when this seat read it (`wc -c`, not inherited), and the lawful minimum for a day with no
+positions is a few lines. ⚠ **Neither ordinal scheme in carry-forward 12 was incremented** —
+silently picking one would destroy the evidence that it is disputed.
+
 **— 2026-12-07 11:41 ET · `3-midday-management` · RECONCILED, AGREES · **11 non-empty lines / 1,131 B AS FIRST WRITTEN, counted after that write; the correction below then GREW it, and the FINAL committed figure is stamped in `state.md`, OUTSIDE this file, because a precise self-reference is a fixed point.** ⚠⚠ **THIS HEADER'S FIRST DRAFT SAID "four lines, by design" — PREDICTED FROM INTENT BEFORE THE COUNT, AND FALSE BY A FACTOR OF ~3.** It is **REPLACED, not left beside its correction**, and it is recorded rather than quietly fixed because it is carry-forward 5 arriving again, in the one clause that reports on itself, written by a seat that had **just read the warning** — which is the strongest available evidence that the lesson does not survive a seat describing its own output. —**
 Zero satellite blocks (`grep -ci 'status: *open'` → **0**) vs **one** Alpaca row, VOO 99.046311231 sh
 @ 706.74 — the §2 core, **§5-exempt, struck from the working list, not cleared.** §5.1–§5.4 **ABSENT,
