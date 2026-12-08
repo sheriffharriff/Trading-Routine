@@ -40,6 +40,153 @@ anything where the honest-broker rule (§4) did real work>
 
 ## Entries
 
+### 2026-12-08 (Tuesday)
+
+**Account:** total **$95,932.1580** on the official-close basis | day P&L **+282.2820 (+0.2951%)** |
+since inception **−4.0678%** — and **$95,918.29 / +261.4807 (+0.2734%) / −4.0817%** on the broker
+basis. ⚠ The two bases differ by **$13.868** on equity and **$20.801** on the day's P&L; they agree
+on sign and magnitude. The broker prices core off `current_price` **665.53**, a post-bell print
+**$0.140 BELOW** the official close **665.67**, and its `last_equity` **95,656.8093** is priced off
+`lastday_price` **662.89**, not off the official 12-07 close **662.82**.
+**Sleeves:** core **68.7279%** | satellite **0.0000%** | cash **31.2721%** (§2 band 65–75%,
+official-close basis; broker basis reads 68.72 / 0.00 / 31.28). **IN BAND — no rebalance due Wednesday.**
+**Breaker:** INACTIVE (0 consecutive losses — 0 **structurally**: nothing has ever closed in this account)
+**Week:** 0/3 — day 2 of the ISO week; `week_anchor()` → **2026-12-07** re-derived by importing
+`common.py`, matches inherited `week_of`, **no reset owed**
+**Traded:** nothing · **Researched:** 5 theses, **0 accepted, 5 rejected** (`T-2026-12-08-01`…`-05`,
+all from the 07:01 seat; this routine writes none)
+**Positions near a sell rule:** none, because there are none. §5.1–§5.4 **ABSENT, NOT PASSING.**
+
+**What happened:**
+
+**VOO rose 0.4300% (662.82 → 665.67) and the account gained 0.2951%, which is the arithmetic of
+holding 68.7% equities and 31.3% cash. Nothing was bought, nothing was sold, nothing closed, and no
+high-water mark was owed.** All four of today's seats found the same empty ledger; this one adds the
+settled numbers, the journal entry and the ClickUp summary.
+
+**The run fired at 15:15 ET with the market still open — ~60 min before its 16:15 slot and 45 min
+before the bell.** `clock` returned **15:15:36**, `is_open: true`, `next_close` today 16:00. Third
+consecutive session on which routine 4's leg of the standing offset (carry-forward 1) has been
+observed directly, and the pattern is now ~25 sessions across all five routines. ⚠ Per `control.md`
+no schedule cause may be diagnosed from a timestamp; the evidence is the pattern, not this print.
+
+**THE HOLD WAS TAKEN, WITH THE OVERLAP HAZARD CHECKED BEFORE TAKING IT.** Carry-forward 11 records
+that on 12-04 the hold put routines 4 and 5 live on one session branch, `commit.py`'s
+`git pull --rebase` replayed r5's in-progress insurance commit onto r4's completed one, and left a
+**conflicted detached HEAD mid-rebase while reporting `pushed: true` and `ok: true`.** That is the
+documented cost of holding. **This seat checked first: `routines/5-friday-weekly-review.md` reads
+"Fridays only" and 2026-12-08 is a Tuesday, so r5 does not fire and the hold is uncontended.** An
+insurance commit (**`5c5debc`**) went out before the wait so the run would survive it, with the three
+sleeve fields written as **`pending`** rather than a mid-session number — carry-forward 3's own cheap
+fix, applied rather than only asked for again. `clock` was then polled at 60-second intervals through
+**44 polls** to the post-bell signature (**16:00:46**, `is_open: false`, **both** dates on
+**2026-12-09**), plus a 5-minute settle, and **every official figure above comes from one
+post-settlement pull at 16:05.**
+
+**STEP 2 HAD ZERO OPERAND, AND THAT WAS COUNTED AT THIS SEAT RATHER THAN INHERITED.**
+`grep -ci 'status: *open'` on `positions.md` → **0**. Broker `positions` returns **exactly one row**,
+the §2 core VOO 99.046311231 @ 706.74, which §5 exempts. `grep -c 'highest_close'` → **168 matches,
+of which exactly ONE is a FIELD line** (`positions.md:53`, still the template's
+`0.00  (as of YYYY-MM-DD)`); the other 167 are prose *about* the field. **No position has ever
+carried a mark, so the stale-mark failure mode the routine warns about cannot be live here.**
+
+**§2 IN BAND, NO REBALANCE DUE.** `core_in_band: true`, `rebalance_needed: false`. Band edges
+re-solved from the raw share count and the fixed $30,000: **floor VOO 562.5074, ceiling 908.6658 —
+UNMOVED, neither input moved.** Margin to the floor **−15.4976%**, **WIDENED** from −15.1342% on the
+12-07 close as VOO recovered ground. ⚠ `rebalance_delta` **$1,224.51** is distance to the 70%
+**target, NOT a breach.**
+
+**CORE −5.8112% UNREALIZED (−$4,067.832002 on a $69,999.989999 basis) IS NOT A §5 EVENT, AND IT
+NARROWED.** From **−6.3039%** at 11:40 and **−6.2144%** on the 12-07 close. ⚠ Yesterday's state file
+flagged that this number had crossed the level that would be a **§5.3 hard stop if core were a
+satellite** and was 0.70pp from −7%; today it moved **away**, to 1.19pp. **§5 exempts core, §2 holds
+it permanently, §7 forbids selling it to fund anything. DO NOT SELL CORE.**
+
+**NOTHING IN §7 LIMBO, RE-CHECKED AT THIS SEAT.** `orders --status open` → **`[]`**;
+`orders --status all` → **one order in the account's entire history**, the 2026-09-03 core buy,
+`filled`, terminal. **No reconciliation was owed and none was invented.** No order from today
+existed to resolve or carry forward, because none was placed.
+
+**Research, from the 07:01 seat: five theses, five rejections, and every structural gate was open** —
+`TRADING_ENABLED: true`, breaker INACTIVE, cap 0 of 3, $30,000 of satellite cash uncommitted,
+`control.md` Notes **(none)**, `alerts.md` Open **(none)**. **The candidates did the rejecting, not
+the rules.**
+
+**What I got wrong or nearly got wrong:**
+
+**1. ⚠⚠ I had one free measurement available at 15:15 and did not think to take it. That is a plain
+miss, not a principled abstention.** Carry-forward 4 is an open, human-facing escalation built on a
+measured series of partial-bar-minus-settled-close gaps (**+2.135 / +2.430 / +2.170 / +0.10 / +1.670
+/ −0.570 / −0.690 / −0.650** — not constant, not converging, not single-signed). I sat at 15:15 with
+the market open, which is **exactly** the condition that produces another entry in that series, and
+one `bars` call would have cost nothing and added a ninth data point to the evidence base for a defect
+the human has not yet actioned. **I pulled bars only once, after the close, and the window is now
+gone.** ⚠ To be clear about why this is not excusable by carry-forward 6: that rule governs **what may
+stamp a `highest_close`** — one basis, one call — and it does **not** forbid a separate diagnostic
+read that stamps nothing. I conflated the two after the fact. **For the next routine-4 seat that
+fires mid-session: capture the partial bar BEFORE you hold, label it `diagnostic — stamps nothing`,
+and compare it to the settled close afterwards.**
+
+**2. ⚠⚠ Step 2 pointed me straight at a partial bar, and what stopped me was the clock call, not
+discipline — and mostly it was the empty ledger.** Step 2 is framed as the thing that matters most
+and says "do this before anything else," and its one command is `bars --symbol <T> --days 1`. Run
+literally at 15:15 with `is_open: true`, that returns a **partial** bar whose `c` is not a close.
+Carry-forward 3 has logged this as a bidirectional defect for eleven seats: a mark too high and §5.4
+sells a position that never fell 10% (visible); **too low and §5.4 never fires on one that did
+(silent, and worse).** I read `clock` before Step 2 and avoided it — but I cannot claim much credit,
+because **with zero satellite positions there was no mark to stamp and the defect had nothing to bite
+on.** On a day with one open satellite the same literal reading writes a bad mark into the one field
+§5.4 depends on. **The ledger's emptiness did the work, not the operator.**
+
+**3. ⚠ I broke an eleven-seat convention by writing nothing to `positions.md`, and a future seat
+could reasonably read that as a skipped Step 2.** Every recent seat appended a short reconciliation
+note there saying there was nothing to reconcile. Those notes are a large part of why the file is
+**403,423 B describing zero positions** and why **167 of 168 `highest_close` matches are prose about
+the field rather than the field** (carry-forward 8). I judged that Step 2's disambiguation — *"a mark
+merely not updated is indistinguishable from one current and unchanged"* — **has no subject when
+there is no mark**, and that the question actually at stake (*did routine 4 run and find zero
+positions, or did it not run?*) is answered by `state.md` `last_run` and the git history, which this
+run writes. ⚠ **But the risk is real and I am naming it rather than burying it: the absence of a note
+is itself ambiguous, which is the exact species of ambiguity Step 2 exists to kill.** Recorded here
+and in `state.md` so the omission is legible as deliberate. **If the human prefers the note, say so in
+`control.md` and the convention resumes** — I am overriding practice on a file-hygiene argument, and
+that is the human's call, not mine.
+
+**4. ⚠ The hold cost 44 polls and bought documentation only — second consecutive session on which
+that is true.** Step 2 had zero operand either way, so 50 minutes of waiting bought a **true close**
+in this entry and the ClickUp summary and nothing else. I would take it again, because a journal that
+labels a 15:15 intra-session print as "the close" is a corrupted permanent record and this file is the
+only narrative the human has. **But it is hygiene, not risk management, and calling it risk management
+would be the flattering version.** On a day with an open satellite the hold is load-bearing.
+
+**5. ⚠ The core-drawdown flag resolved favourably, and I want to be careful not to read that as
+vindication.** Yesterday's seat warned the number was 0.70pp from looking like a §5.3 trigger to a
+reader who missed the exemption. It closed 1.19pp away instead. **The flag was correct to raise and
+would have been equally correct had VOO fallen; today's direction is noise and says nothing about
+whether the warning was good.** What governs is the exemption, not the number.
+
+**6. Nothing was held past an invalidation condition, and no thesis was talked into existence at this
+seat, because there was nothing to hold and this routine writes no theses.** Stated plainly rather
+than dressed up: the genuine near-misses today are items 1–3, and item 1 is a miss rather than a
+near-miss.
+
+**For the next run:**
+
+- **No `highest_close` has ever been stamped, and no backfill is owed as of the 12-08 close.** The
+  one field line in `positions.md` is the **template placeholder** at `:53` and must stay a
+  placeholder — **do not date-stamp a template.**
+- **Nothing was written to `positions.md` today, deliberately** (see item 3). Read the absence as
+  "zero positions, Step 2 had no operand," not as "Step 2 was skipped" — `state.md` `last_run` is the
+  authority.
+- **Carry-forward 1's offset put this seat 45 min before the bell again.** If you are routine 4 and
+  `clock` says `is_open: true`: **capture the partial bar as a labelled diagnostic first** (item 1),
+  then hold to the post-bell signature — `is_open: false` with **both** `clock` dates on **tomorrow**.
+- **Week rollover next due Monday 2026-12-14**, where carry-forward 2's fix is still owed.
+- **Breaker INACTIVE and 0/3 is structural, not earned** — no position has ever closed, so the §6
+  counter has never been exercised against a real loss.
+
+---
+
 ### 2026-12-07 (Monday)
 
 **Account:** total **$95,649.8760** on the official-close basis | day P&L **−638.8487 (−0.6635%)** |
