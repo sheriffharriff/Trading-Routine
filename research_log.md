@@ -51,6 +51,322 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-08 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$95,940.08** at the
+selftest's read). `clock` **07:01:33** — `is_open: false`, `next_open` **2026-12-08T09:30:00-05:00**,
+`next_close` **2026-12-08T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session. Read the DATES, not
+the boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing offset, **15th consecutive
+early firing, benign for this routine**, which places no orders. Per `control.md` no schedule cause
+is diagnosed from this timestamp; recorded as an observation.
+
+**WEEK ROLLOVER: NO RESET OWED, AND FOR THE FIRST TIME IN A WEEK THAT IS TRUE BY DATE RATHER THAN BY
+LUCK.** `week_anchor()` imported from `common.py` → **2026-12-07**; inherited `week_of` →
+**2026-12-07**. They match **legitimately** — yesterday's 07:01 seat wrote the anchor unconditionally
+after the forward-dating bug, so the label is now correct by construction. Today is **Tuesday**,
+mid-week. Counter already **0 of 3**. ⚠ Carry-forward 2's fix is still owed for the *next* rollover.
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed) · `control.md` Notes **(none)** · `alerts.md` Open **(none)**,
+nothing SYSTEMIC. **Nothing structural blocked a buy today. Zero were taken, on the merits.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**.
+`alpaca.py positions` returns **exactly one row** — VOO 99.046311231 sh @ 706.74 avg entry — the §2
+core, **§5-exempt and untracked there by design.** `orders --status open` pulled directly → **`[]`**;
+`orders --status all` → **one order in the account's entire history**, the 2026-09-03 VOO core buy,
+`status: filled`, terminal. **Nothing is in §7 limbo.** §5.1–§5.4 remain **ABSENT, NOT PASSING** (no
+entry price, no `highest_close`, no deadline, no invalidation string exists to test). **Step 4 had NO
+OPERAND and no `perplexity` call was spent on §5.1**, which needs an invalidation condition to test.
+
+**FUNNEL SPEND: six sweeps, three drill queries, six `move` calls.** Sweep 1 took the generic
+overnight corporate/macro window and **again returned an explicit self-warning that it had no
+comprehensive US corporate scan** — the same self-warning as 12-03, 12-04 and 12-07, now four
+sessions running, so the same remedies were applied. Sweep 2 inverted it to named-both-parties
+transactions carrying a disclosed figure, M&A and financings excluded at the prompt. Sweep 3 took
+production halts, force majeure, closures, export restrictions and strikes. Sweep 4 was the
+**source-must-name-the-second-order-company** sweep. Sweep 5 took US earnings / guidance / regulatory
+decisions / capacity actions. Sweep 6 was the **money-flows-IN** inversion.
+
+---
+
+#### ⚠⚠⚠ THE HEADLINE: FOR THE SECOND CONSECUTIVE SESSION THE DAY'S CLEANEST SECOND-ORDER *SHAPE* WAS KILLED BY THE REASON THE EVENT HAPPENED — AND THIS TIME THE SUPPLY WAS ALREADY GONE TEN MONTHS AGO
+
+Albemarle announced on **2026-12-08** that it will **permanently** not restart its **Kemerton**
+lithium refinery in Western Australia, booking **$2.3–2.6B** of restructuring charges. Withdrawn
+capacity is the cleanest §4 shape there is — Company A removes supply, Company B's pricing improves.
+
+⚠⚠ **It dies three independent ways and the drill produced all three.** (i) The **reason**: Albemarle
+said prices *"had not improved sufficiently on a sustained basis"* — the closure is **caused by** the
+weak lithium pricing that is the headwind for every other lithium name, the identical two-sided-fact
+trap that killed `T-2026-12-07-01` (NAND) one session earlier. (ii) ⚠⚠ **NO SUPPLY IS ACTUALLY
+WITHDRAWN: the sources state Albemarle's projected 2027 volumes are UNCHANGED because Kemerton was
+already idled in February 2026**, with hydroxide demand served from its existing network. The
+economic event is **ten months old**; 12-08 is the accounting recognition of it. **Rule (iii) in a
+new dress — and it is the kill a priced-in filter can never see.** (iii) **Rule (v):** no source
+names any US-listed company other than Albemarle whose revenue, pricing or costs change.
+
+⚠ **Rule (viii), fifth distinct dress: the $2.3–2.6B is a largely NONCASH restructuring CHARGE at
+Company A** — wrong object, wrong sign, and not revenue at any candidate.
+
+⚠⚠ **CARRY-FORWARD 10 HONOURED, AND THE ADMISSION IS THE POINT: THIS SEAT HAD "THE OTHER LITHIUM
+PRODUCERS" IN MIND BEFORE IT ASKED.** The drill named no candidate and asked three separate things —
+the reported reason, the tonnage, and whether any source names a second-order US-listed company. It
+returned the reason (which kills the direction), **"the sources returned do not state Kemerton's
+tonnage or processing capacity"** (which kills part 2 outright — there is nothing to size), and an
+explicit **no** on the second-order company. **Seventh consecutive session in which a source, not the
+agent's discipline, stopped a manufactured thesis.**
+
+⚠⚠ **AND §4's PRICED-IN FILTER PASSES ALB CLEANLY AT +2.43%** (relative to VOO's −1.49% over the
+identical window: **+3.92pp, under the 4pp relative leg too, but only just**). **Carry-forward 9(d)
+again — a clean PASS in front of a structurally dead candidate, third session running.**
+
+#### ⚠⚠ AND THE ONLY SOURCE-STATED SECOND-ORDER LINK IN THE WHOLE WINDOW POINTED THE WRONG WAY
+
+Sweep 4 returned exactly one item meeting its standard: TechCrunch, on the LG Energy Solution
+cyberattack, states *"The company, which counts Tesla and GM among its customers, said the affected
+facilities accounted for about $5.8 billion (7.6 trillion KRW), or 32.4%, of its annual revenue."*
+⚠ **That is a source-stated link to two US-listed names and it is a link to HARM, not benefit.** §4's
+structure requires Company B's economics to **improve**; §3 permits only outright long purchases, so
+a correctly-identified negative second-order effect is **structurally unactionable in this account**,
+not merely unattractive. **The positive leg — a competing cell maker gaining share — has no US-listed
+operand above the §3 floor**, and the drill confirmed no source names one.
+
+---
+
+### T-2026-12-08-01 — ALB / the US-listed lithium producer tier — REJECTED
+**Company A / the news:** Albemarle (NYSE: ALB) announced **2026-12-08** it will **not restart** the
+Kemerton lithium refinery in Western Australia — permanent shutdown — and expects **$2.3–2.6B** of
+restructuring charges including a noncash write-off in **Q4 2026**. (SEC EDGAR exhibit 99.1 press
+release; Mining Weekly; ABC News; Bloomberg; RTTNews.)
+**Company B / the candidate:** the other US-listed lithium producers — **named in this seat's head
+before the drill was asked, and the drill killed the category.**
+
+**1. Mechanism (one sentence):**
+> **CANNOT BE WRITTEN HONESTLY.** The sentence would read "*Albemarle's permanent closure of Kemerton
+> causes [Company B]'s lithium chemical revenue to improve because withdrawn refining capacity tightens
+> the market*" — and **the premise is false on the sources' own account: Kemerton was already idled in
+> February 2026 and Albemarle's 2027 volumes are unchanged.** No capacity leaves the market on 12-08.
+
+**2. Dollar path:** **CANNOT BE WRITTEN.** The sources **do not state Kemerton's tonnage or capacity**
+and **do not state its share of global lithium chemical supply.** There is no magnitude to size and
+therefore no segment share to test against the 10% floor. The only hard figure in the event —
+**$2.3–2.6B** — is a **restructuring charge at Company A** (rule (viii)).
+**3. Timing window:** **CANNOT BE WRITTEN.** No source states a period over which any pricing effect
+would appear in anyone's reported results. → no deadline
+**4. Invalidation:** not reached — parts 1–3 each fail independently.
+
+**Hard filters:**
+- Priced-in (§4): ALB moved **+2.43%** over last 5 sessions (84.44 ← 82.44) → **pass**. Relative leg
+  vs VOO **−1.49%** over the identical window: **+3.92pp**, inside 4pp → **pass**. ⚠⚠ **Both columns
+  pass a candidate that is structurally dead. Recorded as carry-forward 9(d).**
+- Correlation (§4): **no open satellite positions**, so the check has **no operand** — not a pass.
+- Universe (§3): ALB is US-listed common stock; **no market-cap figure was sourced, because §3 was
+  never the binding test and no buy was taken.** Not recorded as passing.
+
+**Outcome:** **REJECTED,** on four independent grounds, in this order of strength:
+(i) ⚠⚠ **The event withdraws no supply** — already idled since February 2026, 2027 volumes unchanged
+by Albemarle's own statement. The economic event is ten months stale (**rule (iii)**).
+(ii) ⚠⚠ **The event's stated cause runs against the thesis** — prices *"had not improved sufficiently
+on a sustained basis"*; the closure is an effect of the weakness a long would be betting against.
+(iii) **Rule (v)** — no source names any second-order US-listed company.
+(iv) **Part 2 has no operand** — no tonnage, no capacity, no supply share disclosed anywhere.
+⚠ **Second consecutive session in which the day's one clean supply-withdrawal shape was killed by
+reading the second half of a two-sided fact.** **Read the reason before writing the mechanism.**
+
+---
+
+### T-2026-12-08-02 — TSLA · GM ← the LG Energy Solution cyberattack production halt — REJECTED
+**Company A / the news:** LG Energy Solution (KRX-listed, **not US-listed**) detected an external
+cyberattack early **Sunday 2026-12-06** and halted production at **all 15 global plants**. The
+affected facilities accounted for **~$5.8B (7.6tn KRW), or 32.4%, of its ~$18B annual revenue.** By
+15:00 on 12-07 **seven plants had resumed — all seven in the United States**; by 22:00 Seoul time
+**10 of 15** had resumed. Five South Korean sites had **no set restart date** as of 12-08. (Reuters;
+Yonhap; TechCrunch; AP; Bloomberg.)
+**Company B / the candidate:** **TSLA** and **GM** — the only US-listed names any source attaches to
+the event, both as **customers** of the halted supplier.
+
+**1. Mechanism (one sentence):** **THE DIRECTION IS WRONG, AND THAT IS DISQUALIFYING RATHER THAN
+UNATTRACTIVE.** The only mechanism the sources support is *"the halt at LGES raises TSLA's and GM's
+cell supply risk and cost"* — i.e. Company B's economics **worsen**. §4 requires them to **improve**,
+and §3 permits only outright long purchases with settled cash, so there is **no instrument in this
+account that expresses a correct negative read.** ⚠ **A correctly-identified harm is not a trade here.**
+**2. Dollar path:** **CANNOT BE WRITTEN.** The sources state **no** quantified revenue, cost or
+vehicle-production effect for GM, Tesla or any other US-listed company. The **$5.8B / 32.4%** figure
+is **LGES's own revenue exposure** — **rule (viii), wrong object.** Reuters carries only an analyst's
+view that existing inventories could cushion the automotive effect — **an analyst assessment is not a
+company-reported figure.**
+**3. Timing window:** **the disruption was substantially OVER before this seat looked at it** — all
+seven US facilities back in production within ~36 hours of detection. A one-to-two-day outage at one
+of several cell suppliers is immaterial against a GM or Tesla quarter on its face.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **GM +0.14%** → pass (relative **+1.63pp**). ⚠⚠ **TSLA −10.98% → `priced_in: true`
+  ON A DECLINE** (413.46 → 368.07; relative **−9.49pp**). **Carry-forward 9(b), fresh instance: the
+  filter is direction-agnostic via `abs(move)` at `alpaca.py:177`, so it reads "LATE — skip" on a
+  name that FELL.** Right outcome, wrong reasoning — the decline reflects the Tesla/SpaceX merger
+  talks collapsing and the AI selloff, not a move *with* any thesis.
+- Correlation (§4): **no open positions** — no operand.
+- Universe (§3): **Company A is not US-listed**; the positive leg (a competing cell maker) has **no
+  US-listed operand above the $10B floor** — Panasonic, CATL, Samsung SDI and SK On are all foreign
+  or private. **A structural absence, not a failed test.**
+
+**Outcome:** **REJECTED.** (i) **Part 1 — the direction is wrong**, and the account cannot express a
+short. (ii) **Rule (v) on the only leg that would have been actionable:** the drill asked explicitly
+whether any source names a US-listed company whose revenue or margins **IMPROVE**, and it returned
+*"No source reviewed names a publicly traded U.S. company whose revenue, margins, or production
+improves as a result."* (iii) **Part 2 — no quantified effect on any US company exists to size.**
+(iv) **Part 3 — the US-facing outage resolved inside 36 hours.** ⚠ **The one genuine source-stated
+second-order link in the entire window, and §4 and §3 together make it unusable. That is the system
+working, not a near miss.**
+
+---
+
+### T-2026-12-08-03 — AMD (and HPE) ← Vultr's $1.2B order for HPE AMD Helios AI systems — REJECTED
+**Company A / the news:** **Vultr** (**private** — the sources do not establish any listing) placed a
+**$1.2B** order for HPE's **AMD Helios** AI racks. ⚠⚠ **HPE's own press release is dated 2026-12-02**;
+the 12-07 item that surfaced in sweep 6 is **re-reporting.** (HPE newsroom 12-02; MarketBeat 12-07;
+eWeek; econotimes.)
+**Company B / the candidate:** **AMD** — supplier of the Instinct GPUs and EPYC processors inside
+Helios, and **source-named, not inferred**, which is the one thing this candidate has going for it.
+HPE itself is the **first-order headline name** and is excluded by §4 by construction.
+
+**1. Mechanism (one sentence):**
+> Vultr's $1.2B Helios order causes **AMD**'s Data Center segment revenue to improve because AMD
+> supplies the Instinct accelerators and EPYC CPUs inside every rack HPE ships against it.
+
+⚠ **This one sentence passes the one-clause test**, which is why the thesis was written out rather
+than swept — **and it is the only part that passes.**
+**2. Dollar path:** **CANNOT BE WRITTEN WITHOUT GUESSING.** The drill asked directly for the dollar
+value of the components any other US-listed company supplies into the order and returned: *"no source
+states the dollar value of AMD's accelerator or processor content … the available sources do not
+provide a component-level allocation."* ⚠⚠ **Worse, the sources do not state whether the $1.2B is
+bookings, contract value, purchase price or expected revenue** — **rule (viii): the figure sits on
+HPE's order line, and AMD's share of it is unknown.** AMD's Data Center segment is comfortably over
+the 10% materiality floor, so **the floor is not what fails — the numerator is simply absent.**
+**3. Timing window:** **CANNOT BE WRITTEN.** *"No available source states when HPE will recognize the
+Vultr amount in reported revenue"*; no delivery schedule; **not confirmed to be in HPE's guidance.**
+⚠ One source puts the related **Helion** step at **Q2 2027**, which is **outside the two-quarter
+horizon.** → no deadline
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **AMD +0.22%** over 5 sessions (427.66 → 428.62) → **pass**; relative **+1.71pp** →
+  **pass**. **HPE −1.43%** → **pass**; relative **+0.06pp** → **pass**. ⚠⚠ **Both candidates pass
+  both columns while parts 2 and 3 cannot be written at all — carry-forward 9(d), and the cleanest
+  instance yet, because here the mechanism sentence is genuinely sound.**
+- Correlation (§4): **no open positions** — no operand.
+- Universe (§3): AMD and HPE are both US-listed common stock; **no market-cap figure was sourced, as
+  §3 was not the binding test and no buy was taken.** Not recorded as passing. **Vultr is private.**
+- Rule (iv): ⚠ **AMD's THIRD appearance in four sessions** (`T-2026-12-03-01` Waymo,
+  `T-2026-12-07-02` the Nvidia 10-Q, now). **Three different events, one candidate — that pattern is
+  the signature of reaching for a name, not of finding one.**
+
+**Outcome:** **REJECTED.** (i) ⚠⚠ **Rule (iii) — STALE: the event is HPE's 2026-12-02 announcement,
+six days old; a `--recency day` sweep surfaced it because recency filters return re-reporting, not
+new facts.** (ii) **Part 3 — no revenue-recognition timing exists anywhere, and the one dated
+reference is Q2 2027, beyond two quarters.** (iii) **Part 2 — AMD's content value within the $1.2B is
+not stated, and the $1.2B's own accounting character is not stated either.** (iv) **Rule (iv) —
+AMD's third appearance in four sessions.** ⚠ **This is the strongest mechanism sentence this seat has
+written and it still fails, on sourcing rather than on logic. Recorded as such, because "the
+mechanism was good" is exactly the sentence that precedes a bad trade.**
+
+---
+
+### T-2026-12-08-04 — the macro / policy / market-outcome complex — REJECTED
+**Company A / the news:** the **December 8–9 FOMC** meeting opened, with **~95–100%** of market
+pricing on a **25bp hike** — ⚠ **a market estimate, not an announced decision, as of this seat** ·
+the extended **federal funding deadline expires 2026-12-12** · **Iran** signalling diplomatic
+openness, with Treasury Secretary Bessent projecting Iranian oil revenue, and possible **Strait of
+Hormuz** diplomacy — no agreement, no value, no corporate counterparty · **Nvidia's** delayed 10-Q
+and material-weakness disclosure, filing expected **12-09** · **Tesla and SpaceX terminated merger
+talks** over valuation · a broad AI/semiconductor selloff easing pre-market. (Reuters; AFP;
+Kiplinger; CNBC; AP.)
+**Company B / the candidate:** **none exists.**
+
+**1. Mechanism (one sentence):** **CANNOT BE WRITTEN — THERE IS NO COMPANY A.** A rate decision, a
+funding deadline, a diplomatic signal and an index move are **market outcomes and government
+actions**, not a company's action with a second-order counterparty. **NINTH appearance of this
+standing object in ~14 sessions.**
+**2. Dollar path / 3. Timing window / 4. Invalidation:** not reached.
+
+**Hard filters:** not reached. **ZERO `move` calls and ZERO drill queries were spent on this leg.**
+
+**Outcome:** **REJECTED — part 1, no Company A.** Dispositions of the two corporate legs, both of
+which §4 excludes for reasons that are not macro: **Nvidia's 10-Q delay** was fully disposed one
+session ago as `T-2026-12-07-02`, where the drill returned *"no economics mechanism … at another
+publicly traded U.S. company"* — ⚠ **the only new fact is that the filing is now expected 12-09, and
+a re-dated expectation is not a new event (rule (iii)). ZERO new queries spent.**
+**Tesla/SpaceX merger talks ENDING** is **M&A, outside §4 by construction** — and ⚠ **it is the
+negation of a non-event: the 12-04 seat already recorded that Tesla's own chair said there was NO
+agreement.** ⚠ **The Fed hike is the single largest scheduled item in the window and it is recorded
+as such; "large" is not "actionable under §4."**
+
+---
+
+### T-2026-12-08-05 — sweep: nineteen remaining disclosed items disposed as one — REJECTED
+**ZERO additional drill queries spent; ZERO additional `move` calls.**
+
+| Item | Binding rule | Why |
+|---|---|---|
+| **Boardwalk Pipelines, LP** — FID on the Texas Gas Borealis "Market Leg"; **>400 MMcf/d** firm transport signed, project to **1.75 Bcf/d**; Midland Storage open season up to **300,000 MMBtu/d** | part 3 + rule (v) | ⚠ **Part 3 is decisive and not close: the targeted in-service date is 2029-12-01** — three years beyond the two-quarter horizon. **Rule (v):** the release refers to *"investment-grade shippers"* and **names none**; no US-listed second-order party appears. Boardwalk is an LP subsidiary, not separately listed. |
+| **Verizon (VZ)** — acquisitions of **Fidium** and **Array Digital Infrastructure** spectrum; ~**2M fiber passings across 13 states**, fiber footprint to **39 states** | part 1 (M&A) | **An acquisition is M&A, outside §4.** VZ is also the **first-order** acquirer, and the transactions remain **subject to regulatory approval** — so there is not yet an event, let alone a second-order one. **No source names any affected third party.** |
+| **AbbVie (ABBV) · Genmab (GMAB)** — after FDA pre-submission feedback on EPCORE DLBCL-2, an additional independent data assessment **delays** the US submission of Epkinly in **first-line DLBCL** | rule (v) + part 3 | ⚠ **The closest thing in the window to a competitor-delay shape, and it fails cleanly.** **Rule (v):** no source names any other publicly traded company as affected. **Part 3:** a delayed *pre-submission* for a future indication changes **no incumbent's reported results inside two quarters** — the economics are years out. The plausible incumbent leg is **Roche**, which is **foreign (§3)**. |
+| **United States Antimony (UAMY)** — Q4-2026 antimony production guidance; *"not yet close to 50% of capacity"* | §3 + part 2 + rule (v) | **§3:** well below the **$10B** floor on its disclosed scale. **Part 2:** the excerpt gives **no production figure at all.** **Rule (v):** no other company named. |
+| **Tonix Pharmaceuticals (TNXP)** — FDA agreement on the **design** of a mid-stage study of TNX-4800 (Lyme prevention) | §3 + part 3 | **§3:** far below the floor. **Part 3:** agreement on a **Phase 2 design** touches no revenue line in any quarter, let alone two. |
+| **NUBURU (BURU) / Tekne** — **€3.2M (~$3.5M)** Gulf counter-drone order | §3 + part 2 | **§3:** NYSE American micro-cap, far below the floor. ⚠ **Part 2 cannot even identify the right company: the source does not establish whether the revenue is NUBURU's or Tekne's.** Recognition *"over the course of Phase 1"* with **no calendar period** → part 3. |
+| **Silynxcom (SYNX)** — follow-on order from an **unnamed** Asian military customer | rule (v) + §3 + part 2 | **Rule (v):** customer unnamed. **Part 2:** **no value disclosed.** **§3:** below the floor. **Government counterparty**, the standing object. |
+| **Saab Inc. — US Marine Corps**, **$291.7M** live force-on-force training sustainment, **5-year ordering period Jan 2027 – Dec 2031** | §3 + part 1 + part 3 | **§3:** Saab is **Swedish-domiciled**, not US-listed. **Part 1:** Saab is the **first-order awardee**; no supplier named. **Part 3:** a five-year ordering period, and it **starts in 2027.** **Government counterparty.** ⚠ The sweep could not place the announcement inside the window with source detail. |
+| **Elbit Systems** — ~**$150M** of contracts, **2026-12-08** | rule (v) + §3 | **Rule (v):** **customer not named**; duration not disclosed. **§3:** Israel-domiciled. |
+| **R.Power / Statkraft** — offtake for ~**500 MW** solar + **250 MW** BESS, 12-07 | §3 | **Both parties European**; no dollar value, no duration reported. |
+| **BPCL / Loyal Equipments** — **₹39.45 crore** heat-exchanger supply, 12-08 | §3 | **Both parties Indian.** |
+| **Apollo Micro Systems** — **₹439.77 crore** order book | §3 + part 2 | **Indian**, not US-listed; **no per-customer amounts and no execution schedule.** |
+| **Rheinmetall** — Bundeswehr training-ammunition order, *"tens of millions of euros"*, deliveries **through 2028** | §3 + part 2 + part 3 | **German**, not US-listed; **no precise figure**; **2028** is far outside the horizon. **Government counterparty.** |
+| **Russian refining outages** — ~**930,000 t/d**, nearly half of estimated primary capacity, idled | rule (iii) + rule (v) | ⚠ **Rule (iii): the Reuters item describes CUMULATIVE outages since November, not a 12-07/12-08 action**, and the **US refiner complex (VLO · MPC · PSX · DINO) was already disposed on 12-02.** **Rule (v):** no named operator, no named facility, no US-listed second-order party. |
+| **Qatar LNG force majeure** on some shipments through at least end-December | rule (iii) + part 2 | ⚠ **Already disposed in the 12-07 sweep**, where sources attributed it to a **March** event. No facility detail, **no withdrawn volume.** ZERO new queries spent. |
+| **Emirates Global Aluminium — Al Taweelah alumina refinery back to full capacity**, 12-07 | part 1 (direction) | ⚠ **This RESTORES supply.** The direction is the opposite of a tightening thesis, and **EGA is not US-listed.** |
+| **Northern China steel production cuts** ordered for air quality | rule (v) + part 2 | **No named facilities, no operator, no withdrawn volume, no duration.** |
+| **Michoacán avocado harvest disruption** | part 2 + rule (v) | **No volume, no facility-level capacity**, and the source reports **inspectors returning to work** — the disruption is resolving. No US-listed party named. |
+| **Kermanshah Petrochemical** — complete shutdown on gas-supply restrictions | rule (iii) + §3 | **Shut 2026-11-30**, outside the window; Iranian, not US-listed; **no withdrawn volume reported.** |
+
+⚠ **§3 is again the dominant kill: eleven of nineteen are non-US, private, or below the $10B floor.**
+⚠ **Rule (v) is second: across all nineteen items, the only named corporate counterparties anywhere
+are Vultr (private), Tekne (unestablished), Loyal Equipments (Indian) and Fidium / Array (M&A
+targets).** ⚠ **Part 3 kills the single largest genuine capital commitment in the window — Boardwalk's
+1.75 Bcf/d pipeline — purely on a 2029 in-service date, which is the horizon working as designed.**
+
+---
+
+#### WHAT THIS SEAT GOT WRONG, OR NEARLY DID
+
+1. ⚠⚠ **It reached for the lithium tier before it asked anything.** The drill's three-part structure
+   (reason / tonnage / second-order party) is the only reason the "already idled in February" fact
+   surfaced at all — a confirm-shaped query ("which lithium producers benefit from Kemerton closing")
+   would have returned a tidy list and the seat would have had a §4-passing candidate with a plausible
+   sentence. **Spend the query to ask, not to confirm. Seventh consecutive session this earned its keep.**
+2. ⚠⚠ **`T-2026-12-08-03` is the most dangerous entry in today's log and it is marked as such.** Its
+   mechanism sentence is **genuinely sound, single-clause, and source-named** — AMD really does supply
+   the silicon in Helios. Both priced-in columns pass. **Everything that killed it was sourcing
+   discipline: a six-day-old event, no component allocation, no recognition timing.** ⚠ **A seat under
+   any pressure to produce activity converts this one into a trade, and the log would read as rigorous.**
+3. ⚠ **AMD's third appearance in four sessions on three unrelated events** is recorded as a pattern in
+   the agent's reaching, not in the market's opportunities.
+4. ⚠ **No superlative or direction word in this entry was typed before being computed.** Three
+   direction words were checked against the arithmetic first and all three held: the core drawdown
+   **narrowed** (−6.2144% → −5.8069%), the §2 floor margin **widened** (−15.1342% → −15.5014%), and
+   VOO closed **down** 0.9637% on 12-07. ⚠ The one superlative available — ALB's relative priced-in
+   leg at **+3.92pp** — is written as *"under 4pp, but only just"* **with the number next to it**,
+   rather than as "barely passed."
+
+**RUNNING TOTAL: 56 unique thesis IDs in this file, 0 ever accepted; corpus 304+ across the archive,
+0 ever accepted.** ⚠ Per carry-forward 10 that ratio is **not** evidence of a disciplined filter and
+**not** evidence of a broken one — **no plan has ever carried a BUY intent, so the execution path has
+never been tested against one.** Do not read the funnel either way.
+
+---
 ### 2026-12-07 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5**, exit 0 (`trading_enabled: true`, LIVE paper, equity **$96,308.52** at the selftest's
