@@ -13,12 +13,12 @@ refuses to submit while the circuit breaker is active). Only `circuit_breaker` a
 ⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes
 in this run's output and commit message, **never inside this file** — a precise self-reference is a
 fixed point (carry-forward 5). **The ask for a cap enforced in code is still unactioned, 7 reviews
-running.** The sleeve fields carry **this run's 11:40 INTRA-SESSION print**, with the 12-07 official
-close given alongside.
+running.** The sleeve fields read **`pending`** in this insurance commit — see the note below the
+block.
 
 ```
-last_run: 2026-12-08 11:40 ET 3-midday-management — market OPEN and ZERO satellite positions, so §5.1-5.4 had NO OPERAND at the one seat today that could actually have exited; 0 exits, 0 orders, no `highest_close` backfill owed because none has ever been stamped.
-prior_run: 2026-12-08 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL, market CLOSED, skip logged and NO order placed; staleness gate PASSED but the plan carried zero BUY, SELL and REBALANCE intents.
+last_run: 2026-12-08 15:15 ET 4-market-close-journal — IN PROGRESS (insurance commit): fired ~60 min early with market OPEN 45 min before the bell; holding to the close before stamping any settled figure.
+prior_run: 2026-12-08 11:40 ET 3-midday-management — market OPEN and ZERO satellite positions, so §5.1-5.4 had NO OPERAND at the one seat today that could actually have exited; 0 exits, 0 orders.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -26,19 +26,19 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.6151
-satellite_pct: 0.0
-cash_pct: 31.3849
+core_pct: pending
+satellite_pct: pending
+cash_pct: pending
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 11:40 INTRA-SESSION PRINT, VOO 662.1878.** Core **$65,587.258932**
-(99.046311231 × 662.1878) + cash **$30,000.00** = equity **$95,587.258932**; broker `sleeves`
-returns **68.62 / 0.0 / 31.38**, the same to the rounding. **On the 12-07 official close (662.82) it
-is 68.6356 / 0.00 / 31.3644, equity $95,649.876010.** ⚠⚠ **AN INTRA-SESSION PRINT IS NOT ELIGIBLE TO
-STAMP A `highest_close`** (carry-forward 6) — and none was owed here, there being no position to
-stamp one on. ⚠ Nothing in code reads these fields: only `circuit_breaker` and
-`new_positions_this_week` are parsed, and `alpaca.py:144`'s `core_pct` is computed live.
+⚠⚠ **SLEEVE FIELDS READ `pending` DELIBERATELY IN THIS INSURANCE COMMIT.** This seat fired
+**15:15 ET with `is_open: true`** and the only marks available are intra-session, which are **not
+eligible to stamp a settled figure** (carry-forward 6). Carry-forward 3's cheap fix is applied here
+rather than only asked for: **write `pending`, never a mid-session number, into the one
+machine-parsed block in this repo.** Nothing in code reads these three fields — only
+`circuit_breaker` and `new_positions_this_week` are parsed — so `pending` is safe, and it is honest.
+**The post-close seat overwrites them with official-close figures.**
 
 ---
 
