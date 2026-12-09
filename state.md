@@ -23,8 +23,8 @@ section shrank by a third while the queue grew by more than that saving. Prompt-
 cannot fix this — only a cap in code can.**
 
 ```
-last_run: 2026-12-09 07:01 ET 1-premarket-research — five theses written and all five rejected, no BUY/SELL/REBALANCE intent queued, and one new tool defect found (a DS Smith spin-off makes `move --symbol IP` return a NEGATIVE `from_close` and a confident `priced_in: true`).
-prior_run: 2026-12-08 16:05 ET 4-market-close-journal — held 44 polls to the post-bell signature and took every settled figure from ONE post-close pull; 0 trades, 0 satellite positions, Step 2 had ZERO operand.
+last_run: 2026-12-09 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL (`is_open: false`, both `clock` dates today); plan was FRESH and carried zero BUY/SELL/REBALANCE intents, so every step had no operand and nothing was placed.
+prior_run: 2026-12-09 07:01 ET 1-premarket-research — five theses written and all five rejected, no intent queued, and one new tool defect found (a DS Smith spin-off makes `move --symbol IP` return a NEGATIVE `from_close` and a confident `priced_in: true`).
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -32,49 +32,53 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.6112
+core_pct: 68.6765
 satellite_pct: 0.0
-cash_pct: 31.3888
+cash_pct: 31.3235
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-09 07:01 ET PRE-MARKET PRINT, VOO 662.07** (`positions.current_price`;
-broker `sleeves` returns **68.61 / 0.00 / 31.39** off the same mark). Core **$65,575.591277**
-(99.046311231 × 662.07) + cash **$30,000.00** = equity **$95,575.591277**. ⚠⚠ **THIS IS A PRE-MARKET
+⚠ **SLEEVE BASIS — 2026-12-09 08:36 ET PRE-MARKET PRINT, VOO 664.08** (`positions.current_price`;
+broker `sleeves` returns **68.68 / 0.00 / 31.32** off the same mark). Core **$65,774.674362**
+(99.046311231 × 664.08) + cash **$30,000.00** = equity **$95,774.674362**. ⚠⚠ **THIS IS A PRE-MARKET
 MARK, NOT A CLOSE.** On the **2026-12-08 official close 665.67** the same holding is core
-**$65,932.157997** / equity **$95,932.157997** / **68.7279%** — a **$356.57** difference, and neither
+**$65,932.157997** / equity **$95,932.157997** / **68.7279%** — a **$157.48** difference, and neither
 figure is wrong. ⚠ Nothing in code reads these three fields; `alpaca.py:144`'s `core_pct` is live.
 
 ---
 
-## Where things stand (2026-12-09, routine 1, PRE-MARKET)
+## Where things stand (2026-12-09, routine 2, PRE-BELL — NOTHING PLACED)
 
-- **PRE-MARKET: equity $95,575.591277 · core −6.3206% unrealized (−$4,424.398722 on $69,999.989999)
-  · `change_today` −0.572%.** Core drawdown **WIDENED** from −5.8112% at the 12-08 close.
-  ⚠⚠ **At −6.32% this is 0.68pp from a §5.3 hard stop IF CORE WERE A SATELLITE — the narrowest that
-  gap has been. IT IS NOT ONE.** §5 exempts core, §2 holds it permanently, §7 forbids selling it to
-  fund anything. **DO NOT SELL CORE.** The exemption does not weaken as the number closes in.
-- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none`, Notes **(none)** —
-  **no dry-run masking.** `alerts.md` Open **(none)**, nothing SYSTEMIC. **Breaker INACTIVE 0/3**
-  (0 **structurally** — nothing has ever closed). **Cap 0 of 3.** **Week rollover: `week_anchor()`
-  called at this seat → 2026-12-07 = inherited `week_of`, no reset owed, matching legitimately.**
-  **Market open today** — `clock` 07:01:28 `is_open: false` with **both dates on 2026-12-09**, the
-  pre-market signature, `next_close` 16:00. **Not a holiday.**
-- **§2 IN BAND, NO REBALANCE DUE.** `core_in_band: true`, `rebalance_needed: false`. Band edges from
-  the raw share count and fixed $30,000: **floor VOO 562.5074, ceiling 908.6658 — UNMOVED.** Margin
-  to floor **−15.0381%** from the pre-market print, **−15.4976%** from the 12-08 close.
-  ⚠ `rebalance_delta` **$1,327.32** is distance to the 70% **target, NOT a breach.**
+- ⚠⚠ **NO OPERAND AT ANY STEP; THAT IS THE WHOLE RUN.** Plan **FRESH** (`plan_date: 2026-12-09`
+  = today → Step 2's staleness gate **PASSED, it did not fire**), **zero BUY/SELL/REBALANCE**
+  intents. **0 placed, 0 skipped for cause** — ⚠ **"nothing skipped" = nothing was offered, not
+  everything passed.**
+- ⚠⚠ **MARKET CLOSED, PRE-MARKET SIGNATURE: `clock` 08:36:02 `is_open: false`, `next_open` 09:30
+  and `next_close` 16:00 BOTH DATED TODAY.** §7 bars this seat from placing anything. **8th
+  routine-2 skip vs 2 holds (item 13)** — ⚠ **settles nothing: on an empty intent set hold and
+  skip are observationally identical.**
+- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none`, Notes **(none)**
+  — **no dry-run masking.** `alerts.md` Open **(none)**. **Breaker INACTIVE 0/3** (0 structurally
+  — nothing has ever closed). **Cap 0 of 3.** **`week_anchor()` called here → 2026-12-07 =
+  inherited `week_of`; no reset owed.**
 - ⚠ **LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` → **0**; broker returns **one row**,
-  the §5-exempt §2 core. `orders --status open` → **`[]`**; `--status all` → **one order in the
-  account's history**, the 2026-09-03 core buy, terminal. **Nothing in §7 limbo.** §5.1–§5.4 are
-  **ABSENT, NOT PASSING**; `grep -c highest_close` → **168 matches, exactly ONE a FIELD line**
-  (`:53`, still the template's `0.00`). ⚠ **That line is a TEMPLATE PLACEHOLDER — do not date-stamp
-  it.** **No backfill owed for 12-08.** **0 B written to `positions.md`** — see item 12.
-- **RESEARCH: 5 theses, 0 accepted, 5 rejected** (`T-2026-12-09-01`…`-05`). **Every structural gate
-  was open — the candidates did the rejecting.** Spend: **six sweeps, two drills, eight `move` calls,
-  three `bars` calls.** ⚠⚠ **Sweeps 4 and 6 — the two requiring a source to NAME a beneficiary —
-  both returned explicit nulls. That is the run's most informative result and it is a null.**
-- ⚠⚠ **`plan_today.md` dated 2026-12-09 with ZERO BUY, SELL and REBALANCE intents.**
+  the §5-exempt core. `orders --status open` → **`[]`**; `--status all` → **one order in the
+  account's whole history**, the 2026-09-03 core buy, `filled`. **Nothing in §7 limbo.** §5.1–§5.4
+  **ABSENT, NOT PASSING.** **0 B written to `positions.md`** — item 12.
+- **§2 IN BAND**, core **68.68%**, `rebalance_needed: false`; **floor VOO 562.5074 / ceiling
+  908.6658, UNMOVED**, margin to floor **−15.2952%**. ⚠ `rebalance_delta` **$1,267.59** is
+  distance to the 70% **target, NOT a breach.** ⚠⚠ **Checked on an 08:36 PRE-MARKET mark, not a
+  09:35 one: a ~15% intraday fall would be needed to breach, so the conclusion is safe but it is
+  an inference, not a measurement at the scheduled time.**
+- **Core −6.036% unrealized** (−$4,225.32 on $69,999.99), `change_today` −0.27%, **NARROWED from
+  −6.3206% at 07:01.** ⚠⚠ **§5 exempts core, §2 holds it permanently, §7 forbids selling it to
+  fund anything — the exemption does not weaken as the number closes in.**
+- ⚠⚠ **NEW — THE PRE-MARKET MARK DRIFTS, BY MORE THAN ITEM 4's INTRADAY PARTIAL.** Same settled
+  12-08 close (665.67), two pre-market pulls **95 min apart**: 07:01 VOO **662.07** (equity gap
+  **−$356.57**) → 08:36 **664.08** (**−$157.48**) = **$199.09 of drift in one pre-market window.**
+  ⚠ **Drift, NOT a sixth entry in item 6's equity series — that series is one-per-day and routine
+  1 already filed 12-09.** `lastday_price` **665.88** unchanged from 07:01, so item 6's **+$0.210**
+  entry stands and **none is owed today.**
 
 ---
 
@@ -82,7 +86,7 @@ figure is wrong. ⚠ Nothing in code reads these three fields; `alpaca.py:144`'s
 
 1. ⚠⚠ **FOR THE HUMAN — SCHEDULE FAULT: ALL ROUTINES FIRE ~59 MIN EARLY (exactly the EDT→EST
    delta), AND IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, NOT JUST EACH ROUTINE'S TIME.**
-   Observed: r1 08:00→**07:01 again at THIS seat, 16th consecutive early firing**, r2 09:35→08:36
+   Observed: r1 08:00→**07:01 again at THIS seat, 16th consecutive early firing**, r2 09:35→**08:36 again at THIS seat**
    (**~54 min pre-bell**), r3 12:30→11:40, r4 16:15→15:16, r5 16:45→15:45. ⚠⚠ **THE OFFSET'S HARM IS
    NOT UNIFORM: the same ~50-60 min pushes r2 to the wrong side of the bell (§7 bars it from acting
    at all) while r1 and r3 lose nothing. Fix r2 first.** On 12-04 r5 fired **inside r4's hold**,
@@ -286,15 +290,18 @@ figure is wrong. ⚠ Nothing in code reads these three fields; `alpaca.py:144`'s
     WHICH ONE A SEAT PICKS IS UNDOCUMENTED.** Given the same input (early fire, `is_open: false`,
     both `clock` dates today, a fresh plan), the enumerated routine-2 runs split:
     - **POLLED TO THE BELL and executed inside the session: 11-25 (09:35), 11-27 (09:36).**
-    - **EXITED on the pre-market `false`: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08 — seven.**
+    - **EXITED on the pre-market `false`: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09
+      (THIS seat) — eight.** ⚠ **Split is 2-to-8; the enumeration is the authority (item 14).**
     Both readings are defensible from the text, which is the problem: the routine says *"If the
     market is closed, log the skip … and exit successfully"* and §7 says *"never trade when the
     market is closed"*, while neither says whether a 54-minute wait for a session that `clock`
     itself confirms is coming is a skip or a hold. ⚠⚠ **With a BUY intent on the plan this is a coin
     flip between executing it and silently dropping it for the day** — and because routine 2 is the
     only run that opens positions, **a dropped intent is never retried: routine 1 overwrites
-    `plan_today.md` the next morning.** ⚠ **It has cost nothing across all of them only because
-    every plan carried zero intents — today's included, which again carries zero.**
+    `plan_today.md` the next morning.** ⚠ **It has cost nothing across all ten only because
+    every plan carried zero intents — 12-09's included, which again carried zero. THIS SEAT ADDS NO
+    EVIDENCE EITHER WAY: with an empty intent set the two branches are observationally identical,
+    and the coin flip is only ever paid for by a plan that carries a BUY.**
     **Fix: one explicit branch in the routine 2 prompt — hold to the bell when `is_open: false` AND
     both `clock` dates are today AND `next_open` is within N minutes, else skip.**
     ⚠ **Withdrawn and recorded as withdrawn: "routine 2 is structurally incapable of buying" was
