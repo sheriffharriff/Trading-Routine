@@ -11,20 +11,18 @@ refuses to submit while the circuit breaker is active). Only `circuit_breaker` a
 `alpaca.py:354`). Every other field is documentation. Keep the format exactly.
 
 ⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes
-in this run's output and commit message, **never inside this file** — a precise self-reference is a
-fixed point (carry-forward 5). **The ask for a cap enforced in code is still unactioned, 9 reviews
-running.** ⚠ **The day section is the right place to cut** — every line of it is superseded tomorrow,
-while the carry-forward queue is not. ⚠⚠ **HONEST ACCOUNTING FROM THE PRIOR SEAT: it compressed the
-day section and the file still GREW, because its carry-forward additions outweighed the saving. This
-seat cut the day section HARDER and it STILL GREW, for the same reason: one new carry-forward item
-(15) plus updates to items 1, 2, 5, 6, 9, 10 and 12. ⚠ **The sectional split is in the commit
-message, outside this file, and it is the sharpest evidence yet for the ask in item 8(2): the day
-section shrank by a third while the queue grew by more than that saving. Prompt-level discipline
-cannot fix this — only a cap in code can.**
+in this run's output and commit message, **never inside this file** (carry-forward 5). **A cap
+enforced in code is still unactioned, 10 reviews running.** ⚠ **Cut the day section, not the
+queue** — every day-section line is superseded tomorrow. ⚠⚠ **THIS SEAT'S FIRST DRAFT ADDED NO
+CARRY-FORWARD ITEM AT ALL AND THE FILE STILL GREW, BY A MEASURED 81 B, PURELY ON DAY-SECTION
+PROSE.** Two earlier seats blamed their growth on their own queue additions; this one had none to
+blame, which removes the last non-structural explanation and is the sharpest evidence yet for the
+code cap asked for in item 8(2). **It was then cut again until the file actually shrank; the figure
+is in the commit message, outside this file.**
 
 ```
-last_run: 2026-12-09 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL (`is_open: false`, both `clock` dates today); plan was FRESH and carried zero BUY/SELL/REBALANCE intents, so every step had no operand and nothing was placed.
-prior_run: 2026-12-09 07:01 ET 1-premarket-research — five theses written and all five rejected, no intent queued, and one new tool defect found (a DS Smith spin-off makes `move --symbol IP` return a NEGATIVE `from_close` and a confident `priced_in: true`).
+last_run: 2026-12-09 11:41 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5.1–§5.4 and the Step 2 high-water backfill all had no operand; nothing sold, nothing owed.
+prior_run: 2026-12-09 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL with a fresh plan carrying zero BUY/SELL/REBALANCE intents, so every step had no operand and nothing was placed.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -32,56 +30,53 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.6765
+core_pct: 68.74
 satellite_pct: 0.0
-cash_pct: 31.3235
+cash_pct: 31.26
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-09 08:36 ET PRE-MARKET PRINT, VOO 664.08** (`positions.current_price`;
-broker `sleeves` returns **68.68 / 0.00 / 31.32** off the same mark). Core **$65,774.674362**
-(99.046311231 × 664.08) + cash **$30,000.00** = equity **$95,774.674362**. ⚠⚠ **THIS IS A PRE-MARKET
-MARK, NOT A CLOSE.** On the **2026-12-08 official close 665.67** the same holding is core
-**$65,932.157997** / equity **$95,932.157997** / **68.7279%** — a **$157.48** difference, and neither
-figure is wrong. ⚠ Nothing in code reads these three fields; `alpaca.py:144`'s `core_pct` is live.
+⚠ **SLEEVE BASIS — 2026-12-09 11:41 ET LIVE MID-SESSION MARK, VOO 666.05** (`is_open: true`). Core
+**$65,969.795595** + cash **$30,000.00** = equity **$95,969.795595**; broker `sleeves` returns the
+same **68.74 / 0.00 / 31.26**. ⚠⚠ **A MID-SESSION MARK IS THE CORRECT BASIS FOR THIS ROUTINE** —
+routine 3 runs inside the session by design, so this is a measurement at the scheduled time, not
+routine 4's job of stamping an official close. **Not comparable** to the 12-08 close (665.67) or to
+today's pre-market prints. ⚠ No code reads these three fields.
 
 ---
 
-## Where things stand (2026-12-09, routine 2, PRE-BELL — NOTHING PLACED)
+## Where things stand (2026-12-09, routine 3, MARKET OPEN — NOTHING TO MANAGE)
 
-- ⚠⚠ **NO OPERAND AT ANY STEP; THAT IS THE WHOLE RUN.** Plan **FRESH** (`plan_date: 2026-12-09`
-  = today → Step 2's staleness gate **PASSED, it did not fire**), **zero BUY/SELL/REBALANCE**
-  intents. **0 placed, 0 skipped for cause** — ⚠ **"nothing skipped" = nothing was offered, not
-  everything passed.**
-- ⚠⚠ **MARKET CLOSED, PRE-MARKET SIGNATURE: `clock` 08:36:02 `is_open: false`, `next_open` 09:30
-  and `next_close` 16:00 BOTH DATED TODAY.** §7 bars this seat from placing anything. **8th
-  routine-2 skip vs 2 holds (item 13)** — ⚠ **settles nothing: on an empty intent set hold and
-  skip are observationally identical.**
-- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none`, Notes **(none)**
-  — **no dry-run masking.** `alerts.md` Open **(none)**. **Breaker INACTIVE 0/3** (0 structurally
-  — nothing has ever closed). **Cap 0 of 3.** **`week_anchor()` called here → 2026-12-07 =
-  inherited `week_of`; no reset owed.**
-- ⚠ **LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` → **0**; broker returns **one row**,
-  the §5-exempt core. `orders --status open` → **`[]`**; `--status all` → **one order in the
-  account's whole history**, the 2026-09-03 core buy, `filled`. **Nothing in §7 limbo.** §5.1–§5.4
-  **ABSENT, NOT PASSING.** **0 B written to `positions.md`** — item 12.
-- **§2 IN BAND**, core **68.68%**, `rebalance_needed: false`; **floor VOO 562.5074 / ceiling
-  908.6658, UNMOVED**, margin to floor **−15.2952%**. ⚠ `rebalance_delta` **$1,267.59** is
-  distance to the 70% **target, NOT a breach.** ⚠⚠ **Checked on an 08:36 PRE-MARKET mark, not a
-  09:35 one: a ~15% intraday fall would be needed to breach, so the conclusion is safe but it is
-  an inference, not a measurement at the scheduled time.**
-- **Core −6.036% unrealized** (−$4,225.32 on $69,999.99), `change_today` −0.27%, **NARROWED from
-  −6.3206% at 07:01.** ⚠⚠ **§5 exempts core, §2 holds it permanently, §7 forbids selling it to
-  fund anything — the exemption does not weaken as the number closes in.**
-- ⚠⚠ **NEW — THE PRE-MARKET MARK DRIFTS, BY MORE THAN ITEM 4's INTRADAY PARTIAL.** Same settled
-  12-08 close (665.67), two pre-market pulls **95 min apart**: 07:01 VOO **662.07** (equity gap
-  **−$356.57**) → 08:36 **664.08** (**−$157.48**) = **$199.09 of drift in one pre-market window.**
-  ⚠ **Drift, NOT a sixth entry in item 6's equity series — that series is one-per-day and routine
-  1 already filed 12-09.** `lastday_price` **665.88** unchanged from 07:01, so item 6's **+$0.210**
-  entry stands and **none is owed today.**
-
----
-
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO THE WHOLE ROUTINE HAD NO OPERAND.** §5.1/§5.2/§5.3/§5.4
+  are **ABSENT, NOT PASSING** — nothing was evaluated because there was nothing to evaluate. Step 1
+  says stop there and not go looking for work; this seat did. ⚠ **No `perplexity` query spent:**
+  §5.1 reads an `invalidation` line off a held position, so with none held a news query would be
+  research inside a run forbidden to open anything.
+- ⚠⚠ **STEP 2 (HIGH-WATER BACKFILL) ALSO HAD NO OPERAND, stated precisely because this is the
+  silent failure:** `highest_close:` is a FIELD on exactly **one** line of `positions.md` — line 53,
+  inside the `## Template` fence, value `0.00`. **No position has ever carried one** (item 6). A
+  stale mark disables §5.4 invisibly; an absent ledger cannot hold one.
+- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none`, Notes **(none)** —
+  **no dry-run masking, so a stop that should have fired would have.** `alerts.md` Open **(none)**.
+  **Breaker INACTIVE 0/3** (0 structurally — nothing has ever closed). **Cap 0 of 3.**
+  **`week_anchor()` called here → 2026-12-07 = inherited `week_of`; no reset owed.**
+- ⚠ **LEDGER RECONCILED THREE WAYS, ALL AGREE.** `grep -ci 'status: *open'` → **0**; of 31 `^### `
+  headers, **one is the template and 30 are dated digest headers — zero are position blocks**;
+  broker returns **one row**, the §5-exempt core. `orders --status open` → **`[]`**; `--status all`
+  → **one order in the account's entire history**, the 2026-09-03 core buy, `filled`. **Nothing in
+  §7 limbo.** **0 B written to `positions.md`** — third consecutive seat, item 12.
+- **§2 IN BAND**, core **68.74%**, `core_in_band: true`, `rebalance_needed: false`. ⚠
+  `rebalance_delta` **$1,209.06** is distance to the 70% **target, NOT a breach** — 65% floor at VOO
+  **≈562.36**, 75% ceiling **≈908.35**, margin to floor **−15.57%** on the mid-session mark.
+- **Core −5.757% unrealized** (−$4,030.19 on $69,999.99), `change_today` **+0.026%** — **NARROWED
+  from −6.036% at 08:36 and −6.3206% at 07:01, second consecutive narrowing today.** ⚠⚠ **§5 exempts
+  core, §2 holds it permanently, §7 forbids selling it to fund anything; the exemption does not
+  weaken as the number closes in, and no routine-3 rule touches this row.**
+- ⚠ **SCHEDULE FAULT, 17th CONSECUTIVE EARLY FIRING (item 1): 12:30 → 11:41, ~49 min early.** ⚠⚠
+  **It cost nothing, and the reason is worth keeping: 11:41 is INSIDE the session, so an exit was
+  placeable and none was due. The offset only bites routine 2, which it pushes to the wrong side of
+  the bell.** Per `control.md` no schedule cause is diagnosed from this timestamp; filed as one more
+  instance of the standing pattern.
 ## Carry forward
 
 1. ⚠⚠ **FOR THE HUMAN — SCHEDULE FAULT: ALL ROUTINES FIRE ~59 MIN EARLY (exactly the EDT→EST
