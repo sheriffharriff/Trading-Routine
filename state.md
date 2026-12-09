@@ -21,8 +21,8 @@ code cap asked for in item 8(2). **It was then cut again until the file actually
 is in the commit message, outside this file.**
 
 ```
-last_run: 2026-12-09 11:41 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5.1–§5.4 and the Step 2 high-water backfill all had no operand; nothing sold, nothing owed.
-prior_run: 2026-12-09 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL with a fresh plan carrying zero BUY/SELL/REBALANCE intents, so every step had no operand and nothing was placed.
+last_run: 2026-12-09 15:15 ET 4-market-close-journal — INSURANCE COMMIT, run IN PROGRESS: fired ~60 min early with the market OPEN, so Step 2 is deferred and the seat is holding to the 16:00 bell.
+prior_run: 2026-12-09 11:41 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5.1–§5.4 and the Step 2 high-water backfill all had no operand.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -30,18 +30,16 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.74
-satellite_pct: 0.0
-cash_pct: 31.26
+core_pct: pending
+satellite_pct: pending
+cash_pct: pending
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-09 11:41 ET LIVE MID-SESSION MARK, VOO 666.05** (`is_open: true`). Core
-**$65,969.795595** + cash **$30,000.00** = equity **$95,969.795595**; broker `sleeves` returns the
-same **68.74 / 0.00 / 31.26**. ⚠⚠ **A MID-SESSION MARK IS THE CORRECT BASIS FOR THIS ROUTINE** —
-routine 3 runs inside the session by design, so this is a measurement at the scheduled time, not
-routine 4's job of stamping an official close. **Not comparable** to the 12-08 close (665.67) or to
-today's pre-market prints. ⚠ No code reads these three fields.
+⚠⚠ **SLEEVE FIELDS DELIBERATELY `pending`, NOT A NUMBER** — carry-forward 3's own cheap fix, applied.
+This insurance commit was written at **15:15 ET with `is_open: true`**; a mid-session mark is not an
+official close and must not be stamped into the one machine-parsed block in this repo. The settled
+figures are written by this same run after the bell. ⚠ No code reads these three fields.
 
 ---
 
