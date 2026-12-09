@@ -10,18 +10,16 @@ refuses to submit while the circuit breaker is active). Only `circuit_breaker` a
 `new_positions_this_week` are read by code — **re-verified at this seat** (`common.py:342`,
 `alpaca.py:354`). Every other field is documentation. Keep the format exactly.
 
-⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes
-in this run's output and commit message, **never inside this file** (carry-forward 5). **A cap
-enforced in code is still unactioned, 10 reviews running.** ⚠ **Cut the day section, not the
-queue** — every day-section line is superseded tomorrow. ⚠⚠ **THIS SEAT'S FIRST DRAFT ADDED NO
-CARRY-FORWARD ITEM AT ALL AND THE FILE STILL GREW, BY A MEASURED 81 B, PURELY ON DAY-SECTION
-PROSE.** Two earlier seats blamed their growth on their own queue additions; this one had none to
-blame, which removes the last non-structural explanation and is the sharpest evidence yet for the
-code cap asked for in item 8(2). **It was then cut again until the file actually shrank; the figure
-is in the commit message, outside this file.**
+⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes in
+this run's output and commit message, **never inside this file** (item 5). **A code-enforced cap is
+still unactioned, 11 reviews running — item 8(2).** ⚠ **Cut the day section, not the queue:** every
+day-section line is superseded tomorrow, every queue line outlives the run that wrote it. ⚠⚠ **Three
+seats have now compressed their day section and watched the FILE still grow on queue prose alone
+(12-08; 12-09 r3 at +81 B with no queue additions to blame; 12-09 r4). Prompt-level discipline is not
+enough here.**
 
 ```
-last_run: 2026-12-09 15:15 ET 4-market-close-journal — INSURANCE COMMIT, run IN PROGRESS: fired ~60 min early with the market OPEN, so Step 2 is deferred and the seat is holding to the 16:00 bell.
+last_run: 2026-12-09 16:05 ET 4-market-close-journal — held 43 polls to the post-bell signature, stamped the official close, and found ZERO satellite positions so Step 2 had no operand.
 prior_run: 2026-12-09 11:41 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5.1–§5.4 and the Step 2 high-water backfill all had no operand.
 week_of: 2026-12-07
 new_positions_this_week: 0
@@ -30,57 +28,56 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: pending
-satellite_pct: pending
-cash_pct: pending
+core_pct: 68.7421
+satellite_pct: 0.0
+cash_pct: 31.2579
 open_thesis_ids: none
 ```
 
-⚠⚠ **SLEEVE FIELDS DELIBERATELY `pending`, NOT A NUMBER** — carry-forward 3's own cheap fix, applied.
-This insurance commit was written at **15:15 ET with `is_open: true`**; a mid-session mark is not an
-official close and must not be stamped into the one machine-parsed block in this repo. The settled
-figures are written by this same run after the bell. ⚠ No code reads these three fields.
+⚠ **SLEEVE BASIS — 2026-12-09 OFFICIAL CLOSE, VOO 666.11** (`is_open: false`, **both** `clock` dates
+on 2026-12-10 = the post-bell signature), pulled once at 16:05 after a 5-min settle. Core
+**$65,975.738374** + cash **$30,000.00** = equity **$95,975.738374**. ⚠ Broker `sleeves` reads
+**68.76 / 0.00 / 31.25** off a post-bell `current_price` **666.40** (**+0.290 ABOVE** the official
+close) for equity **$96,004.46** — a $28.72 difference. **The official-close basis above is the
+correct one for this routine**; it is what §5.4 and `highest_close` are defined against. ⚠ No code
+reads these three fields.
 
 ---
 
-## Where things stand (2026-12-09, routine 3, MARKET OPEN — NOTHING TO MANAGE)
+## Where things stand (2026-12-09 CLOSE, routine 4 — FLAT DAY, NOTHING OWED)
 
-- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO THE WHOLE ROUTINE HAD NO OPERAND.** §5.1/§5.2/§5.3/§5.4
-  are **ABSENT, NOT PASSING** — nothing was evaluated because there was nothing to evaluate. Step 1
-  says stop there and not go looking for work; this seat did. ⚠ **No `perplexity` query spent:**
-  §5.1 reads an `invalidation` line off a held position, so with none held a news query would be
-  research inside a run forbidden to open anything.
-- ⚠⚠ **STEP 2 (HIGH-WATER BACKFILL) ALSO HAD NO OPERAND, stated precisely because this is the
-  silent failure:** `highest_close:` is a FIELD on exactly **one** line of `positions.md` — line 53,
-  inside the `## Template` fence, value `0.00`. **No position has ever carried one** (item 6). A
-  stale mark disables §5.4 invisibly; an absent ledger cannot hold one.
-- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none`, Notes **(none)** —
-  **no dry-run masking, so a stop that should have fired would have.** `alerts.md` Open **(none)**.
-  **Breaker INACTIVE 0/3** (0 structurally — nothing has ever closed). **Cap 0 of 3.**
-  **`week_anchor()` called here → 2026-12-07 = inherited `week_of`; no reset owed.**
-- ⚠ **LEDGER RECONCILED THREE WAYS, ALL AGREE.** `grep -ci 'status: *open'` → **0**; of 31 `^### `
-  headers, **one is the template and 30 are dated digest headers — zero are position blocks**;
-  broker returns **one row**, the §5-exempt core. `orders --status open` → **`[]`**; `--status all`
-  → **one order in the account's entire history**, the 2026-09-03 core buy, `filled`. **Nothing in
-  §7 limbo.** **0 B written to `positions.md`** — third consecutive seat, item 12.
-- **§2 IN BAND**, core **68.74%**, `core_in_band: true`, `rebalance_needed: false`. ⚠
-  `rebalance_delta` **$1,209.06** is distance to the 70% **target, NOT a breach** — 65% floor at VOO
-  **≈562.36**, 75% ceiling **≈908.35**, margin to floor **−15.57%** on the mid-session mark.
-- **Core −5.757% unrealized** (−$4,030.19 on $69,999.99), `change_today` **+0.026%** — **NARROWED
-  from −6.036% at 08:36 and −6.3206% at 07:01, second consecutive narrowing today.** ⚠⚠ **§5 exempts
-  core, §2 holds it permanently, §7 forbids selling it to fund anything; the exemption does not
-  weaken as the number closes in, and no routine-3 rule touches this row.**
-- ⚠ **SCHEDULE FAULT, 17th CONSECUTIVE EARLY FIRING (item 1): 12:30 → 11:41, ~49 min early.** ⚠⚠
-  **It cost nothing, and the reason is worth keeping: 11:41 is INSIDE the session, so an exit was
-  placeable and none was due. The offset only bites routine 2, which it pushes to the wrong side of
-  the bell.** Per `control.md` no schedule cause is diagnosed from this timestamp; filed as one more
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO STEP 2 — THIS RUN'S INVISIBLE JOB — HAD NO OPERAND.**
+  Counted here: `grep -ci 'status: *open'` → **0**; of **168** `highest_close` matches exactly **ONE
+  is a FIELD line** (`positions.md:53`, template `0.00`), 167 are prose. **No position has ever
+  carried a mark** (item 6). ⚠ **"Absent", not "done" — an absent ledger holds neither a stale mark
+  nor a current one.** §5.1–§5.4 **ABSENT, NOT PASSING.**
+- **VOO 665.67 → 666.11, +0.0661% — flat.** Equity **$95,975.7384**, day **+$43.5804 (+0.0454%)**,
+  since inception **−4.0243%** (basis $100,000.00). Core unrealized **−$4,024.2516 (−5.7489%)**,
+  **narrowed** from −5.757% at 11:41 (direction computed before it was typed). **§5 exempts core.**
+- **§2 IN BAND**, core **68.7421%**, `rebalance_needed: false` — **no rebalance due Thursday.** ⚠
+  `rebalance_delta` **$1,191.73** is distance to the 70% **target, NOT a breach**; floor VOO
+  **≈562.51**, ceiling **≈908.67**, margin to floor **−15.5534%**.
+- ✅ **Nothing traded, nothing closed, nothing in §7 limbo.** `orders --status all` → **one order in
+  the account's entire history**, the 2026-09-03 core fill, `filled`; **zero created today, zero
+  non-terminal.** Breaker **INACTIVE 0/3** (0 structurally — nothing has ever closed). **Cap 0 of 3.**
+  `week_anchor()` imported here → **2026-12-07** = inherited `week_of`, **no reset owed.**
+  `alerts.md` Open **(none)**. **Selftest 5/5 exit 0, `TRADING_ENABLED: true`, no dry-run masking.**
+- **Research: 5 theses, 0 accepted, 5 rejected** (`-01`…`-05`, all from the 07:01 seat). ⚠ **Every
+  structural gate was open — the candidates did the rejecting, not the rules.**
+- **Journal written. ClickUp summary `1k61egqj4ca`. 0 B to `positions.md`** — 4th consecutive seat,
+  read per item 12, **not** as a skipped reconciliation.
+- ⚠⚠ **18th CONSECUTIVE EARLY FIRING (16:15→15:15, market OPEN), AND THIS SEAT PRICED IT: −3.92.**
+  **Held to the bell** — 43 polls to 16:00:03, +5-min settle, insurance commit **`8e2cd7b`** first
+  with sleeve fields **`pending`**. ⚠ **Uncontended** (r5 is Fridays-only, today is Wednesday), so
+  item 11's overlap hazard could not recur. **See items 3 and 4** — per `control.md` no schedule
+  cause is diagnosed from a timestamp.
   instance of the standing pattern.
 ## Carry forward
 
 1. ⚠⚠ **FOR THE HUMAN — SCHEDULE FAULT: ALL ROUTINES FIRE ~59 MIN EARLY (exactly the EDT→EST
    delta), AND IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, NOT JUST EACH ROUTINE'S TIME.**
-   Observed: r1 08:00→**07:01 again at THIS seat, 16th consecutive early firing**, r2 09:35→**08:36 again at THIS seat**
-   (**~54 min pre-bell**), r3 12:30→11:40, r4 16:15→15:16, r5 16:45→15:45. ⚠⚠ **THE OFFSET'S HARM IS
+   Observed 12-09: r1 08:00→**07:01**, r2 09:35→**08:36** (**~54 min pre-bell**), r3 12:30→**11:41**,
+   r4 16:15→**15:15 with the market OPEN — 18th consecutive early firing**, r5 16:45→15:45. ⚠⚠ **THE OFFSET'S HARM IS
    NOT UNIFORM: the same ~50-60 min pushes r2 to the wrong side of the bell (§7 bars it from acting
    at all) while r1 and r3 lose nothing. Fix r2 first.** On 12-04 r5 fired **inside r4's hold**,
    before the close entry it was told to read existed, and **made two runs rewrite `state.md` and
@@ -91,7 +88,7 @@ figures are written by this same run after the bell. ⚠ No code reads these thr
    `alerts.md` reads (none) while it has gone unactioned ~16 sessions. **A fifth key, or a
    schedule-sanity check in `selftest.py`, would make it loud.** ⚠⚠ **This is the fault that makes
    item 13 load-bearing: r2 is the only run that opens positions, and the offset puts it where §7
-   bars it from acting at all.**
+   bars it from acting at all.** ⚠⚠ **12-09 priced its r4 leg: items 3 and 4.**
 2. ⚠⚠ **FOR THE HUMAN — THE WEEK-ROLLOVER BUG: PAST ITS TRIGGER DATE, FIX STILL OWED, AND THE NEXT
    EXPOSURE IS NOW THREE SESSIONS AWAY.** On 12-04 r5 forward-dated `week_of` to **2026-12-07** when
    `week_anchor()` returned **2026-11-30**; on 12-07 the labels therefore matched and **the one
@@ -100,38 +97,46 @@ figures are written by this same run after the bell. ⚠ No code reads these thr
    silently suppressed up to three legal buys.** The 12-07 07:01 seat reset unconditionally, so the
    label is now correct by construction. **Fix: routine 5 must write `week_anchor(today)`, not the
    following Monday. NEXT EXPOSURE: Monday 2026-12-14.**
-3. ⚠⚠ **FOR THE HUMAN — ROUTINE 4 HAS NO SESSION-OVER GUARD; BIDIRECTIONAL DEFECT.** Its only
-   market-state branch is the holiday one keyed on `is_open: false`, so a mid-session seat falls
-   into Step 2's "get today's official close." A mark too high → §5.4 sells a position that never
-   fell 10% (visible); too low → **§5.4 never fires on one that did** (silent, and worse). **Fix:
-   stamp only when `is_open: false` AND both `clock` dates carry today; make `is_open: true` an
-   explicit abort-Step-2 branch**, as routine 2 already has — **r2's version produced the correct
-   pre-bell skip on 11-30 through 12-04, 12-07 and 12-08, so the pattern is proven in this
-   codebase.** ⚠ **TWELVE seats have papered over it by holding to the close by hand.** ⚠⚠ **The
-   workaround's rough edge — the insurance commit writing MID-SESSION sleeve percentages into the one
-   machine-parsed block in this repo — has a cheap fix: write those fields as `pending`.** ✅ **DONE
-   at the 12-08 close seat (`5c5debc`), and it cost nothing, since no code reads `core_pct`/
-   `satellite_pct`/`cash_pct`. The workaround is demonstrated, so what remains owed is the GUARD.**
-4. ⚠⚠ **A PARTIAL BAR DRIFTS BETWEEN PULLS, AND ITS SIGN DEPENDS ON WHEN YOU PULL.** Within one
-   12-04 session, same settled close (**669.27**): 15:15 `c` 668.58 (**−0.690**) · 15:46 669.18
-   (**−0.090**) · 15:50 669.40 (**+0.130**). **35 minutes of drift = 0.82.** Cross-day
-   partial-minus-settled gaps: **+2.135 / +2.430 / +2.170 / +0.10 / +1.670 / −0.570 / −0.690 /
-   −0.650** — **not constant, not converging, not single-signed, not even single-signed within one
-   day**, and the **last THREE are negative, the direction in which §5.4 silently fails to fire.**
-   ⚠⚠ **NO VOLUME THRESHOLD WORKS, PROVEN TWICE:** at 15:46 on 12-04 the partial already carried
-   **87.2%** of the session's final volume; on 12-07 it carried **88.28%** (65,162 of 73,816), and
-   **65,162 is 145.1% of 12-04's ENTIRE settled session (44,900)** — **any absolute threshold
-   calibrated on a recent session passes today's partial as complete.** ⚠⚠ **AND BAR-SHAPE GATING
-   FAILS WITHOUT ANY THRESHOLD: on 12-07 the 15:15 partial was IDENTICAL to the settled bar on
-   `o`, `h` AND `l`** (666.29 / 666.78 / 660.99) — only `c`, `v`, `n`, `vw` moved, so both range
-   extremes were set 45 minutes before the close while the close still had room to move. ⚠ **`clock`
-   remains the correct gate** (one call, no wait): **the post-bell signature is `is_open: false`
-   with both dates on TOMORROW; the pre-market one carries TODAY** — **re-confirmed at this seat
-   (07:01, both dates 2026-12-09).** ⚠⚠ **STANDING INSTRUCTION, ANY ROUTINE-4 SEAT FIRING
-   MID-SESSION: pull the partial FIRST, label it `diagnostic — stamps nothing`, hold, then add the
-   gap here.** The 12-08 close seat MISSED that free ninth data point — a miss, not a principled
-   abstention. This series is an unactioned escalation's evidence base; it grows only if the seat in
-   the right chair looks.
+3. ⚠⚠ **FOR THE HUMAN — ROUTINE 4 HAS NO SESSION-OVER GUARD, AND 12-09 PRICED THE DEFECT: A
+   MID-SESSION STAMP WOULD HAVE BEEN WRONG BY −3.92 (0.5885% OF PRICE), IN THE SILENT DIRECTION.**
+   Its only market-state branch is the holiday one keyed on `is_open: false`, so a mid-session seat
+   falls into Step 2's "get today's official close." **A mark too HIGH → §5.4 sells a position that
+   never fell 10% (visible); too LOW → §5.4 NEVER FIRES on one that did (silent, and worse).**
+   ⚠⚠ **12-09 measured it, in the silent direction: partial 662.19 vs settled 666.11, so a mark
+   stamped from it sits 3.92 BELOW the true high and every later drawdown computes SMALLER than it is
+   — the 10% exit arrives late or never.** **Item 4 owns the series and shows no cheap gate
+   substitutes.** **Fix: stamp only when `is_open: false` AND both `clock` dates carry TOMORROW; make
+   `is_open: true` an abort-Step-2 branch**, as r2 already has — **proven in this codebase by r2's
+   correct pre-bell skip on 11-30→12-04, 12-07, 12-08, 12-09.** ⚠ **THIRTEEN seats have papered over
+   it by hand** (12-09: 43 polls + 5-min settle). ⚠⚠ **The hold is LOAD-BEARING, not sufficient — it
+   works only while every future seat notices.** ✅ Its rough edge (mid-session percentages in the
+   machine-parsed block) is fixed by writing them `pending` — **done 12-08 `5c5debc`, 12-09 `8e2cd7b`,
+   at no cost.** **What remains owed is the GUARD.**
+4. ⚠⚠ **A PARTIAL BAR DRIFTS BETWEEN PULLS, ITS SIGN DEPENDS ON WHEN YOU PULL, AND 12-09 BLEW OUT
+   THE RANGE: −3.92, THE LARGEST OF NINE BY 1.61× AND THE FOURTH CONSECUTIVE NEGATIVE.**
+   **Partial-minus-settled, same session: +2.135 / +2.430 / +2.170 / +0.10 / +1.670 / −0.570 /
+   −0.690 / −0.650 / −3.92 (12-09, ranked against the full prior series before being written).**
+   **Series now spans +2.430 to −3.92, a 6.35-wide band — not constant, not converging, not
+   single-signed.** ⚠ **It also drifts WITHIN one session:** 12-04, same settled close 669.27 — 15:15
+   **−0.690** · 15:46 **−0.090** · 15:50 **+0.130**, i.e. **0.82 of drift and a sign change in 35 min.**
+   ⚠⚠ **THE LAST FOUR ARE NEGATIVE, THE DIRECTION IN WHICH §5.4 SILENTLY FAILS TO FIRE** (item 3).
+   ⚠⚠ **NO VOLUME THRESHOLD WORKS, PROVEN THREE TIMES:** 12-04's 15:46 partial already carried
+   **87.2%** of final volume; 12-07's **88.28%** (65,162 of 73,816), and **65,162 was 145.1% of
+   12-04's ENTIRE settled session (44,900)**; **12-09's carried 79.47% (46,968 of 59,104), and 46,968
+   was 104.84% of 12-08's ENTIRE settled session (44,798).** **Any absolute threshold calibrated on a
+   recent session passes today's partial as complete.**
+   ⚠⚠ **AND BAR-SHAPE GATING FAILS BECAUSE *WHICH* FIELDS ARE ALREADY FINAL CHANGES DAY TO DAY —
+   two measured shapes now.** On **12-07** the 15:15 partial was IDENTICAL to the settled bar on `o`,
+   `h` **AND** `l` (666.29 / 666.78 / 660.99), only `c` moved. On **12-09** `o` and `h` were identical
+   (664.14 / 668.64) but **`l` MOVED TOO — 659.22 → 657.81, −1.41 —** alongside `c`. **So you cannot
+   gate on "the extremes are set": on one day both were, on the next the low was not.**
+   ⚠ **`clock` remains the only correct gate** (one call, no wait): **the post-bell signature is
+   `is_open: false` with both dates on TOMORROW; the pre-market one carries TODAY.** **Re-confirmed
+   12-09 at both ends — 07:01 both dates 2026-12-09, and 16:00:03 both dates 2026-12-10.**
+   ⚠⚠ **STANDING INSTRUCTION, ANY ROUTINE-4 SEAT FIRING MID-SESSION: pull the partial FIRST, label it
+   `diagnostic — stamps nothing`, hold, then add the gap here.** **It is the only reason −3.92 exists
+   as a number rather than as a silently wrong mark** (12-08 missed the free point; 12-09 did not).
+   **This series is an unactioned escalation's evidence base; it grows only if the seat looks.**
 5. ⚠ **DO NOT WRITE A SUPERLATIVE WITHOUT RANKING IT, OR A DIRECTION WORD BEFORE COMPUTING IT.
    MEASURE AFTER THE WRITE.** Instances: 10-20, 10-28, 11-11, 11-12, 12-02 ×2, 12-03, 12-04 ×4,
    12-07 ×2+×3+×2, 12-08 ×1. ⚠⚠ **The purest recorded form: a 12-07 addendum commit message states
@@ -156,9 +161,9 @@ figures are written by this same run after the bell. ⚠ No code reads these thr
    basis rule, twelve times supported: official `bars --adjustment all` closes only, ONE basis, ONE
    call; re-pull the window and take the max from that pull.** **Never** `current_price`, **never**
    `lastday_price`, **never** a bar pulled while `is_open: true`, **never a pre-market print.**
-   - **`current_price` vs official close, TEN observations:** −0.02, −0.25, −0.31, −0.475, +0.025,
-     +0.280, +0.050, −0.5073, −0.270, −0.14. ⚠ **Seven of ten negative, but the three positives are
-     interleaved — do NOT read a bias in.** ⚠ **The endpoint is wrong by an UNPREDICTABLE amount,
+   - **`current_price` vs official close, ELEVEN observations:** −0.02, −0.25, −0.31, −0.475, +0.025,
+     +0.280, +0.050, −0.5073, −0.270, −0.14, **+0.290 (12-09, post-bell 666.40 vs close 666.11)**.
+     ⚠ **Seven of eleven negative and the four positives are interleaved — do NOT read a bias in.** ⚠ **The endpoint is wrong by an UNPREDICTABLE amount,
      not a large one**, so it cannot be corrected for, only avoided. ⚠ **This seat's `current_price`
      662.07 is NOT filed here — it is a pre-market print, and this series is built from post-bell
      pulls.**
