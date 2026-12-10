@@ -21,8 +21,8 @@ grew by two orders more). Prompt-level discipline is not enough here — item 8(
 reasoning; no queue item was touched to do it.**
 
 ```
-last_run: 2026-12-10 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL with `is_open: false`, skipped per §7 on a plan that was today's and carried zero intents, so nothing was droppable.
-prior_run: 2026-12-10 07:01 ET 1-premarket-research — five candidates reached a thesis test with every gate open, all five rejected on the merits, zero intents on the plan.
+last_run: 2026-12-10 11:41 ET 3-midday-management — zero open satellite positions, so §5 had no operand; nothing placed, core §5-exempt at −7.49%, §2 in band at 68.33%.
+prior_run: 2026-12-10 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL with `is_open: false`, skipped per §7 on a plan that was today's and carried zero intents.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -30,47 +30,48 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.57
+core_pct: 68.33
 satellite_pct: 0.0
-cash_pct: 31.43
+cash_pct: 31.67
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-10 PRE-MARKET, 08:35 ET, VOO `current_price` 660.68** (`is_open: false`,
-**both** `clock` dates on 2026-12-10 = the pre-market signature). Core **$65,437.916904** + cash
-**$30,000.00** = equity **$95,437.92**, straight from `sleeves`. ⚠⚠ **PRE-MARKET BASIS, NOT AN
-OFFICIAL CLOSE** — ineligible for `highest_close` (item 6) and for the post-bell endpoint series.
+⚠ **SLEEVE BASIS — 2026-12-10 MID-SESSION, 11:41 ET, VOO `current_price` 653.79** (`is_open: true`
+= the mid-session signature). Core **$64,713.888369** + cash **$30,000.00** = equity **$94,713.89**,
+straight from `sleeves`. ⚠⚠ **MID-SESSION BASIS, NOT AN OFFICIAL CLOSE** — ineligible for
+`highest_close` (item 6), for the post-bell endpoint series AND for the equity-gap series; all three
+are built from post-bell or pre-market pulls, and an intraday print belongs in none of them.
 ⚠ No code reads these three fields.
 
 ---
 
-## Where things stand (2026-12-10 MARKET-OPEN, routine 2 — SKIPPED PRE-BELL, NOTHING WAS DROPPABLE)
+## Where things stand (2026-12-10 MIDDAY, routine 3 — NO SATELLITE POSITIONS, §5 HAD NO OPERAND)
 
-- ⚠⚠ **MARKET CLOSED AT THIS SEAT: `is_open: false`, `timestamp` 08:35:57 ET, `next_open`
-  2026-12-10T09:30, `next_close` 2026-12-10T16:00 — both dates TODAY, the pre-market signature, so
-  NOT a holiday.** The bell was **55 min away.** §7 bars trading when the market is closed; skipped
-  per the routine's own closed-market branch. **Zero orders placed, zero attempted.**
-- ✅ **STALENESS GATE PASSED: `plan_date: 2026-12-10` = today.** The 07:01 seat's plan is genuinely
-  **empty, not expired** — the distinction only the date can make. **Zero BUY, zero SELL, zero
-  REBALANCE intents**, so Steps 4, 5 and 6 had no operand and **no intent was dropped by the skip.**
-- **LEDGER RECONCILED, AGREES:** `grep -ci 'status: *open'` on `positions.md` → **0**;
-  `alpaca.py positions` → **exactly one row**, VOO 99.046311231 sh @ 706.74, mkt val
-  **$65,437.916904**, unrealized **−$4,562.07 (−6.517%)** — the §2 **core, §5-exempt**, untracked
-  there by design. `orders --status open` → **`[]`**: nothing in §7 limbo. **§5.1–§5.4 ABSENT, NOT
-  PASSING.** **0 B to `positions.md`**, 6th consecutive seat, per item 12 — **not** a skipped
-  reconciliation.
-- **§2 IN BAND, no rebalance owed:** core **68.57%**, `core_in_band: true`,
-  `rebalance_needed: false`. `rebalance_delta` **$1,368.63** is distance to the 70% **target, NOT a
-  breach**; the 65% floor sits **$3,403.4** of VOO value below here. ⚠ **Step 7 is exempt from the
-  staleness gate and was still evaluated on live numbers, not inherited ones.**
-- **Step 3 N/A:** `core_established: true`, so the one-time bootstrap path did not run.
-- **Gates all open and nothing was bought:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`,
-  cap **0 of 3**, satellite **0.00% / $30,000.00 idle**, `TRADING_ENABLED: true` (LIVE, no dry-run
-  masking), `control.md` Notes **(none)**, `alerts.md` Open **(none)**. **Selftest 5/5 exit 0.**
-  `week_anchor()` imported → **2026-12-07** = inherited `week_of`, **no reset owed** (Thursday).
-- ⚠⚠ **20th CONSECUTIVE EARLY FIRING (09:35→08:36), AND HERE IT IS NOT BENIGN — see items 1 and 13.**
-  It put the only run that opens positions on the wrong side of the bell for the **9th** time.
-  Per `control.md` no schedule cause is diagnosed from a timestamp; the pattern is the evidence.
+- ✅ **Selftest 5/5, exit 0. Market OPEN:** `is_open: true`, 11:40:49 ET, `next_close` today 16:00,
+  `next_open` 2026-12-11 09:30 — the mid-session signature. Fired 12:30→11:41, **21st consecutive
+  early firing**; per item 1 the offset costs r3 nothing (it costs r2 the bell).
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS — NOTHING TO MANAGE, AND THIS SEAT DID NOT GO LOOKING.**
+  `grep -ci 'status: *open'` → **0**; `positions` → **one row**, VOO 99.046311231 sh @ 706.74, the §2
+  **core, §5-EXEMPT, struck from the working list per the routine's own instruction, NOT "checked and
+  clear."** `orders --status open` → **`[]`**, nothing in §7 limbo. **Steps 2–5 had no operand; zero
+  orders placed or attempted; §5.1–§5.4 ABSENT, NOT PASSING.** Exits-only run — no entry considered.
+- ⚠ **STEP 2 HAD NOTHING TO REPAIR ≠ THE MARKS ARE FRESH.** `highest_close` still **entirely
+  unstamped** (item 6); its silent failure — a stale mark disabling §5.4 while every check passes —
+  **is unobservable on an empty book. The first satellite fill owes the first stamp.**
+- **CORE DRAWDOWN WIDENED, STILL EXEMPT:** VOO **653.79** (−1.845% intraday from 666.08), mkt val
+  **$64,713.888369**, unrealized **−$5,244.50 (−7.492%)**. ⚠⚠ **Past §5.3's −7%, and §5 exempts core
+  from all four rules — NOT a missed exit; no run may act on it.** Direction words computed before
+  typing, all held (item 5): drawdown **widened** −6.517%→−7.492%, core_pct **fell** 68.57→68.33,
+  equity **fell** 95,437.92→94,713.89 (⚠ two bases), VOO **down** 660.68→653.79.
+- **§2 IN BAND and no rebalance is this run's to make:** core **68.33%**, `core_in_band: true`,
+  `rebalance_needed: false`; `rebalance_delta` **$1,585.83** = distance to the 70% **target, NOT a
+  breach.** True floor margin **$8,999.60**, not the naive $3,149.86 — **new item 16.**
+- **Gates unchanged, untouched:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`, cap **0/3**,
+  satellite **0.00% / $30,000.00 idle**, `open_thesis_ids: none`, `TRADING_ENABLED: true` (**LIVE —
+  no dry-run masking, so no stop was swallowed**), `control.md` Notes **(none)**, `alerts.md`
+  **(none)**. No ClickUp alert owed: no breaker transition.
+- **0 B to `positions.md`**, 7th consecutive seat, per item 12 — **not** a skipped reconciliation.
+  **Nothing mid-session was stamped anywhere** (items 3, 4, 6).
 
 ## Carry forward
 
@@ -368,3 +369,10 @@ OFFICIAL CLOSE** — ineligible for `highest_close` (item 6) and for the post-be
     **Fixes: (1) `session_move` should `c.fail` on any non-positive close rather than return a
     verdict; (2) every priced-in citation must print `from_close` and `to_close`, not just the
     boolean.** ⚠ **Until (1) ships, any seat running `move` must read the two prices, not the flag.**
+16. ⚠ **AN INHERITED SLEEVE FRAMING UNDERSTATES THE §2 FLOOR MARGIN BY ~2.9×. Corrected, measured
+    12-10.** Seats have written "the 65% floor sits $X of VOO value below here" using
+    `core − 0.65·equity` ($3,149.86 today). **But a fall in VOO lowers EQUITY too**: solving
+    (core−d)/(equity−d) = 0.65 on today's numbers gives **d = $8,999.60, 2.86× the naive figure.**
+    ⚠ **The naive form errs conservative (it reports the band as nearer than it is), so it has cost
+    nothing and no rebalance was ever mis-triggered by it** — but it is not the distance to the band,
+    and §2's rebalance is routine 2's decision, not a number to eyeball. **Use the solved form.**
