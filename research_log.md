@@ -51,6 +51,265 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-10 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$95,581.53** at the
+selftest's read). `clock` **07:01:18** — `is_open: false`, `next_open` **2026-12-10T09:30:00-05:00**,
+`next_close` **2026-12-10T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session. Read the DATES, not
+the boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing offset, **19th consecutive
+early firing, benign for this routine**, which places no orders. Per `control.md` no schedule cause
+is diagnosed from this timestamp; recorded as an observation.
+
+**WEEK ROLLOVER: NO RESET OWED.** `week_anchor()` imported from `common.py` → **2026-12-07**;
+inherited `week_of` → **2026-12-07**. They match, and **legitimately** — Monday's seat wrote the
+anchor unconditionally. Today is **Thursday**, mid-week. Counter **0 of 3**.
+⚠ Carry-forward 2's fix is still owed for the *next* rollover, **Monday 2026-12-14 — now two
+sessions away.**
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed) · `control.md` Notes **(none)** · `alerts.md` Open **(none)**,
+nothing SYSTEMIC. **Nothing structural blocked a buy today. Zero were taken, on the merits.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**.
+`alpaca.py positions` returns **exactly one row** — VOO 99.046311231 sh @ 706.74 avg entry — the §2
+core, **§5-exempt and untracked there by design.** §5.1–§5.4 remain **ABSENT, NOT PASSING** (no
+operand), and `highest_close` is still **entirely unstamped**: of the field-name matches in
+`positions.md`, exactly **ONE is a FIELD line** (`positions.md:53`, the template's `0.00`).
+
+**THE DOMINANT EVENT WAS MACRO, AND MACRO IS NOT §4 STRUCTURE.** The FOMC raised the funds target
+**25 bp to 4.00%–4.25%** on 12-09 (unanimous, the second hike of 2026) and now projects **at least
+two more increases in 2027**, reversing September's median of none. Reuters/CNBC/Yahoo Finance,
+12-09. §4 asks for *news about Company A whose economics change Company B*; a policy rate change
+moves the discount rate under every name at once. **It generates sector bets, not second-order
+theses** — see `-03`.
+
+**TWO SWEEPS THAT REQUIRE A SOURCE TO NAME A BENEFICIARY BOTH RETURNED EXPLICIT NULLS.** The
+second-order-company sweep: *"No qualifying second-order beneficiary was identified in the available
+December 9–10, 2026 US market commentary"* — it then named MU, Sportradar, CoreWeave/Nebius and VMC
+and classified each as **first-order**, which is the right distinction drawn by the source rather
+than by this seat. The rate-beneficiary sweep declined to name companies or segment shares at all:
+*"naming companies or assigning segment revenue shares would go beyond what the sources report."*
+⚠ **Read both as "the window held no §4 structure", NOT as "the sweeps need loosening"** (carry
+item 10). The money-flows sweep returned only sub-floor names: **MRCY** (~$3.5B), **AVEX**, plus a
+**Centrus** award dated *January* (stale) and an Air Force **$16.1B** award split across **58
+companies the source will not individually identify.**
+
+**Five candidates reached a thesis test. ZERO accepted, five rejected: `-01`…`-05`.**
+⚠ **Every structural gate was open — the candidates did the rejecting, not the rules.**
+
+---
+
+### T-2026-12-10-01 — EXPD — REJECTED
+**Company A / the news:** CBP's interim final rule **"Heightened Requirements for Foreign Importers
+of Record"**, published **2026-11-06**, effective **2027-01-05**. Foreign importers of record must
+either hold CTPAT validation themselves or **use a licensed, CTPAT-validated customs broker.** On
+12-09 the NRF and **70+ industry groups** asked CBP to push implementation to **2027-07-31** and to
+consider withdrawing the IFR for formal notice-and-comment. **CBP has not granted that request**;
+the operative dates stand. (Perplexity, citing the IFR and NRF coverage.)
+**Company B / the candidate:** Expeditors International of Washington — a licensed US customs broker
+and the counterparty importers are being pushed toward.
+
+**1. Mechanism (one sentence):**
+> CBP's 2027-01-05 interim final rule causes Expeditors' customs-brokerage revenue line to rise
+> because foreign importers of record must either obtain CTPAT validation themselves or hire a
+> licensed CTPAT-validated broker, and Expeditors is one.
+
+**2. Dollar path:** Customs brokerage **and other services** = **$1.46B of $4.11B total Q3 2026
+revenue = ~35.5%**, and it grew **+29.4% YoY**. Clears the §4 10%-of-revenue segment floor
+comfortably. ⚠⚠ **BUT THE TAILWIND ITSELF IS ~1.10% OF TOTAL REVENUE, AND THAT IS THE NUMBER §4
+PART 2 ACTUALLY ASKS FOR.** CBP's own regulatory impact analysis estimates CTPAT-validated brokers
+see **+9.3% clients, +3.1% entries, and a ~3.1% relative revenue increase** (CBP assumes revenue
+tracks entries). **3.1% × 35.5% = 1.10% of total company revenue.** **FAIL.**
+**3. Timing window:** Effective 2027-01-05; eligible brokers may defer verification/record-keeping
+to 2027-05-06. Shows in **Q1 2027** results, reported ~April 2027 → deadline **2027-04-30**. Inside
+§4's two-quarter horizon. **Pass.**
+**4. Invalidation:** *"EXPD's Q1 2027 customs brokerage and other services segment revenue is flat
+or declining versus Q4 2026."* ⚠⚠ **UNFALSIFIABLE IN PRACTICE, AND THAT IS A SECOND INDEPENDENT
+FAIL.** The segment is already compounding at **+29.4% YoY on tariff-driven demand that has nothing
+to do with this rule.** A 1.10% contribution is far inside that trend's noise, so the condition
+**will almost certainly not fire whether the thesis is right or wrong.** An invalidation that cannot
+separate the mechanism from the ambient trend is a formality, not a test. **FAIL.**
+
+**Hard filters:**
+- Priced-in (§4): **−1.69% over 5 sessions** (`from_close` **207.45** → `to_close` **203.94**),
+  `priced_in: false` → **passes as written.** ⚠⚠ **AND THE FILTER IS MEASURING THE WRONG WINDOW —
+  SEE THE FINDING BELOW. On the catalyst's own clock EXPD is +10.93%.**
+- Correlation (§4): **ZERO open satellite positions**, so no `driver` can collide → pass (vacuously).
+- Universe (§3): stock, market cap **~$26.6B** (source: **Perplexity, as of 2026-12-08; a second
+  data provider gave $26.33B as of 2026-12-10**), US-listed NASDAQ → **pass.**
+
+**Outcome: REJECTED on part 2 and part 4.** ⚠ **This was the best-structured candidate this system
+has surfaced in weeks, and it is worth saying why it still fails.** The shape is exactly right: the
+headline burdens importers and retailers, and the beneficiary is the broker they are forced to
+hire — a genuine second-order name, not the headline name. The regulator is a legitimate "Company
+A" (routine 1 §5a names regulatory decisions as an event class). **It dies on arithmetic, not on
+plausibility: the only published magnitude estimate is CBP's own, and it is 3.1% of a segment that
+is 35.5% of revenue — about 1.1% of the top line.**
+⚠⚠ **AND THIS SEAT'S FIRST READ OF THE EVENT WAS WRONG IN THE OPPOSITE DIRECTION — RECORDED
+BECAUSE IT IS THE INSTRUCTIVE PART.** On the headline alone ("industry groups **seek a delay**")
+this seat concluded the news ran *against* the thesis and was ready to reject it as another
+instance of carry item 10's standing failure mode. **Asking the source instead of confirming that
+read showed the IFR is published, unwithdrawn, and effective 2027-01-05** — the delay was requested,
+not granted. **The lazy rejection and the lazy acceptance were both available; only the query
+separated them.** This is the **ninth consecutive session** in which a source, not this agent's
+discipline, decided a thesis (carry item 10).
+
+⚠⚠ **NEW §4 PRICED-IN DEFECT — (g) THE FIVE-SESSION WINDOW IS BLIND TO A SLOW RE-RATING, MEASURED
+HERE.** §4 asks whether the candidate "has already moved more than 4% over the last five sessions
+**on this news**." **This catalyst published 2026-11-06 — 34 days and ~23 sessions ago.** The
+five-session window cannot reach it. Measured on the catalyst's own clock, from the
+`--adjustment all` close on the publication date: **2026-11-06 183.84 → 2026-12-09 203.94 =
++10.93%.** **So the filter returns a clean `false` for a stock that has run nearly 11% since the
+news it is supposed to be testing.** ⚠ All closes in this pull were **positive**, so this is a
+window defect, **not** an instance of carry item 15's corporate-action sign inversion.
+⚠ **The honest reading is that both the filter AND this seat's own "is it priced in?" instinct
+would have waved EXPD through, and only the dollar path stopped it.** **Fix for the human: the
+priced-in window should be anchored to the catalyst's publication date, not to a fixed five
+sessions.** Added to carry item 9 as defect **(g)**.
+
+---
+
+### T-2026-12-10-02 — CDNS — REJECTED
+**Company A / the news:** Synopsys reported FQ4 2026 on **2026-12-08**: revenue **$2.612B** vs a
+**$2.53–2.58B** guide and **$2.56B** FactSet consensus; **record $14B backlog**, organic EDA growth
+**+14%** in Q4 and **+11%** for FY26, **Design IP +29% YoY**, a **$1B+** multi-year
+application-optimized IP agreement with Amazon, and AI monetization guided to contribute upside in
+FY2027. Shares rose ~8–9%.
+**Company B / the candidate:** Cadence Design Systems — the other half of the EDA duopoly.
+
+**1. Mechanism (one sentence):** ⚠⚠ **COULD NOT BE WRITTEN. THIS IS THE REJECTION.**
+> Attempted: *"Synopsys's record backlog and +14% organic EDA growth cause Cadence's EDA revenue to
+> improve because AI chip-design starts are the shared end-market demand driver for both."*
+
+**The sentence is grammatical and it is still not a mechanism.** SNPS's print does not *cause*
+anything at CDNS; it **reveals** that a demand driver both companies already sit in front of is
+strong. §4's template requires a causal path from the event to Company B's revenue or cost line, and
+here there is none — the two are **correlated outputs of a common cause**, which is a read-through,
+not an economics change. ⚠ **And the one place SNPS's result does touch CDNS's economics, it points
+the wrong way:** SNPS taking share in agentic/AI-native EDA and signing a $1B+ IP deal is
+**competitively negative** for the peer, not positive.
+**2. Dollar path:** not reached.
+**3. Timing window:** not reached.
+**4. Invalidation:** not reached.
+
+**Hard filters:** (run before the thesis, per §4)
+- Priced-in (§4): **+1.59% over 5 sessions** (`from_close` **307.00** → `to_close` **311.89**),
+  `priced_in: false`. Relative to VOO's **−1.92%** (`from_close` **679.145** → `to_close`
+  **666.11**): **+3.51pp**, also under 4. **Passes both columns.**
+- Correlation (§4): zero open positions → pass (vacuously).
+- Universe (§3): not reached — the mechanism failed first.
+
+**Outcome: REJECTED on part 1.** ⚠ **A clean PASS on the priced-in filter in front of a candidate
+with no mechanism at all — the fifth session running for carry item 9's defect (d),** after 12-04
+DOW/WLK, 12-07 TTEK/TXT, 12-08 ALB/AMD/HPE and 12-09 AVAV. ⚠⚠ **The specific temptation worth
+naming: a peer read-through is the most comfortable fake second-order thesis available, because it
+always passes the correlation check, it always has a real end-market behind it, and the sentence
+always parses.** It is also the single most crowded trade on an EDA print — CDNS reprices on SNPS
+earnings within minutes, which means even the *information* edge this thesis never had would be gone.
+
+---
+
+### T-2026-12-10-03 — IBKR — REJECTED
+**Company A / the news:** FOMC, **2026-12-09** — funds target **+25 bp to 4.00%–4.25%**, unanimous,
+second hike of 2026, with projections implying **at least 50 bp more in 2027** against a September
+median of none. PCE inflation seen at **3.7% in 2026** falling to **2.4% in 2027**.
+**Company B / the candidate:** Interactive Brokers — net interest income on client cash balances.
+
+**1. Mechanism (one sentence):**
+> The Fed's higher-for-longer path causes Interactive Brokers' net interest income to rise because
+> IBKR earns the short rate on segregated client cash while passing through less than all of it.
+
+**2. Dollar path:** net interest income is roughly half of IBKR revenue — materially above the §4
+floor. Not the binding failure.
+**3. Timing window:** Q1 2027, immediate. Not the binding failure.
+**4. Invalidation:** writable in principle.
+
+**Hard filters:**
+- Priced-in (§4): ⚠⚠ **+4.06% over 5 sessions** (`from_close` **76.60** → `to_close` **79.71**),
+  `priced_in: true`. **FAIL, and this one is the filter working exactly as designed:** the move is
+  **positive**, i.e. **WITH** the thesis, on the very news the thesis rests on. **You are late.**
+- Correlation (§4): zero open positions → pass (vacuously).
+- Universe (§3): not reached.
+
+**Outcome: REJECTED on the §4 priced-in filter, and it would have been rejected anyway.** ⚠ **Worth
+filing deliberately because carry item 9 is a catalogue of this filter's six defects and this is a
+clean positive instance** — direction correct, catalyst correct, verdict correct. ⚠⚠ **But the
+deeper objection is that this was never a §4 thesis:** a policy rate is not a Company A, "banks and
+brokers earn more on cash when rates rise" is the most widely modelled sensitivity in finance (every
+broker publishes a rate-sensitivity table), and the rate repriced the whole sector within minutes of
+the 12-09 statement. **Rate-path theses are sector bets wearing a mechanism sentence.**
+
+---
+
+### T-2026-12-10-04 — AMD — REJECTED
+**Company A / the news:** Nvidia filed a **delayed** quarterly report on **2026-12-09**, disclosing
+that its disclosure controls were **not effective as of 2026-10-25**, that it is reviewing compliance
+with obligations tied to **US government security clearances** after congressional hearings, and that
+lapses could cost it **clearances and classified contracts**; separate reporting describes a review
+of certain **Taiwan deliveries** of controlled products and possible **material export fines**.
+**Company B / the candidate:** AMD — the substitute in government and classified AI compute.
+
+**1. Mechanism (one sentence):**
+> Nvidia's potential loss of security clearances causes AMD's data-center revenue to rise because
+> classified AI programs would have to re-source accelerators from the only other US vendor.
+
+**2. Dollar path:** ⚠⚠ **NOT WRITABLE — THIS IS THE REJECTION.** The source is explicit that it
+**"does not identify the customer or quantify any fine, contract loss or shipment reduction, so
+those effects remain unconfirmed."** There is **no disclosed size** for the clearance-dependent
+classified book, no probability that it is lost, and no evidence any of it would route to AMD rather
+than be re-scoped or waived. **Classified/government accelerator work is in any case an immaterial
+share of AMD's revenue against its commercial data-center business.** **FAIL — magnitude cannot be
+estimated, and the segment is below the §4 10% floor on any plausible reading.**
+**3. Timing window:** unwritable. An export/clearance review has **no published resolution date**;
+a contract re-compete would run well past two quarters. **FAIL.**
+**4. Invalidation:** unwritable without part 2.
+
+**Hard filters:** not reached — parts 2 and 3 failed first.
+
+**Outcome: REJECTED on parts 2 and 3.** ⚠ **Filed deliberately as the tempting one.** It has
+everything a manufactured thesis needs: a real disclosure, a named risk in the filing's own words, a
+genuine duopoly substitute, and a chain any reader would nod along to. **What it does not have is a
+single number.** ⚠⚠ **It is also an instance of carry item 10's standing failure mode — the event's
+own coverage runs against its apparent implication.** The disclosure is about **Nvidia's
+controls and reporting**, not about any program being taken from it; the sources describe a *review*,
+and the only quantified items (fines) land on NVDA's **costs**, with **no corresponding revenue
+moving to anyone.** **A risk disclosed is not volume transferred.**
+
+---
+
+### T-2026-12-10-05 — ALAB — REJECTED
+**Company A / the news:** On its 12-08 FQ4 call Synopsys named **Astera Labs** among the companies it
+has expanded work with, tailoring silicon-proven interface IP for **rack-scale AI infrastructure**
+(alongside AgentEngineer engagements naming NVDA, Intel, AMD, MediaTek and Renesas).
+**Company B / the candidate:** Astera Labs — connectivity silicon for AI racks.
+
+**1. Mechanism (one sentence):** not reached — the priced-in filter is applied first (§4).
+
+**Hard filters:**
+- Priced-in (§4): ⚠⚠ **−7.29% over 5 sessions** (`from_close` **207.50** → `to_close` **192.37**),
+  `priced_in: **true**`. **This is a carry-item-9(b) instance, the 12-10 one:** `alpaca.py:177` takes
+  `abs(move)`, so a **7.29% DECLINE** reads as *"LATE — skip per strategy.md section 4."* **§4's
+  "you are late" presupposes the move went WITH the thesis. This one went hard against it.** ⚠ **The
+  defect's direction matters here: the filter is rejecting a candidate for having gotten ~7%
+  CHEAPER.**
+- Correlation (§4): zero open positions → pass (vacuously).
+- Universe (§3): not reached.
+
+**Outcome: REJECTED — but on the correct ground, not the filter's.** ⚠ **The filter's `true` is an
+artifact and this seat is not entitled to bank it as a rejection.** The real failure is upstream and
+is the same one that killed `-02`: **being named on a supplier's earnings call as a collaborator is
+not an economics change.** Synopsys selling Astera Labs more IP is a **cost** to ALAB, and the
+read-through to its own revenue is the same correlated-output confusion as CDNS. ⚠ **Separately, the
+decline itself is unexplained by anything in this window's sweeps** — a −7.29% move on no identified
+news is a reason to look harder before buying, never a discount to reach for.
+⚠ **Recorded for the human: `-05` and `-03` are the two 12-10 priced-in hits, and they are
+opposite in kind** — IBKR `true` on a **+4.06%** move WITH its catalyst (**correct**), ALAB `true`
+on a **−7.29%** move with no catalyst at all (**artifact**). **The boolean is identical in both. The
+two prices are what tell them apart** — carry item 15's fix (2).
+
 ### 2026-12-09 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$95,588.47** at the
