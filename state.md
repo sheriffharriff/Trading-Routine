@@ -21,8 +21,8 @@ grew by two orders more). Prompt-level discipline is not enough here — item 8(
 reasoning; no queue item was touched to do it.**
 
 ```
-last_run: 2026-12-10 11:41 ET 3-midday-management — zero open satellite positions, so §5 had no operand; nothing placed, core §5-exempt at −7.49%, §2 in band at 68.33%.
-prior_run: 2026-12-10 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL with `is_open: false`, skipped per §7 on a plan that was today's and carried zero intents.
+last_run: 2026-12-10 15:16 ET 4-market-close-journal — INSURANCE COMMIT, run IN PROGRESS and holding to the bell; no official close read yet, sleeve pcts `pending`.
+prior_run: 2026-12-10 11:41 ET 3-midday-management — zero open satellite positions, so §5 had no operand; nothing placed, core §5-exempt at −7.49%, §2 in band at 68.33%.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -30,48 +30,41 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.33
+core_pct: pending
 satellite_pct: 0.0
-cash_pct: 31.67
+cash_pct: pending
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-10 MID-SESSION, 11:41 ET, VOO `current_price` 653.79** (`is_open: true`
-= the mid-session signature). Core **$64,713.888369** + cash **$30,000.00** = equity **$94,713.89**,
-straight from `sleeves`. ⚠⚠ **MID-SESSION BASIS, NOT AN OFFICIAL CLOSE** — ineligible for
-`highest_close` (item 6), for the post-bell endpoint series AND for the equity-gap series; all three
-are built from post-bell or pre-market pulls, and an intraday print belongs in none of them.
-⚠ No code reads these three fields.
+⚠ **NO SLEEVE BASIS YET — THE RUN IS MID-SESSION AND HOLDING.** `core_pct`/`cash_pct` are written
+`pending` rather than carrying an intraday print (carry item 3's fixed rough edge; done 12-08
+`5c5debc`, 12-09 `8e2cd7b`, and here). ⚠ No code reads those three fields.
 
 ---
 
-## Where things stand (2026-12-10 MIDDAY, routine 3 — NO SATELLITE POSITIONS, §5 HAD NO OPERAND)
+## Where things stand (2026-12-10 — ROUTINE 4 INSURANCE COMMIT, HOLDING TO THE BELL)
 
-- ✅ **Selftest 5/5, exit 0. Market OPEN:** `is_open: true`, 11:40:49 ET, `next_close` today 16:00,
-  `next_open` 2026-12-11 09:30 — the mid-session signature. Fired 12:30→11:41, **21st consecutive
-  early firing**; per item 1 the offset costs r3 nothing (it costs r2 the bell).
-- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS — NOTHING TO MANAGE, AND THIS SEAT DID NOT GO LOOKING.**
-  `grep -ci 'status: *open'` → **0**; `positions` → **one row**, VOO 99.046311231 sh @ 706.74, the §2
-  **core, §5-EXEMPT, struck from the working list per the routine's own instruction, NOT "checked and
-  clear."** `orders --status open` → **`[]`**, nothing in §7 limbo. **Steps 2–5 had no operand; zero
-  orders placed or attempted; §5.1–§5.4 ABSENT, NOT PASSING.** Exits-only run — no entry considered.
-- ⚠ **STEP 2 HAD NOTHING TO REPAIR ≠ THE MARKS ARE FRESH.** `highest_close` still **entirely
-  unstamped** (item 6); its silent failure — a stale mark disabling §5.4 while every check passes —
-  **is unobservable on an empty book. The first satellite fill owes the first stamp.**
-- **CORE DRAWDOWN WIDENED, STILL EXEMPT:** VOO **653.79** (−1.845% intraday from 666.08), mkt val
-  **$64,713.888369**, unrealized **−$5,244.50 (−7.492%)**. ⚠⚠ **Past §5.3's −7%, and §5 exempts core
-  from all four rules — NOT a missed exit; no run may act on it.** Direction words computed before
-  typing, all held (item 5): drawdown **widened** −6.517%→−7.492%, core_pct **fell** 68.57→68.33,
-  equity **fell** 95,437.92→94,713.89 (⚠ two bases), VOO **down** 660.68→653.79.
-- **§2 IN BAND and no rebalance is this run's to make:** core **68.33%**, `core_in_band: true`,
-  `rebalance_needed: false`; `rebalance_delta` **$1,585.83** = distance to the 70% **target, NOT a
-  breach.** True floor margin **$8,999.60**, not the naive $3,149.86 — **new item 16.**
-- **Gates unchanged, untouched:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`, cap **0/3**,
-  satellite **0.00% / $30,000.00 idle**, `open_thesis_ids: none`, `TRADING_ENABLED: true` (**LIVE —
-  no dry-run masking, so no stop was swallowed**), `control.md` Notes **(none)**, `alerts.md`
-  **(none)**. No ClickUp alert owed: no breaker transition.
-- **0 B to `positions.md`**, 7th consecutive seat, per item 12 — **not** a skipped reconciliation.
-  **Nothing mid-session was stamped anywhere** (items 3, 4, 6).
+- ✅ **Selftest 5/5, exit 0**, equity 94,197.86 at the selftest's read, `trading_enabled: true`.
+- ⚠⚠ **FIRED 15:15 ET FOR A 16:15 SLOT WITH THE MARKET OPEN — carry item 3's missing session-over
+  guard, 5th consecutive session observed directly.** `clock` 15:16:05 → `is_open: true`,
+  `next_close` **today 16:00**, `next_open` **2026-12-11 09:30** = the mid-session signature.
+  **Step 2 is therefore NOT eligible to stamp anything yet; the hold is being taken by hand for the
+  14th time.** Thursday, so routine 5 does not fire and the hold is **uncontended** (carry item 11).
+- ⚠ **DIAGNOSTIC PARTIAL PULLED FIRST AND LABELLED, per carry item 4's standing instruction:**
+  `bars --symbol VOO --days 1 --adjustment all` at 15:16 → `o` 660.00 · `h` 666.68 · `l` 647.99 ·
+  **`c` 648.06** · `v` 93,969 · `n` 1,715. **STAMPS NOTHING.** The partial-minus-settled gap gets
+  added to carry item 4 after the bell.
+- **ZERO OPEN SATELLITE POSITIONS, counted at this seat:** `grep -ci 'status: *open'` → **0**;
+  `positions` → **one row**, VOO 99.046311231 sh @ 706.74, the §2 **core, §5-EXEMPT**;
+  `orders --status open` → **`[]`**, nothing in §7 limbo; `orders --status all` → the single
+  2026-09-03 filled core buy. **Step 2 has no operand; §5.1–§5.4 ABSENT, NOT PASSING.**
+- **Week rollover: NO RESET OWED.** `week_anchor()` imported from `common.py` → **2026-12-07**,
+  matches inherited `week_of`. Thursday, mid-week. Cap **0 of 3**.
+- **Gates unchanged:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`, satellite **0.00%**,
+  `open_thesis_ids: none`, `control.md` Notes **(none)**, `alerts.md` **(none)**.
+- ⚠ **IF THIS IS THE LAST COMMIT OF THE DAY, THE RUN DIED DURING THE HOLD:** no journal entry, no
+  ClickUp daily summary, and **the high-water marks were NOT updated** — though with zero satellite
+  positions there was nothing to update, so no backfill is owed either.
 
 ## Carry forward
 
