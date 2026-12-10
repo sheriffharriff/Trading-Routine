@@ -12,21 +12,17 @@ refuses to submit while the circuit breaker is active). Only `circuit_breaker` a
 
 ⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes in
 this run's output and commit message, **never inside this file** (item 5). **A code-enforced cap is
-still unactioned, 12 reviews running — item 8(2).** ⚠ **Cut the day section, not the queue:** every
-day-section line is superseded tomorrow, every queue line outlives the run that wrote it. ⚠⚠ **Three
-seats have compressed their day section and watched the FILE still grow on queue prose alone (12-08;
-12-09 r3 at +81 B; 12-09 r4). Prompt-level discipline is not enough here.** ⚠⚠ **AND THE 12-10 r1
-SEAT IS THE BLUNTEST CASE YET: its day section came out essentially FLAT — NOT compressed — while
-the queue grew by two orders more. It had already written "compressed its day section" into this
-very warning; the measurement did not support it and the claim was corrected before the commit.
-Then the correction ITSELF enlarged the region it was describing, which is why item 5 says keep the
-count OUTSIDE the file it measures — the byte figures for this run are in its output and commit
-message, not here.** ⚠ **The queue is where the growth lives, and three of the four 12-10 additions
-were newly measured defects that a cap must not silently discard.**
+still unactioned, 13 reviews running — item 8(2).** ⚠ **Cut the day section, not the queue:** every
+day-section line is superseded tomorrow, every queue line outlives the run that wrote it.
+⚠⚠ **Five seats have now compressed a day section and watched the FILE still grow on queue prose
+alone (12-08; 12-09 r3 +81 B; 12-09 r4; 12-10 r1, whose day section came out FLAT while its queue
+grew by two orders more). Prompt-level discipline is not enough here — item 8(2) is the fix.**
+⚠ **This header is itself day-section-grade narration and was compressed at this seat on that
+reasoning; no queue item was touched to do it.**
 
 ```
-last_run: 2026-12-10 07:01 ET 1-premarket-research — five candidates reached a thesis test with every gate open, all five rejected on the merits, zero intents on the plan.
-prior_run: 2026-12-09 16:05 ET 4-market-close-journal — held 43 polls to the post-bell signature, stamped the official close, and found ZERO satellite positions so Step 2 had no operand.
+last_run: 2026-12-10 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL with `is_open: false`, skipped per §7 on a plan that was today's and carried zero intents, so nothing was droppable.
+prior_run: 2026-12-10 07:01 ET 1-premarket-research — five candidates reached a thesis test with every gate open, all five rejected on the merits, zero intents on the plan.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -34,57 +30,56 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.61
+core_pct: 68.57
 satellite_pct: 0.0
-cash_pct: 31.39
+cash_pct: 31.43
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-10 PRE-MARKET, 07:01 ET, VOO `current_price` 662.00** (`is_open: false`,
-**both** `clock` dates on 2026-12-10 = the pre-market signature). Core **$65,568.658035** + cash
-**$30,000.00** = equity **$95,568.66**, straight from `sleeves`. ⚠⚠ **THIS IS A PRE-MARKET BASIS, NOT
-AN OFFICIAL CLOSE** — it is **not** eligible for `highest_close` (item 6) and **not** eligible for
-the post-bell `current_price`-vs-close endpoint series. The close run must re-read on its own basis.
+⚠ **SLEEVE BASIS — 2026-12-10 PRE-MARKET, 08:35 ET, VOO `current_price` 660.68** (`is_open: false`,
+**both** `clock` dates on 2026-12-10 = the pre-market signature). Core **$65,437.916904** + cash
+**$30,000.00** = equity **$95,437.92**, straight from `sleeves`. ⚠⚠ **PRE-MARKET BASIS, NOT AN
+OFFICIAL CLOSE** — ineligible for `highest_close` (item 6) and for the post-bell endpoint series.
 ⚠ No code reads these three fields.
 
 ---
 
-## Where things stand (2026-12-10 PRE-MARKET, routine 1 — FIVE THESES, ZERO ACCEPTED)
+## Where things stand (2026-12-10 MARKET-OPEN, routine 2 — SKIPPED PRE-BELL, NOTHING WAS DROPPABLE)
 
-- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS. LEDGER RECONCILED AND IT AGREES:** `grep -ci 'status: *open'`
-  → **0**; `alpaca.py positions` → **exactly one row**, VOO 99.046311231 sh @ 706.74 (the §2 core,
-  **§5-exempt**, untracked there by design). **§5.1–§5.4 ABSENT, NOT PASSING** — no operand. Step 4
-  and Step 6's `sell_rule_status` instruction both had **nothing to act on**; **0 B to
-  `positions.md`**, 5th consecutive seat, read per item 12 and **not** a skipped reconciliation.
-  `highest_close` still **entirely unstamped** — exactly **ONE** field line exists
-  (`positions.md:53`, template `0.00`).
-- **§2 IN BAND**, core **68.61%**, `rebalance_needed: false` → **no REBALANCE intent queued.**
-  `rebalance_delta` **$1,329.40** is distance to the 70% **target, NOT a breach**; the 65% floor is
-  **$2,882** of VOO value below here. Core unrealized **−$4,431.33 (−6.33%)**. **§5 exempts core.**
-- ✅ **EVERY GATE OPEN AND NOTHING WAS BOUGHT.** Breaker **INACTIVE 0/3**, `halt_triggered_at: none`,
-  cap **0 of 3**, satellite **0.00% / $30,000.00 idle**, `TRADING_ENABLED: true`, `control.md` Notes
-  **(none)**, `alerts.md` Open **(none)**. **Selftest 5/5 exit 0, no dry-run masking.**
+- ⚠⚠ **MARKET CLOSED AT THIS SEAT: `is_open: false`, `timestamp` 08:35:57 ET, `next_open`
+  2026-12-10T09:30, `next_close` 2026-12-10T16:00 — both dates TODAY, the pre-market signature, so
+  NOT a holiday.** The bell was **55 min away.** §7 bars trading when the market is closed; skipped
+  per the routine's own closed-market branch. **Zero orders placed, zero attempted.**
+- ✅ **STALENESS GATE PASSED: `plan_date: 2026-12-10` = today.** The 07:01 seat's plan is genuinely
+  **empty, not expired** — the distinction only the date can make. **Zero BUY, zero SELL, zero
+  REBALANCE intents**, so Steps 4, 5 and 6 had no operand and **no intent was dropped by the skip.**
+- **LEDGER RECONCILED, AGREES:** `grep -ci 'status: *open'` on `positions.md` → **0**;
+  `alpaca.py positions` → **exactly one row**, VOO 99.046311231 sh @ 706.74, mkt val
+  **$65,437.916904**, unrealized **−$4,562.07 (−6.517%)** — the §2 **core, §5-exempt**, untracked
+  there by design. `orders --status open` → **`[]`**: nothing in §7 limbo. **§5.1–§5.4 ABSENT, NOT
+  PASSING.** **0 B to `positions.md`**, 6th consecutive seat, per item 12 — **not** a skipped
+  reconciliation.
+- **§2 IN BAND, no rebalance owed:** core **68.57%**, `core_in_band: true`,
+  `rebalance_needed: false`. `rebalance_delta` **$1,368.63** is distance to the 70% **target, NOT a
+  breach**; the 65% floor sits **$3,403.4** of VOO value below here. ⚠ **Step 7 is exempt from the
+  staleness gate and was still evaluated on live numbers, not inherited ones.**
+- **Step 3 N/A:** `core_established: true`, so the one-time bootstrap path did not run.
+- **Gates all open and nothing was bought:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`,
+  cap **0 of 3**, satellite **0.00% / $30,000.00 idle**, `TRADING_ENABLED: true` (LIVE, no dry-run
+  masking), `control.md` Notes **(none)**, `alerts.md` Open **(none)**. **Selftest 5/5 exit 0.**
   `week_anchor()` imported → **2026-12-07** = inherited `week_of`, **no reset owed** (Thursday).
-  ⚠ **This is the only condition under which a no-trade day carries information: the candidates did
-  the rejecting, not the rules.**
-- **Research: 5 theses, 0 accepted, 5 rejected** (`-01`…`-05`). **EXPD** — CBP's own impact analysis
-  puts the tailwind at **3.1% of a segment that is 35.5% of revenue ≈ 1.10% of the top line**
-  (part 2), and the invalidation cannot separate that from the segment's ambient **+29.4% YoY**
-  (part 4). **CDNS** — peer read-through, no causal path (part 1). **IBKR** — priced in **+4.06%
-  WITH** its catalyst. **AMD** — no quantification of NVDA's clearance risk (parts 2, 3). **ALAB** —
-  named on a supplier's call is not an economics change.
-- ⚠⚠ **PLAN WRITTEN WITH `plan_date: 2026-12-10` AND ZERO INTENTS OF ANY KIND.** ⚠ **An empty plan
-  and an expired plan are observationally identical at the point of execution — only the date
-  separates them, which is why the date was verified after the write.**
-- ⚠⚠ **19th CONSECUTIVE EARLY FIRING (08:00→07:01), benign here** — routine 1 places no orders.
-  Per `control.md` no schedule cause is diagnosed from a timestamp. **See items 1 and 13.**
+- ⚠⚠ **20th CONSECUTIVE EARLY FIRING (09:35→08:36), AND HERE IT IS NOT BENIGN — see items 1 and 13.**
+  It put the only run that opens positions on the wrong side of the bell for the **9th** time.
+  Per `control.md` no schedule cause is diagnosed from a timestamp; the pattern is the evidence.
 
 ## Carry forward
 
 1. ⚠⚠ **FOR THE HUMAN — SCHEDULE FAULT: ALL ROUTINES FIRE ~59 MIN EARLY (exactly the EDT→EST
    delta), AND IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, NOT JUST EACH ROUTINE'S TIME.**
-   Observed 12-09: r1 08:00→**07:01**, r2 09:35→**08:36** (**~54 min pre-bell**), r3 12:30→**11:41**,
-   r4 16:15→**15:15 with the market OPEN — 18th consecutive early firing**, r5 16:45→15:45. ⚠⚠ **THE OFFSET'S HARM IS
+   Observed 12-09: r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:41**, r4 16:15→**15:15
+   with the market OPEN**, r5 16:45→15:45. ⚠⚠ **12-10 r2 fired 09:35→08:36 again — ~54 min PRE-BELL,
+   the 20th consecutive early firing and the 9th time the offset has put the only position-opening
+   run on the wrong side of the bell.** ⚠⚠ **THE OFFSET'S HARM IS
    NOT UNIFORM: the same ~50-60 min pushes r2 to the wrong side of the bell (§7 bars it from acting
    at all) while r1 and r3 lose nothing. Fix r2 first.** On 12-04 r5 fired **inside r4's hold**,
    before the close entry it was told to read existed, and **made two runs rewrite `state.md` and
@@ -97,7 +92,8 @@ the post-bell `current_price`-vs-close endpoint series. The close run must re-re
    item 13 load-bearing: r2 is the only run that opens positions, and the offset puts it where §7
    bars it from acting at all.** ⚠⚠ **12-09 priced its r4 leg: items 3 and 4.**
 2. ⚠⚠ **FOR THE HUMAN — THE WEEK-ROLLOVER BUG: PAST ITS TRIGGER DATE, FIX STILL OWED, AND THE NEXT
-   EXPOSURE IS NOW THREE SESSIONS AWAY.** On 12-04 r5 forward-dated `week_of` to **2026-12-07** when
+   EXPOSURE IS NOW THE NEXT SESSION: routine 5 writes the bad label TOMORROW, Friday 2026-12-11,
+   and it would bite on Monday 2026-12-14.** On 12-04 r5 forward-dated `week_of` to **2026-12-07** when
    `week_anchor()` returned **2026-11-30**; on 12-07 the labels therefore matched and **the one
    comparison that exists to fire the §6 reset could not fire on the one day it was for.** Harmless
    at a 0 counter; **with 2 or 3 of 3 spent it would have carried a spent cap into the new week and
@@ -315,8 +311,8 @@ the post-bell `current_price`-vs-close endpoint series. The close run must re-re
     WHICH ONE A SEAT PICKS IS UNDOCUMENTED.** Given the same input (early fire, `is_open: false`,
     both `clock` dates today, a fresh plan), the enumerated routine-2 runs split:
     - **POLLED TO THE BELL and executed inside the session: 11-25 (09:35), 11-27 (09:36).**
-    - **EXITED on the pre-market `false`: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09
-      (THIS seat) — eight.** ⚠ **Split is 2-to-8; the enumeration is the authority (item 14).**
+    - **EXITED on the pre-market `false`: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09,
+      12-10 (THIS seat) — nine.** ⚠ **Split is 2-to-9; the enumeration is the authority (item 14).**
     Both readings are defensible from the text, which is the problem: the routine says *"If the
     market is closed, log the skip … and exit successfully"* and §7 says *"never trade when the
     market is closed"*, while neither says whether a 54-minute wait for a session that `clock`
@@ -324,9 +320,10 @@ the post-bell `current_price`-vs-close endpoint series. The close run must re-re
     flip between executing it and silently dropping it for the day** — and because routine 2 is the
     only run that opens positions, **a dropped intent is never retried: routine 1 overwrites
     `plan_today.md` the next morning.** ⚠ **It has cost nothing across all ten only because
-    every plan carried zero intents — 12-09's included, which again carried zero. THIS SEAT ADDS NO
+    every plan carried zero intents — **eleven for eleven, 12-10's included. THIS SEAT ADDS NO
     EVIDENCE EITHER WAY: with an empty intent set the two branches are observationally identical,
-    and the coin flip is only ever paid for by a plan that carries a BUY.**
+    and the coin flip is only ever paid for by a plan that carries a BUY.** ⚠ **Do not read the
+    nine-skip majority as a settled convention: it is nine runs that were never asked the question.**
     **Fix: one explicit branch in the routine 2 prompt — hold to the bell when `is_open: false` AND
     both `clock` dates are today AND `next_open` is within N minutes, else skip.**
     ⚠ **Withdrawn and recorded as withdrawn: "routine 2 is structurally incapable of buying" was
