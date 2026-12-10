@@ -12,15 +12,21 @@ refuses to submit while the circuit breaker is active). Only `circuit_breaker` a
 
 ⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes in
 this run's output and commit message, **never inside this file** (item 5). **A code-enforced cap is
-still unactioned, 11 reviews running — item 8(2).** ⚠ **Cut the day section, not the queue:** every
+still unactioned, 12 reviews running — item 8(2).** ⚠ **Cut the day section, not the queue:** every
 day-section line is superseded tomorrow, every queue line outlives the run that wrote it. ⚠⚠ **Three
-seats have now compressed their day section and watched the FILE still grow on queue prose alone
-(12-08; 12-09 r3 at +81 B with no queue additions to blame; 12-09 r4). Prompt-level discipline is not
-enough here.**
+seats have compressed their day section and watched the FILE still grow on queue prose alone (12-08;
+12-09 r3 at +81 B; 12-09 r4). Prompt-level discipline is not enough here.** ⚠⚠ **AND THE 12-10 r1
+SEAT IS THE BLUNTEST CASE YET: its day section came out essentially FLAT — NOT compressed — while
+the queue grew by two orders more. It had already written "compressed its day section" into this
+very warning; the measurement did not support it and the claim was corrected before the commit.
+Then the correction ITSELF enlarged the region it was describing, which is why item 5 says keep the
+count OUTSIDE the file it measures — the byte figures for this run are in its output and commit
+message, not here.** ⚠ **The queue is where the growth lives, and three of the four 12-10 additions
+were newly measured defects that a cap must not silently discard.**
 
 ```
-last_run: 2026-12-09 16:05 ET 4-market-close-journal — held 43 polls to the post-bell signature, stamped the official close, and found ZERO satellite positions so Step 2 had no operand.
-prior_run: 2026-12-09 11:41 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5.1–§5.4 and the Step 2 high-water backfill all had no operand.
+last_run: 2026-12-10 07:01 ET 1-premarket-research — five candidates reached a thesis test with every gate open, all five rejected on the merits, zero intents on the plan.
+prior_run: 2026-12-09 16:05 ET 4-market-close-journal — held 43 polls to the post-bell signature, stamped the official close, and found ZERO satellite positions so Step 2 had no operand.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -28,50 +34,51 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.7421
+core_pct: 68.61
 satellite_pct: 0.0
-cash_pct: 31.2579
+cash_pct: 31.39
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-09 OFFICIAL CLOSE, VOO 666.11** (`is_open: false`, **both** `clock` dates
-on 2026-12-10 = the post-bell signature), pulled once at 16:05 after a 5-min settle. Core
-**$65,975.738374** + cash **$30,000.00** = equity **$95,975.738374**. ⚠ Broker `sleeves` reads
-**68.76 / 0.00 / 31.25** off a post-bell `current_price` **666.40** (**+0.290 ABOVE** the official
-close) for equity **$96,004.46** — a $28.72 difference. **The official-close basis above is the
-correct one for this routine**; it is what §5.4 and `highest_close` are defined against. ⚠ No code
-reads these three fields.
+⚠ **SLEEVE BASIS — 2026-12-10 PRE-MARKET, 07:01 ET, VOO `current_price` 662.00** (`is_open: false`,
+**both** `clock` dates on 2026-12-10 = the pre-market signature). Core **$65,568.658035** + cash
+**$30,000.00** = equity **$95,568.66**, straight from `sleeves`. ⚠⚠ **THIS IS A PRE-MARKET BASIS, NOT
+AN OFFICIAL CLOSE** — it is **not** eligible for `highest_close` (item 6) and **not** eligible for
+the post-bell `current_price`-vs-close endpoint series. The close run must re-read on its own basis.
+⚠ No code reads these three fields.
 
 ---
 
-## Where things stand (2026-12-09 CLOSE, routine 4 — FLAT DAY, NOTHING OWED)
+## Where things stand (2026-12-10 PRE-MARKET, routine 1 — FIVE THESES, ZERO ACCEPTED)
 
-- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO STEP 2 — THIS RUN'S INVISIBLE JOB — HAD NO OPERAND.**
-  Counted here: `grep -ci 'status: *open'` → **0**; of **168** `highest_close` matches exactly **ONE
-  is a FIELD line** (`positions.md:53`, template `0.00`), 167 are prose. **No position has ever
-  carried a mark** (item 6). ⚠ **"Absent", not "done" — an absent ledger holds neither a stale mark
-  nor a current one.** §5.1–§5.4 **ABSENT, NOT PASSING.**
-- **VOO 665.67 → 666.11, +0.0661% — flat.** Equity **$95,975.7384**, day **+$43.5804 (+0.0454%)**,
-  since inception **−4.0243%** (basis $100,000.00). Core unrealized **−$4,024.2516 (−5.7489%)**,
-  **narrowed** from −5.757% at 11:41 (direction computed before it was typed). **§5 exempts core.**
-- **§2 IN BAND**, core **68.7421%**, `rebalance_needed: false` — **no rebalance due Thursday.** ⚠
-  `rebalance_delta` **$1,191.73** is distance to the 70% **target, NOT a breach**; floor VOO
-  **≈562.51**, ceiling **≈908.67**, margin to floor **−15.5534%**.
-- ✅ **Nothing traded, nothing closed, nothing in §7 limbo.** `orders --status all` → **one order in
-  the account's entire history**, the 2026-09-03 core fill, `filled`; **zero created today, zero
-  non-terminal.** Breaker **INACTIVE 0/3** (0 structurally — nothing has ever closed). **Cap 0 of 3.**
-  `week_anchor()` imported here → **2026-12-07** = inherited `week_of`, **no reset owed.**
-  `alerts.md` Open **(none)**. **Selftest 5/5 exit 0, `TRADING_ENABLED: true`, no dry-run masking.**
-- **Research: 5 theses, 0 accepted, 5 rejected** (`-01`…`-05`, all from the 07:01 seat). ⚠ **Every
-  structural gate was open — the candidates did the rejecting, not the rules.**
-- **Journal written. ClickUp summary `1k61egqj4ca`. 0 B to `positions.md`** — 4th consecutive seat,
-  read per item 12, **not** as a skipped reconciliation.
-- ⚠⚠ **18th CONSECUTIVE EARLY FIRING (16:15→15:15, market OPEN), AND THIS SEAT PRICED IT: −3.92.**
-  **Held to the bell** — 43 polls to 16:00:03, +5-min settle, insurance commit **`8e2cd7b`** first
-  with sleeve fields **`pending`**. ⚠ **Uncontended** (r5 is Fridays-only, today is Wednesday), so
-  item 11's overlap hazard could not recur. **See items 3 and 4** — per `control.md` no schedule
-  cause is diagnosed from a timestamp.
-  instance of the standing pattern.
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS. LEDGER RECONCILED AND IT AGREES:** `grep -ci 'status: *open'`
+  → **0**; `alpaca.py positions` → **exactly one row**, VOO 99.046311231 sh @ 706.74 (the §2 core,
+  **§5-exempt**, untracked there by design). **§5.1–§5.4 ABSENT, NOT PASSING** — no operand. Step 4
+  and Step 6's `sell_rule_status` instruction both had **nothing to act on**; **0 B to
+  `positions.md`**, 5th consecutive seat, read per item 12 and **not** a skipped reconciliation.
+  `highest_close` still **entirely unstamped** — exactly **ONE** field line exists
+  (`positions.md:53`, template `0.00`).
+- **§2 IN BAND**, core **68.61%**, `rebalance_needed: false` → **no REBALANCE intent queued.**
+  `rebalance_delta` **$1,329.40** is distance to the 70% **target, NOT a breach**; the 65% floor is
+  **$2,882** of VOO value below here. Core unrealized **−$4,431.33 (−6.33%)**. **§5 exempts core.**
+- ✅ **EVERY GATE OPEN AND NOTHING WAS BOUGHT.** Breaker **INACTIVE 0/3**, `halt_triggered_at: none`,
+  cap **0 of 3**, satellite **0.00% / $30,000.00 idle**, `TRADING_ENABLED: true`, `control.md` Notes
+  **(none)**, `alerts.md` Open **(none)**. **Selftest 5/5 exit 0, no dry-run masking.**
+  `week_anchor()` imported → **2026-12-07** = inherited `week_of`, **no reset owed** (Thursday).
+  ⚠ **This is the only condition under which a no-trade day carries information: the candidates did
+  the rejecting, not the rules.**
+- **Research: 5 theses, 0 accepted, 5 rejected** (`-01`…`-05`). **EXPD** — CBP's own impact analysis
+  puts the tailwind at **3.1% of a segment that is 35.5% of revenue ≈ 1.10% of the top line**
+  (part 2), and the invalidation cannot separate that from the segment's ambient **+29.4% YoY**
+  (part 4). **CDNS** — peer read-through, no causal path (part 1). **IBKR** — priced in **+4.06%
+  WITH** its catalyst. **AMD** — no quantification of NVDA's clearance risk (parts 2, 3). **ALAB** —
+  named on a supplier's call is not an economics change.
+- ⚠⚠ **PLAN WRITTEN WITH `plan_date: 2026-12-10` AND ZERO INTENTS OF ANY KIND.** ⚠ **An empty plan
+  and an expired plan are observationally identical at the point of execution — only the date
+  separates them, which is why the date was verified after the write.**
+- ⚠⚠ **19th CONSECUTIVE EARLY FIRING (08:00→07:01), benign here** — routine 1 places no orders.
+  Per `control.md` no schedule cause is diagnosed from a timestamp. **See items 1 and 13.**
+
 ## Carry forward
 
 1. ⚠⚠ **FOR THE HUMAN — SCHEDULE FAULT: ALL ROUTINES FIRE ~59 MIN EARLY (exactly the EDT→EST
@@ -167,14 +174,17 @@ reads these three fields.
      not a large one**, so it cannot be corrected for, only avoided. ⚠ **This seat's `current_price`
      662.07 is NOT filed here — it is a pre-market print, and this series is built from post-bell
      pulls.**
-   - **`lastday_price` vs prior official close, FOUR distinct days: +$0.050 (12-04), +$0.100
-     (12-07), +$0.070 (12-08), +$0.210 (12-09).** ⚠ **All four positive and today's is the largest,
-     ranked before being written — and four same-signed readings is still not a bias to correct
-     for.** ⚠ **The sibling endpoint series above is 7-of-10 NEGATIVE, so the two do not agree.**
-     **Counted once per day.**
-   - **Equity pre-market vs official-close basis, FIVE entries: +$354.59, +$19.80, −$267.42,
-     +$285.25, −$356.57.** ⚠ **Today's is the largest in magnitude, ranked before being written.**
-     **Not single-signed, not converging.**
+   - **`lastday_price` vs prior official close, FIVE distinct days: +$0.050 (12-04), +$0.100
+     (12-07), +$0.070 (12-08), +$0.210 (12-09), −$0.030 (12-10: 666.08 vs 666.11).**
+     ⚠⚠ **12-10 IS THE FIRST NEGATIVE READING IN THIS SERIES, ranked against the full prior series
+     before being written.** **So the four-positive run was NOT a bias to correct for — exactly what
+     this item warned when it had four same-signed readings and said so anyway.** ⚠ **The sibling
+     endpoint series above is 7-of-11 NEGATIVE; the two still do not agree.** **Counted once per day.**
+   - **Equity pre-market vs official-close basis, SIX entries: +$354.59, +$19.80, −$267.42,
+     +$285.25, −$356.57, −$407.08 (12-10: $95,568.66 vs the $95,975.738374 close basis).**
+     ⚠ **12-10's is the largest in magnitude of the six, ranked against the full prior series before
+     being written.** **Not single-signed, not converging** — and the last two are both negative,
+     which is **not** yet a direction.
    - ⚠⚠ **A CORPORATE ACTION CAN CORRUPT THE BASIS OUTRIGHT, NOT JUST SHIFT IT — SEE ITEM 15.** The
      2026-09-28 VOO ex-dividend silently multiplied every prior close by **0.997432**; a spin-off has
      now been measured **inverting the sign.** **`highest_close` and the close it is compared against
@@ -201,7 +211,7 @@ reads these three fields.
    discipline is not enough here**; **(3)** a rollover or cap for `weekly_review.md`. ⚠ **The
    rejected theses are this system's most valuable output, which is why an agent must not trim its
    own research log beyond the prescribed rollover.**
-9. ⚠⚠ **FOR THE HUMAN — THE §4 PRICED-IN FILTER: SIX MEASURED DEFECTS, OPEN ESCALATION, 17
+9. ⚠⚠ **FOR THE HUMAN — THE §4 PRICED-IN FILTER: SEVEN MEASURED DEFECTS, OPEN ESCALATION, 18
    REVIEWS. NO SEAT MAY LOWER A BAR.**
    **(a) No benchmark leg** — §4 says "moved >4% … on this news" but the filter measures nothing
    relative. ⚠⚠ **AND THE INHERITED CLAIM THAT THE RELATIVE LEG "DISCRIMINATES, IT DOES NOT LOOSEN"
@@ -212,23 +222,40 @@ reads these three fields.
    **(b) Direction-agnostic** — `alpaca.py:177` uses `abs(move)`, so declines read `true`; "you are
    late" presupposes the move went WITH the thesis. ⚠ Instances: 12-07 **NVDA −7.78%**; 12-08 **TSLA
    −10.98%**; ⚠⚠ **12-09 THREE IN ONE SESSION, the largest crop yet — MU −9.11%, LULU −7.53%, ALB
-   −4.09%.** **ALB is the sharpest illustration available: +2.43%/`false` on 12-08 → −4.09%/`true` on
+   −4.09%**; **12-10 ALAB −7.29%, `priced_in: true` on a stock that got ~7% CHEAPER.** **ALB is the sharpest illustration available: +2.43%/`false` on 12-08 → −4.09%/`true` on
    12-09 on an UNCHANGED event — the filter changed its verdict from "go" to "late" because the stock
    got CHEAPER.**
    **(c) An M&A spread is indistinguishable from a news move** (COHR/LITE) — a deal spread widens, a
    stale news move decays.
-   **(d) THE COMPLEMENT — a clean PASS in front of a structurally dead candidate**, four sessions
-   running: 12-04 DOW/WLK; 12-07 TTEK/TXT; 12-08 ALB/AMD/HPE; **12-09 AVAV (+1.85% / +3.90pp), with
-   no Company B at all.**
+   **(d) THE COMPLEMENT — a clean PASS in front of a structurally dead candidate**, FIVE sessions
+   running: 12-04 DOW/WLK; 12-07 TTEK/TXT; 12-08 ALB/AMD/HPE; 12-09 AVAV (+1.85% / +3.90pp), with no
+   Company B at all; **12-10 CDNS (+1.59% absolute / +3.51pp relative — passes BOTH columns in front
+   of a thesis whose mechanism sentence could not be written at all).**
    **(e) The two columns can DISAGREE in the direction of REJECTING** — 12-07 RTX +3.95% passes
    absolute, fails relative (+4.06pp); ⚠ **12-09 HPQ +2.05% / +4.10pp is the SECOND measured
    instance.**
-   **(f) NEW 12-09 — A CORPORATE ACTION CAN MANUFACTURE THE VERDICT OUTRIGHT. SEE ITEM 15.**
+   **(f) 12-09 — A CORPORATE ACTION CAN MANUFACTURE THE VERDICT OUTRIGHT. SEE ITEM 15.**
+   ⚠⚠ **(g) NEW 12-10, MEASURED — THE FIVE-SESSION WINDOW IS BLIND TO A SLOW RE-RATING, SO IT
+   RETURNS A CLEAN PASS ON A CATALYST THE STOCK HAS ALREADY RUN ON.** §4's words are "moved more
+   than 4% over the last five sessions **on this news**" — but the window is fixed at five
+   sessions while a catalyst can be weeks old. **EXPD's catalyst (CBP's importer-of-record IFR)
+   published 2026-11-06, ~23 sessions back. `move --sessions 5` read −1.69% / `false`, while the
+   stock is +10.93% since the publication date (183.84 → 203.94, `--adjustment all`; all closes
+   positive, so NOT an item-15 artifact).** ⚠ **Both the filter AND this seat's own "is it priced
+   in?" instinct would have waved it through; only the dollar path stopped it.** **Fix: anchor the
+   priced-in window to the catalyst's publication date, not to a fixed five sessions.**
    ⚠ **§4 as written decides every rejection; the relative column is evidence, NEVER the test.**
-10. ⚠⚠ **SPEND A QUERY TO ASK, NOT TO CONFIRM.** **EIGHT consecutive sessions** in which a source,
+10. ⚠⚠ **SPEND A QUERY TO ASK, NOT TO CONFIRM.** **NINE consecutive sessions** in which a source,
     not the agent's discipline, stopped a manufactured thesis (12-02 ROK/TER/SYM; 12-03 ×2; 12-04
-    LYB; 12-07 NAND and NVDA; 12-08 Kemerton and LGES; **12-09 ×2 — the memory-tier drill and the
-    Hanwha Ocean drill**). **"Obvious" is indistinguishable from "invented" once written down.**
+    LYB; 12-07 NAND and NVDA; 12-08 Kemerton and LGES; 12-09 ×2 — the memory-tier drill and the
+    Hanwha Ocean drill; **12-10 EXPD — CBP's own impact analysis supplied the 3.1% that killed it**).
+    ⚠⚠ **AND 12-10 ADDED THE MIRROR CASE, WHICH IS NEW: THE LAZY *REJECTION* WAS ALSO WRONG.** On
+    the EXPD headline alone ("industry groups **seek a delay**") this seat concluded the news ran
+    AGAINST the thesis and was ready to file it as an instance of the failure mode below.
+    **Asking showed the IFR is published, unwithdrawn and effective 2027-01-05 — the delay was
+    requested, not granted.** **Both the lazy yes and the lazy no were available; only the query
+    separated them, and a seat that only ever spends queries to KILL theses has just found a
+    cheaper way to be wrong.** **"Obvious" is indistinguishable from "invented" once written down.**
     ⚠ **A named share-price reaction is not a named mechanism** (12-04 `-03`; 12-07 `-02`).
     ⚠⚠ **STANDING FAILURE MODE — AN EVENT WHOSE OWN CAUSE OR CONTEXT RUNS AGAINST ITS APPARENT
     IMPLICATION, NOW THREE SESSIONS RUNNING.** 12-07: a ~$45B NAND fab cancelled **because the NAND
