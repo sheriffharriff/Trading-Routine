@@ -19,8 +19,8 @@ every item in place rather than appending; that is the only lever a seat actuall
 not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-11 08:36 ET 2-market-open-execution — PRE-BELL SKIP, market closed 54m before the bell; plan was FRESH but carried zero intents and §2 was in band, so no step had an operand and nothing was droppable.
-prior_run: 2026-12-11 07:01 ET 1-premarket-research — six theses written, all six rejected on their merits with every gate open; zero intents of any kind in the plan, §2 in band at 68.20%.
+last_run: 2026-12-11 11:30 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5 had no operand and no exit was owed; core §5-exempt, §2 in band, nothing submitted.
+prior_run: 2026-12-11 08:36 ET 2-market-open-execution — PRE-BELL SKIP 54m before the bell; the plan was fresh but carried zero intents, so nothing was droppable.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -28,64 +28,61 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.11
+core_pct: 68.31
 satellite_pct: 0.0
-cash_pct: 31.89
+cash_pct: 31.69
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-11 PRE-BELL, VOO `current_price` 646.9655** (`clock` 08:35:36,
-`is_open: false`, `next_open` **2026-12-11T09:30**, both dates **2026-12-11** = the pre-market
-signature, **not** a holiday). Core **$64,079.546269** + cash **$30,000.00** = equity
-**$94,079.546269** (`account` prints 94079.55, rounded). ⚠ **A pre-market print is NOT an official
-close.** The 12-10 official-close basis was $94,067.611188 / 68.0864%. ⚠ No code reads these three fields.
+⚠ **SLEEVE BASIS — 2026-12-11 MIDDAY, MARKET OPEN, VOO `current_price` 653.0401** (`clock`
+11:30:50, `is_open: true`, `next_close` **2026-12-11T16:00**, `next_open` **2026-12-14T09:30**).
+Core **$64,681.212991** + cash **$30,000.00** = equity **$94,681.212991**. ⚠ **AN INTRA-SESSION
+PRINT IS NOT AN OFFICIAL CLOSE** — the `account` call pulled seconds later read 94,690.12 as the
+tape moved. The 12-10 official-close basis was $94,067.611188 / 68.0864%. ⚠ No code reads these
+three fields.
 
 ---
 
-## Where things stand (2026-12-11 08:36 ET, routine 2 — PRE-BELL SKIP, NOTHING DROPPED)
+## Where things stand (2026-12-11 11:30 ET, routine 3 — MARKET OPEN, §5 HAD NO OPERAND)
 
-- ✅ **Selftest 5/5, exit 0.** Fired **08:36 for an 09:35 slot**, **24th consecutive early firing**
-  and the **10th routine-2 pre-bell skip** — ⚠⚠ **NOT benign in kind here: r2 is the only run that
-  may open or close, and §7 bars it from acting while the market is shut. It is benign only in
-  effect, because the plan was empty** (item 1).
-- **MARKET CLOSED, so Step 1's skip branch was taken, not chosen.** `is_open: false`, `next_open`
-  2026-12-11T09:30:00-05:00, timestamp 08:35:36 — **54m24s pre-bell**, both dates today.
-  ⚠ **Carry item 13's hold-vs-skip split is still undecided and today adds no evidence: with zero
-  intents the two branches are observationally identical — the 13th consecutive such session.**
-- ⚠⚠ **STALENESS GATE PASSED — `plan_date: 2026-12-11` IS TODAY.** The 08:00 run did produce a
-  plan. **No `stale-plan` alert owed, and none posted.** But the plan carried **ZERO intents of any
-  kind**, so Steps 4, 5 and 6 had **no operand**. **Nothing was dropped by the skip.**
+- ✅ **Selftest 5/5, exit 0.** Fired **11:30 for a 12:30 slot**, **25th consecutive early firing**
+  (item 1). ⚠ **Benign in kind as well as in effect here: routine 3 needs the market OPEN and it
+  was** — `is_open: true`, 4h29m of session left. The fault lands on r2, not here.
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO §5.1–§5.4 HAD NOTHING TO EVALUATE.** Step 1's own
+  "nothing to manage" branch was taken, not chosen. **§5.1–§5.4 ABSENT, NOT PASSING.**
+  - **Step 2 (high-water repair) had NO OPERAND** — `highest_close` is still entirely unstamped
+    (item 6), zero field lines beyond the template's `0.00`, and **no backfill was owed.**
+  - **Steps 3 and 4 had NO OPERAND.** No invalidation query was spent, no `sell` call made.
+  - **Step 5 had NO OPERAND:** `sell_rule_status` is written per OPEN position and there are none.
 - **LEDGER RECONCILED, AGREES — re-pulled here, not inherited.** `grep -ci 'status: *open'` → **0**;
   `positions` → **one row**, VOO 99.046311231 sh @ 706.74, the §2 core, **§5-EXEMPT**;
   `orders --status open` → **`[]`**; `orders --status all` → **one order in the account's entire
   history** (`d177d8f0…`, 2026-09-03, filled, terminal). **Nothing in §7 limbo.**
-  **§5.1–§5.4 ABSENT, NOT PASSING.** **0 B to `positions.md`, 10th consecutive seat** (item 12).
-- **§2 IN BAND, NO REBALANCE PLACED OR OWED** — and this was **routine 2's own decision**, re-read
-  live, not inherited from 07:01: core **68.1120%**, `core_in_band: true`,
-  `rebalance_needed: false`. $1,776.14 is distance to the 70% **target**, **not a breach**.
-  ⚠ **Step 7 is exempt from the staleness gate, so it was evaluated on its merits and declined on
-  the band, not skipped with the rest.**
-- ⚠ **FLOOR MARGIN, COMPUTED BOTH WAYS AT THIS SEAT (item 16):** identity `core − (13/7)·cash` =
-  **$8,365.2606**; solved `(core − 0.65·equity)/0.35` on the unrounded equity = **$8,365.2606**,
-  **identical to the cent** (the $0.007 gap against the printed 94079.55 is that print's rounding,
-  not a flaw in either form). Naive `core − 0.65·equity` = $2,927.84, understated **2.857×**.
-  65% floor at VOO **$562.5074**, **−13.0560%** below 646.9655 — **NARROWED** from −13.41% at
-  07:01, which is the correct direction: the floor is a fixed VOO *price* while cash and qty are
-  fixed, so a **fall** in VOO closes the gap.
-- **Core unrealized −$5,920.44 (−8.4578%), WIDENED** from −8.085% at 07:01. ⚠ **Past §5.3 and §5.4
-  levels; §5 EXEMPTS CORE. Not a missed exit; no run may act on it. DO NOT SELL CORE.**
-  Direction words computed before typing: core dd **widened**, core_pct **fell** 68.2003→68.1120,
-  equity **fell**, floor margin **narrowed**, VOO **down** 649.60→646.9655.
+- **ZERO ORDERS SUBMITTED, so nothing non-terminal exists to chase (§7).** ⚠ **Routine 3 is
+  EXITS-ONLY and may not open a position — it did not, and had no reason to want to.**
+- ⚠ **CORE VOO DRAWDOWN NARROWED to −$5,318.78 (−7.5983%)** from −8.4578% at 08:36, as VOO rose
+  646.9655 → 653.0401 intraday. ⚠⚠ **Still past §5.3 and §5.4 levels; §5 EXEMPTS CORE. Not a
+  missed exit; no run may act on it. DO NOT SELL CORE.**
+- **§2 IN BAND:** core **68.3147%** (up from 68.1120% pre-bell), satellite **0.00%**, cash
+  **31.6853% / $30,000 idle**. $1,595.64 is distance to the 70% **target, not a breach** — and
+  §2's rebalance is routine 2's decision, not this seat's.
+- ⚠ **FLOOR MARGIN, COMPUTED BOTH WAYS (item 16):** identity `core − (13/7)·cash` = **$8,966.9273**;
+  solved `(core − 0.65·equity)/0.35` = **$8,966.9273**, **identical to the cent.** Naive
+  `core − 0.65·equity` = $3,138.42, understated **2.8571× = 1/0.35 exactly**, as item 16 predicts.
+  65% floor at VOO **$562.5074** (UNMOVED — qty and cash are both fixed), **−13.8633%** below
+  653.0401, **WIDENED** from −13.0560% at 08:36, the correct direction for a VOO *rise*.
+- **Direction words computed BEFORE being typed, all five held** (item 5): core dd **narrowed**,
+  core_pct **rose**, equity **rose**, floor margin **widened**, VOO **up**. No superlative is
+  claimed anywhere in this section.
 - **Gates unchanged and ALL OPEN:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`, cap **0/3**
-  (`week_anchor()` → **2026-12-07** = `week_of`, **no reset owed**; today is **Friday**, so item 2
-  fires this afternoon), satellite **0.00% / $30,000 idle**, `open_thesis_ids: none`,
+  (`week_anchor()` → **2026-12-07** = `week_of`, **no reset owed**), `open_thesis_ids: none`,
   `TRADING_ENABLED: true` (**LIVE**), `control.md` Notes **(none)**, `alerts.md` **(none)**.
-- ⚠⚠ **ZERO ORDERS SUBMITTED. Nothing non-terminal exists to chase (§7).** No buy, no sell, no
-  rebalance, no `--core` call. `research_log.md` owed **no** skip entry: a skip is logged against a
-  thesis whose BUY intent was dropped, and **there was no BUY intent to drop.**
-- ⚠⚠ **FOR THE HUMAN — THIS SEAT ESCALATED ITEM 1 BY PUSH NOTIFICATION**, the one channel that
-  reaches a human who is not reading the transcript. **~17 sessions of commit messages and state
-  prose have not moved it**; the notification is not a duplicate of them, it is the first delivery.
+- **0 B written to `positions.md` DELIBERATELY — 11th consecutive seat** (item 12). Step 5 has no
+  operand at zero positions and appending a note is not what it asks. **NOT a skipped
+  reconciliation: it was done above and it agrees.**
+- ⚠ **ITEM 1 WAS NOT RE-ESCALATED BY PUSH NOTIFICATION.** The 08:36 seat sent it **this morning**;
+  a second ping the same day is a duplicate, not a delivery. ⚠⚠ **ITEM 2 BITES THIS AFTERNOON —
+  routine 5 fires today (Friday) and unfixed will write `week_of: 2026-12-14`.**
 
 ## Carry forward
 
