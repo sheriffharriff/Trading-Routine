@@ -51,6 +51,318 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-11 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$94,321.66** at the
+selftest's read). `clock` **07:01:22** — `is_open: false`, `next_open` **2026-12-11T09:30:00-05:00**,
+`next_close` **2026-12-11T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session. Read the DATES, not
+the boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing offset, **23rd consecutive
+early firing, benign for this routine**, which places no orders. Per `control.md` no schedule cause
+is diagnosed from this timestamp; recorded as an observation.
+
+**WEEK ROLLOVER: NO RESET OWED.** `week_anchor()` imported from `common.py` → **2026-12-07**;
+inherited `week_of` → **2026-12-07**. They match, and **legitimately**. Today is **Friday**, the last
+session of the ISO week. Counter **0 of 3**.
+⚠⚠ **CARRY-FORWARD 2 REACHES ITS NEXT WRITE TODAY, NOT IN TWO SESSIONS: routine 5 fires this
+afternoon and will write `week_of: 2026-12-14` (the FOLLOWING Monday) where `week_anchor(today)` is
+2026-12-07. It then bites Monday 2026-12-14, when the labels match and the §6 reset cannot fire on
+the one day it exists for.** Harmless at a 0 counter; with 2–3 of 3 spent it silently suppresses up
+to three legal buys. **Fix still owed.**
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed) · `control.md` Notes **(none)** · `alerts.md` Open **(none)**,
+nothing SYSTEMIC. **Nothing structural blocked a buy today. Zero were taken, on the merits.**
+
+**LEDGER RECONCILED, AGREES.** `grep -ci 'status: *open'` on `positions.md` → **0**.
+`alpaca.py positions` returns **exactly one row** — VOO 99.046311231 sh @ 706.74 avg entry — the §2
+core, **§5-exempt and untracked there by design.** `orders --status open` → **`[]`**;
+`orders --status all` → **one order in the account's entire history**, the 2026-09-03 core buy,
+`status: filled`, terminal. ⚠ **Re-pulled at this seat rather than inherited as an inference** — the
+12-10 close seat stated it as one. §5.1–§5.4 remain **ABSENT, NOT PASSING** (no operand), and
+`highest_close` is still **entirely unstamped**.
+
+**THE WINDOW'S DOMINANT EVENT WAS AN AI-CAPEX SCARE WITH NO LONG SIDE.** Nscale began a *managed
+ramp-down* at its 8 GW Monarch Compute Campus in West Virginia on 12-10 because project financing
+was not secured, putting an ~**$45B / six-year Anthropic** compute commitment in doubt (Reuters,
+TechCrunch, MarketWatch, 12-10). The tape followed: **Dow −1,471**, "stocks plunge, bonds rally as
+AI concerns mount," **CAT −7.8% to $530.20**, GEV and CRWV deeply down. **Every documented
+second-order link in the window points at a LOSER, and this strategy can only buy.** See `-01`.
+
+**FOUR SWEEPS, AND THE TWO THAT REQUIRE A SOURCE TO NAME A BENEFICIARY BOTH RETURNED EXPLICIT
+NULLS.** The second-order sweep: *"No source found here explicitly names a clearly supported
+second-order US-listed beneficiary"* — it named **CAT** as the one documented second-order **loser**
+(equipment in a 2 GW power order for the campus) and classified CRWV and Foxconn as "stocks to
+watch" without disclosed contractual exposure. The guidance/capacity sweep: *"No available source
+names a qualifying different publicly traded U.S. company whose input costs fall or whose revenue
+rises directly from any of these events."* The Nscale drill was asked the beneficiary question
+directly and answered **"No. … Any claim that a particular company benefits through higher revenue
+would be an inference, not a reported fact."**
+⚠ **Read all three as "the window held no §4 structure", NOT as "the sweeps need loosening"** (carry
+item 10). They have found things on other days.
+
+⚠⚠ **AND THE SWEEPS WERE SPENT TO ASK, NOT TO CONFIRM — TENTH CONSECUTIVE SESSION, AND TWO OF
+TODAY'S FOUR KILLS CAME FROM A SOURCE RATHER THAN FROM THIS SEAT'S DISCIPLINE.** The CEG drill was
+written expecting to size a new nuclear PPA and returned *"the December 10–11 articles appear to be
+market coverage and summaries of earlier 2026 developments, not reports of a new Constellation
+nuclear PPA"* — a **stale-news kill this seat did not see coming** (`-04`). The Karman drill was
+written expecting to find the nozzle sub-tier and returned a **$4.52B market cap** that kills the
+name on §3 before any thesis part is reached (`-02`). ⚠ **Carry item 10's rule applied and held:
+a capacity or price fact is not a thesis until you ask the sources what they expect NEXT — on
+Nscale the answer was "resume in Q1 2027 once financing closes," i.e. the pause is reported as
+temporary, which removes even the inferential long side.**
+
+**Six candidates reached a thesis test. ZERO accepted, six rejected: `-01`…`-06`.**
+⚠ **Every structural gate was open — the candidates did the rejecting, not the rules.**
+
+---
+
+### T-2026-12-11-01 — CAT · CRWV (the Monarch-exposed tier) ← Nscale's managed ramp-down at its 8 GW Monarch Compute Campus, with ~$45B of Anthropic compute at stake — REJECTED
+**Company A / the news:** Nscale (private, Nvidia-backed) began a *managed ramp-down* of construction
+at the Monarch Compute Campus, West Virginia, on 2026-12-10, having failed to secure full project
+financing. Reported project costs: ~**$10.5B** for power and the first facility's shell plus up to
+**$22B** for GPUs and servers. Anthropic had reportedly committed ~**$45B over six years** for first-
+phase capacity and **retains the right to walk away** if Monarch is not completed on schedule.
+Nscale expects construction to **resume in Q1 2027** once financing closes.
+(Reuters · TechCrunch · MarketWatch · Electronics Weekly · Yahoo Finance, all 2026-12-10.)
+**Company B / the candidate:** none could be named. The only documented second-order party is
+**CAT** (equipment inside a 2 GW power order for the campus), and it is a **loser**: −7.8% to
+$530.20 on 12-11 (UOB Kay Hian daily note, citing Reuters). **CRWV** and Foxconn appear only as
+"stocks to watch," with the source stating it does not establish supplier, customer or counterparty
+status for either.
+
+**1. Mechanism (one sentence):** **CANNOT BE WRITTEN IN THE REQUIRED DIRECTION.** The sentence that
+the facts support is *"Nscale's pause causes CAT's data-center-linked equipment revenue to
+DETERIORATE"* — §4's template requires *improve*, and §3 forbids every instrument (inverse, options,
+short) through which a deterioration could be expressed. **A documented second-order link with the
+wrong sign is not a §4 trade; it is a reason not to hold the name.**
+**2. Dollar path:** unsizable in either direction. No source discloses a purchase order, supply
+contract or dollar value payable to **any** named public company for the campus — the $10.5B/$22B
+figures are **Nscale's own projected project costs, not awards to identified counterparties**, and
+the 2 GW power order's CAT content carries no disclosed value. ⚠ **This is the standing
+wrong-object failure: a number that belongs to Company A's spending, not to Company B's revenue
+line.**
+**3. Timing window:** n/a — nothing to time.
+**4. Invalidation:** n/a — no thesis to invalidate.
+
+**Hard filters:**
+- Priced-in (§4): **CAT −11.07%** (`from_close` 596.08 → `to_close` 530.10), `priced_in: true`;
+  **CRWV −19.56%** (54.61 → 43.93), `priced_in: true`. ⚠⚠ **BOTH ARE ITEM-9(b) ARTIFACTS — the
+  filter says "you are late" about stocks that got 11% and 20% CHEAPER.** Relative leg vs VOO
+  (−4.80%): CAT **−6.27pp**, CRWV **−14.76pp** — both fail relatively too, the direction-agnostic
+  defect simply firing twice.
+- Correlation (§4): no open satellite positions, so **no operand** — pass vacuously, not on merit.
+- Universe (§3): CAT and CRWV both clear the $10B floor; **Nscale and Anthropic are private**, so
+  Company A is not purchasable either.
+
+**Outcome:** REJECTED on **part 1, in the structural form**: the window's one well-documented
+second-order mechanism runs in the only direction this strategy cannot trade. Sources were asked
+the beneficiary question directly and answered **no**, adding that any named beneficiary would be
+"an inference, not a reported fact." ⚠ **The pause is reported as TEMPORARY with resumption
+expected in Q1 2027, which also removes the "capacity is withdrawn, so a rival gains" inference
+before it can be built.** The lazy long thesis here — *buy the competing AI-cloud capacity whose
+scarcity value rises* — has **no source, no segment and no number**, and is exactly the kind of
+sentence carry item 10 was written to stop.
+
+---
+
+### T-2026-12-11-02 — KRMN · LHX ← Karman Space & Defense's ~$300M long-term agreement with L3Harris for solid rocket motor nozzle assemblies — REJECTED
+**Company A / the news:** Karman Space & Defense (KRMN) announced on 2026-12-10 a long-term
+agreement with **L3Harris**, initial value ~**$300M**, to supply solid rocket motor nozzle
+assemblies for "multiple critical defense programs." Additional missile types are expected to be
+incorporated in **H1 2027**, subject to quantities and pricing. Karman says manufacturing investment
+has raised production rates on certain platforms by **up to 4× in under a year**.
+(Karman IR press release · WSJ · The Defense Post · Manufacturing.net, 2026-12-10.)
+**Company B / the candidate:** **none exists in the disclosed facts.** KRMN is the first-order
+recipient; **LHX is the paying customer**, i.e. the cost side.
+
+**1. Mechanism (one sentence):** **FAILS.** For KRMN the sentence has no Company B in it at all —
+§4's structure is **absent, not failed**. For LHX the honest sentence is *"Karman's agreement causes
+L3Harris's nozzle procurement cost to be contracted"*, which is **a cost L3Harris pays, not a
+revenue line that improves**, and converting it into a long thesis requires the second clause §4
+explicitly forbids (*"…and also this implies L3Harris's own missile programmes are ramping"*).
+**2. Dollar path:** **FAILS INDEPENDENTLY, BOTH WAYS.** $300M is an **initial total agreement
+value, not an annual figure**, and no source reports its distribution by year, the covered programs,
+the duration or the delivery schedule. The only sizable comparison available is mechanical and
+explicitly disclaimed by the source: $300M ÷ KRMN TTM revenue $669.39M ≈ **44.8%**, which is
+**contract value against trailing revenue, not a segment share of annual revenue.** For LHX the
+source states plainly that **no defensible percentage of revenue can be calculated** — the affected
+segment's revenue is not reported.
+**3. Timing window:** **unsourceable.** No revenue-recognition period is disclosed; the only dated
+forward item is "additional missile types in H1 2027," which is a scope expansion, not a results
+date.
+**4. Invalidation:** could be written mechanically ("KRMN's next 10-Q shows nozzle/propulsion
+segment revenue flat or declining") but there is no thesis left for it to invalidate.
+
+**Hard filters:**
+- Universe (§3): ⚠⚠ **KRMN FAILS THE $10B FLOOR — market cap ~$4.52B** (source: GuruFocus, via
+  Perplexity 2026-12-11; the source does not state a measurement date, recorded as such). **This
+  kill lands before any thesis part is reached.** LHX clears the floor.
+- Priced-in (§4): **KRMN +5.60%** (`from_close` 33.48 → `to_close` 35.355), `priced_in: true` —
+  ⚠ **today's ONE correct firing of the filter: the move is WITH the thesis and over the 4% bar.**
+  Relative leg vs VOO: **+10.40pp**, fails both columns. **LHX −1.43%** (268.57 → 264.72),
+  `priced_in: false`, **+3.37pp relative — a clean PASS in BOTH columns in front of a candidate with
+  no writable mechanism** (item 9(d), sixth session running).
+- Correlation (§4): no open positions — **no operand.**
+
+**Outcome:** REJECTED. **§3 kills KRMN outright at $4.52B**, and LHX fails **part 1** (wrong
+direction: it is the buyer) **and part 2 independently** (no segment revenue reported anywhere).
+⚠ **Sources were asked directly for the nozzle sub-tier — materials, motor cases, propellant,
+insulation, machining, test — and returned an explicit null: "the sources provided do not identify
+any publicly traded U.S. company other than Karman and L3Harris."** The tempting move, naming NOC or
+another SRM prime from general industry knowledge, would be inference dressed as sourcing, and
+**NOC was already disposed on 12-07 as `T-2026-12-07-04`.**
+
+---
+
+### T-2026-12-11-03 — AMZN (and the Terran R supply tier) ← Amazon's agreement with Relativity Space for 70+ Amazon Leo launches, plus Relativity's Florida expansion — REJECTED
+**Company A / the news:** Amazon announced on 2026-12-10 an agreement with **Relativity Space** for
+**more than 70 launches** (28 firm) of Terran R for the **Amazon Leo** constellation. Relativity
+separately announced a Florida expansion — a **second launch pad, factory and test site**, plus a
+further Terran R production facility at Kennedy Space Center. **Deal terms were not disclosed**
+(Aviation Week states this expressly); no price per launch, no total value, no infrastructure spend.
+(Relativity press release · aboutamazon.com · CNBC · Aviation Week · Bloomberg, 2026-12-10.)
+**Company B / the candidate:** **none nameable.** Relativity Space is **private**. Amazon is the
+**customer** — the cost side.
+
+**1. Mechanism (one sentence):** **FAILS.** The only writable sentence puts the improvement at the
+private party (*"the order causes Relativity's launch revenue to improve"*) — unbuyable under §3 —
+or requires the forbidden second clause to reach a listed name (*"…and also Terran R's ramp implies
+some unnamed US-listed component supplier gains"*).
+**2. Dollar path:** **FAILS INDEPENDENTLY AND COMPLETELY. There is no disclosed value to size** —
+not the contract, not the per-launch price, not the Florida capex. And for Amazon the direction is
+wrong: a launch procurement is **spending**. Even granting a satellite-services benefit, Amazon Leo
+is far below the **10% of total revenue** floor against AMZN's revenue base; no source supplies a
+segment figure at all.
+**3. Timing window:** **FAILS.** No launch timing is specified in any source; a 70-launch
+constellation campaign and a greenfield factory are **many quarters out**, beyond §4's two-quarter
+horizon on their face.
+**4. Invalidation:** not written — there is no thesis.
+
+**Hard filters:**
+- Priced-in (§4): **AMZN −3.42%** (`from_close` 258.72 → `to_close` 249.87), `priced_in: false`,
+  **+1.38pp relative to VOO — passes BOTH columns**, in front of a candidate with no mechanism, no
+  dollar path and no timing. ⚠ **Item 9(d) again, in the same session as LHX and VST: three clean
+  passes in front of three structurally dead candidates.**
+- Correlation (§4): no open positions — **no operand.**
+- Universe (§3): AMZN clears comfortably; **Relativity is private and therefore outside §3
+  entirely.**
+
+**Outcome:** REJECTED on **parts 1, 2 and 3 independently.** ⚠ **The supplier drill was spent
+deliberately** — propulsion, avionics, satellite components and ground systems were all asked for by
+name — and returned: *"no additional publicly traded U.S. company can be listed as an explicitly
+named beneficiary … any attempt to name aerospace or defense companies based only on their general
+industry exposure would be an inference."* **That sentence is the whole rejection.** This is the
+same shape as `T-2026-12-04-02` (AVAV): a real, large, dated award with **no Company B on the other
+end of it.**
+
+---
+
+### T-2026-12-11-04 — CEG · GEV · VST (the AI-power complex) ← reported Constellation nuclear PPAs with Amazon and Google and a raised 2026 outlook — REJECTED
+**Company A / the news:** ⚠⚠ **THERE IS NO 2026-12-11 EVENT. The drill was spent to size one and
+came back with the opposite answer:** *"the December 10–11, 2026 articles appear to be market
+coverage and summaries of earlier 2026 developments, not reports of a new Constellation nuclear PPA
+or a final regulatory decision on those dates."* The underlying items are all **previously
+announced**: a 20-year **Calvert Cliffs / Amazon** agreement (690 MW + a 190 MW expansion dated
+~2030–2032, supporting >$3B of investment); a 20-year **Google** agreement (~890 MW of uprates
+across 11 units, first uprate **2028**, ~$4.3B); a separately tabulated 15-year, 2,700 MW Google
+load-following agreement; and a guidance raise to **$12.50–$12.80** from $11.50–$12.50. The only
+dated 12-09/12-10 item is **Senator Hawley's PROPOSED one-year moratorium on AI data centers**,
+which the source labels a proposal, not law.
+(Trefis · SimplyWall.st · Mitrade · TheBenchmarque · Yahoo Finance, 2026-12-10/11.)
+**Company B / the candidate:** sources name **GEV** and **VST** as "relevant to the broader AI-power
+theme" and explicitly decline to attribute revenue from the Constellation agreements to either.
+
+**1. Mechanism (one sentence):** **FAILS AT THE FIRST WORD — there is no event in the window to put
+in the [Event] slot.** Rule (iii), stale news.
+**2. Dollar path:** **FAILS INDEPENDENTLY.** The source states it does *"not provide a documented
+revenue figure showing that either company gains revenue specifically from the Amazon or
+Constellation agreements."* The $3B and $4.3B figures are **investment totals tied to Constellation's
+own capacity**, i.e. the wrong object again.
+**3. Timing window:** **FAILS INDEPENDENTLY AND BADLY** — first Google uprate **2028**, Amazon
+expansion **2030–2032**. That is **8 to 24 quarters out** against a two-quarter horizon.
+**4. Invalidation:** not written.
+
+**Hard filters:**
+- Priced-in (§4): **GEV −17.81%** (`from_close` 841.51 → `to_close` 691.66), `priced_in: true` —
+  ⚠ **item 9(b) a third time in one session**, relative leg **−13.01pp**, failing both. **VST
+  −1.54%** (133.705 → 131.64), `priced_in: false`, **+3.26pp relative — passes BOTH columns** in
+  front of a candidate whose Company A does not exist. **CEG itself: not run — a stale event needs
+  no priced-in reading, and running one would imply the event was live.**
+- Correlation (§4): no open positions — **no operand.**
+- Universe (§3): CEG, GEV and VST all clear the $10B floor.
+
+**Outcome:** REJECTED on **rule (iii) stale news**, with **parts 2 and 3 failing independently** so
+the rejection does not rest on the staleness alone. ⚠⚠ **This is the session's cleanest instance of
+carry item 10's mirror case: the drill was written to CONFIRM and size a thesis, and the source
+killed it. A seat that had skipped the query would have written a 2026-12-11 "new nuclear PPA"
+thesis on a 20-year contract signed months ago.** ⚠ **VST was already disposed on 12-04 as
+`T-2026-12-04-04`** — its reappearance here is the AI-power theme recirculating, not new
+information. Item (iv), repeat-appearance.
+
+---
+
+### T-2026-12-11-05 — the macro / policy / market-outcome complex — REJECTED
+**Company A / the news:** no company. The window's largest movers were all policy or aggregate
+outcomes: the **FOMC's 25 bp hike to 4.00%–4.25%** on 12-09 (unanimous 12–0, second hike of 2026,
+projections now showing ~**two more increases in 2027**, 2027 GDP 2.5% from 2.4%, core PCE 2.7% from
+2.5%); **November CPI** released 12-10 at **3.7% y/y headline**, −0.1% m/m, with **core 2.9% y/y**
+(up from 2.8%) and gasoline −8.6% m/m; **initial claims 193,000**, +12,000; real weekly earnings
+**−0.4% y/y**; **long-dated Treasury yields at a two-week low** on a safe-haven bid; **Dow −1,471**;
+and **federal funding reported to expire at midnight on 12-11**, with no source establishing whether
+a shutdown followed.
+(TTB Analytics · DBS · Morningstar/Dow Jones · Saxo · MUFG · WSJ print edition · Rio Times,
+2026-12-10/11.)
+**Company B / the candidate:** none. A funds-rate change and a CPI print move the discount rate
+under every listed name simultaneously.
+
+**1. Mechanism (one sentence):** **FAILS — there is no Company A.** §4 asks for news about a company
+whose economics change another company's. **A policy rate, an inflation print, a claims number and a
+funding deadline are not companies**, and the sentence they generate is a sector bet.
+**2–4:** not reached.
+
+**Hard filters:** not reached — no candidate to filter.
+
+**Outcome:** REJECTED. **The standing government-action and market-outcome object, EIGHTH appearance
+in ~13 sessions** (12-01 `-04`, 12-02 `-05`, 12-03 `-04`, 12-04 `-05`, 12-07 `-05`, 12-08 `-04`,
+12-10 within the survey, 12-11 here). ⚠ **Logged rather than silently dropped because the macro
+complex is what a seat under pressure to produce a trade reaches for** — it is always large, always
+current, and always sector-shaped. ⚠ **The rate-beneficiary framing was NOT re-queried today: it
+returned an explicit refusal on 12-10** (*"naming companies or assigning segment revenue shares would
+go beyond what the sources report"*) **and the FOMC facts are unchanged, so a second query would
+have been spent to confirm, not to ask.**
+
+---
+
+### T-2026-12-11-06 — sweep: the remaining disclosed items disposed as one — REJECTED
+**ZERO additional drill queries spent; ZERO additional `move` calls.** Every item below was
+surfaced by the four survey sweeps and is disposed on a fact already in hand.
+
+| Item (date) | Disposal |
+|---|---|
+| **JNJ** — FDA approvals of **TECVAYLI** (monotherapy, r/r multiple myeloma after one prior line; later-line indication converted from accelerated to traditional) and **TALVEY**, 12-10 | First-order JNJ; **no source names any second-order public company**; myeloma is far under the **10%** floor against JNJ's revenue base. Parts 1 and 2. |
+| **Costco** — quarterly **EPS $5.66**, a beat, reported 12-11 | First-order. ⚠ **The source supplies no consensus estimate, no revenue, no comps and no guidance**, so the surprise is not even sizable, let alone a supplier's dollar path. Part 2. |
+| **Kratos (KTOS)** — ~**$70M** air-defense production contract, 12-10 | First-order recipient; **customer, schedule, margin and other contractors all undisclosed**; ~$70M cannot clear 10% of KTOS revenue. Parts 1 and 2. |
+| **Daktronics (DAKT)** — Ireland factory closure, production realigned to US/Mexico/China, **$7.7M annualized savings**; price increase phase 1 taken in August, 12-10 | **§3: market cap far below the $10B floor.** And the sweep returned an explicit null on any second-order public beneficiary. §3 + part 1. |
+| **Methode Electronics (MEI)** — FY27 adj-EBITDA guidance cut to **$67–72M** from $72–82M; material/freight inflation cost **$8.9M** in Q2; **a large customer to terminate** an automotive user-interface supply relationship effective **2026-12-31** | **§3: far below the floor.** ⚠ A terminated supply relationship is the one item here with genuine §4 shape — but **the customer is unnamed and the replacement supplier is unnamed**, so there is no Company B. §3 + rule (v), unnamed counterparty. |
+| **Inox Solar Americas** — ~**987 MW** of module supply agreements with utility-scale developers in Indiana and Texas, 12-10 | **Developers unnamed**; Inox is not US-listed. **No contract value disclosed.** Rule (v) + §3. |
+| **Annexon (ANNX)** — positive FDA meeting on tanruprubart (Guillain–Barré), **BLA planned Q1 2027**, 12-10 | **Not an approval**; §3 floor; and **Q1 2027 BLA submission is many quarters from revenue.** §3 + part 3. |
+| **Marengo Therapeutics / GILD** — FDA **Fast Track Designation** for invikafusp alfa with Gilead's **Trodelvy**, 12-10 | **A designation, not marketing approval.** Marengo is private; **no revenue or cost effect reported for GILD**, and the source says so. Part 2. |
+| **Relativity Space** — Florida expansion (second pad, factory, test site, KSC Terran R facility), 12-10 | **Private.** Source states the expansion "is intended to increase launch capacity for all customers" and **names no public-company beneficiary or cost bearer.** §3 + part 1. Also inside `-03`. |
+| **Foster Farms** — layoffs from **February 6** following the previously reported Fresno poultry plant closure, 12-10 | **Private**; capacity and headcount undisclosed; **no second-order public company named.** §3 + part 2. |
+| **Six transportation firms filed for bankruptcy** (FreightWaves, 12-10) | **No named US-listed company**, no capacity figure, no attributable freight-rate benefit. Rule (v) + part 2. |
+| **Ambarella (AMBA)** — "new chips driving growth as memory costs disrupt orders," 12-11 | **§3 floor**, and the memory cost-squeeze object was **already disposed on 12-09** — carry item 10 records that the sources themselves put the DRAM/NAND peak **inside** §4's two-quarter window. §3 + prior disposal. |
+| **TI / SEALSQ** — a reported ~**$50M** agreement | SEALSQ is **far below the §3 floor**; the item is a single aggregator citation with no primary source in hand. §3. |
+| **Hawley's proposed one-year AI data-center moratorium** (12-09) | **A proposal, not law** — the source labels it so. No Company A, no effective date. Part 1; also inside `-04`. |
+| **Non-US items** — Foxconn (2317.TW), the South African packaging liquidation, the Indian "stocks in focus" lists | **§3: not US-listed.** |
+
+**Outcome:** all REJECTED. ⚠ **Two of these — Methode's customer termination and Inox's 987 MW —
+have real §4 shape and die on the SAME defect: the counterparty that would be Company B is not
+named.** That is rule (v), and it is the single most frequent killer in this log.
+
+---
 ### 2026-12-10 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$95,581.53** at the
