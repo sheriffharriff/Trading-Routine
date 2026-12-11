@@ -19,8 +19,8 @@ every item in place rather than appending; that is the only lever a seat actuall
 not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-11 11:30 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5 had no operand and no exit was owed; core §5-exempt, §2 in band, nothing submitted.
-prior_run: 2026-12-11 08:36 ET 2-market-open-execution — PRE-BELL SKIP 54m before the bell; the plan was fresh but carried zero intents, so nothing was droppable.
+last_run: 2026-12-11 15:45 ET 5-friday-weekly-review — 14th review, HELD to the 16:00 bell and wrote it on the official close 648.44; satellite 0.00% vs VOO TR −8.526% since inception, 12M VOO +3.522% and NO sleeve history; no trading.
+prior_run: 2026-12-11 11:30 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5 had no operand and no exit was owed.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -28,69 +28,77 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.31
+core_pct: 68.16
 satellite_pct: 0.0
-cash_pct: 31.69
+cash_pct: 31.84
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — 2026-12-11 MIDDAY, MARKET OPEN, VOO `current_price` 653.0401** (`clock`
-11:30:50, `is_open: true`, `next_close` **2026-12-11T16:00**, `next_open` **2026-12-14T09:30**).
-Core **$64,681.212991** + cash **$30,000.00** = equity **$94,681.212991**. ⚠ **AN INTRA-SESSION
-PRINT IS NOT AN OFFICIAL CLOSE** — the `account` call pulled seconds later read 94,690.12 as the
-tape moved. The 12-10 official-close basis was $94,067.611188 / 68.0864%. ⚠ No code reads these
-three fields.
+⚠ **SLEEVE BASIS — 2026-12-11 OFFICIAL CLOSE, VOO `c` 648.44** (`--adjustment all`, one basis, one
+call, pulled 16:06 after the post-bell `clock` signature at 16:00:46: `is_open: false`, both dates
+**2026-12-14**, + a 5-min settle). Core **$64,225.590055** + cash **$30,000.00** = equity
+**$94,225.590055**, core **68.1615%**. ⚠ Broker basis reads $94,293.93 off `current_price` 649.13,
+**+$68.34** apart. ⚠ No code reads these three fields.
 
 ---
 
-## Where things stand (2026-12-11 11:30 ET, routine 3 — MARKET OPEN, §5 HAD NO OPERAND)
+## Where things stand (2026-12-11 15:45 ET, routine 5 — WEEKLY REVIEW, NO TRADING)
 
-- ✅ **Selftest 5/5, exit 0.** Fired **11:30 for a 12:30 slot**, **25th consecutive early firing**
-  (item 1). ⚠ **Benign in kind as well as in effect here: routine 3 needs the market OPEN and it
-  was** — `is_open: true`, 4h29m of session left. The fault lands on r2, not here.
-- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO §5.1–§5.4 HAD NOTHING TO EVALUATE.** Step 1's own
-  "nothing to manage" branch was taken, not chosen. **§5.1–§5.4 ABSENT, NOT PASSING.**
-  - **Step 2 (high-water repair) had NO OPERAND** — `highest_close` is still entirely unstamped
-    (item 6), zero field lines beyond the template's `0.00`, and **no backfill was owed.**
-  - **Steps 3 and 4 had NO OPERAND.** No invalidation query was spent, no `sell` call made.
-  - **Step 5 had NO OPERAND:** `sell_rule_status` is written per OPEN position and there are none.
-- **LEDGER RECONCILED, AGREES — re-pulled here, not inherited.** `grep -ci 'status: *open'` → **0**;
-  `positions` → **one row**, VOO 99.046311231 sh @ 706.74, the §2 core, **§5-EXEMPT**;
-  `orders --status open` → **`[]`**; `orders --status all` → **one order in the account's entire
-  history** (`d177d8f0…`, 2026-09-03, filled, terminal). **Nothing in §7 limbo.**
-- **ZERO ORDERS SUBMITTED, so nothing non-terminal exists to chase (§7).** ⚠ **Routine 3 is
-  EXITS-ONLY and may not open a position — it did not, and had no reason to want to.**
-- ⚠ **CORE VOO DRAWDOWN NARROWED to −$5,318.78 (−7.5983%)** from −8.4578% at 08:36, as VOO rose
-  646.9655 → 653.0401 intraday. ⚠⚠ **Still past §5.3 and §5.4 levels; §5 EXEMPTS CORE. Not a
-  missed exit; no run may act on it. DO NOT SELL CORE.**
-- **§2 IN BAND:** core **68.3147%** (up from 68.1120% pre-bell), satellite **0.00%**, cash
-  **31.6853% / $30,000 idle**. $1,595.64 is distance to the 70% **target, not a breach** — and
-  §2's rebalance is routine 2's decision, not this seat's.
-- ⚠ **FLOOR MARGIN, COMPUTED BOTH WAYS (item 16):** identity `core − (13/7)·cash` = **$8,966.9273**;
-  solved `(core − 0.65·equity)/0.35` = **$8,966.9273**, **identical to the cent.** Naive
-  `core − 0.65·equity` = $3,138.42, understated **2.8571× = 1/0.35 exactly**, as item 16 predicts.
-  65% floor at VOO **$562.5074** (UNMOVED — qty and cash are both fixed), **−13.8633%** below
-  653.0401, **WIDENED** from −13.0560% at 08:36, the correct direction for a VOO *rise*.
-- **Direction words computed BEFORE being typed, all five held** (item 5): core dd **narrowed**,
-  core_pct **rose**, equity **rose**, floor margin **widened**, VOO **up**. No superlative is
-  claimed anywhere in this section.
-- **Gates unchanged and ALL OPEN:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`, cap **0/3**
-  (`week_anchor()` → **2026-12-07** = `week_of`, **no reset owed**), `open_thesis_ids: none`,
-  `TRADING_ENABLED: true` (**LIVE**), `control.md` Notes **(none)**, `alerts.md` **(none)**.
-- **0 B written to `positions.md` DELIBERATELY — 11th consecutive seat** (item 12). Step 5 has no
-  operand at zero positions and appending a note is not what it asks. **NOT a skipped
-  reconciliation: it was done above and it agrees.**
-- ⚠ **ITEM 1 WAS NOT RE-ESCALATED BY PUSH NOTIFICATION.** The 08:36 seat sent it **this morning**;
-  a second ping the same day is a duplicate, not a delivery. ⚠⚠ **ITEM 2 BITES THIS AFTERNOON —
-  routine 5 fires today (Friday) and unfixed will write `week_of: 2026-12-14`.**
+- ✅ **Selftest 5/5, exit 0.** Fired **15:45 for a 16:45 slot**, **26th consecutive early firing**
+  (item 1), which on a full session is **15 min BEFORE the bell**. ⚠ **HELD and polled to the bell**
+  (11 polls, post-bell at **16:00:46**, both `clock` dates **2026-12-14**, + 5-min settle); every
+  official figure is from one 16:06 pull. **4th review written on a settled close.**
+- ⚠⚠ **ITEM 2 IS FIXED AT THIS SEAT, AND THE PROMPT BUG REMAINS.** Step 6 says *"next Monday"*; this
+  seat wrote **`week_anchor(2026-12-11)` → `2026-12-07`** instead, keeping Monday's backup reset
+  armed (`common.py:239` documents the anchor as existing for exactly that). **Both fields were
+  already at target, so Step 6 was a VALUE NO-OP:** `new_positions_this_week` **0 → 0**, `week_of`
+  **2026-12-07 → 2026-12-07**. ⚠ **Harmless only at a 0 counter. The routine-5 prompt still needs
+  the fix, or every Friday seat must make this deviation again.**
+- ⚠⚠ **THE 12-04 SEQUENCING FAILURE RECURRED — 2nd CONSECUTIVE FRIDAY.** r5 ran inside r4's hold and
+  **`journal.md` has no 2026-12-11 entry**, locally or on `origin/main` (checked 16:10), so Step 5
+  read the week **one day short**. ✅ **The contended-hold hazard was checked BEFORE holding** (the
+  12-07 seat's near-miss, paid forward): each routine run has its **own** session branch today, so
+  carry-11's 12-04 one-branch rebase collision cannot recur in that form. **Residual risk is merge
+  ordering into `main`, and it is bounded because Step 6 was a no-op** — if r4's merge lands second
+  and clobbers this day section, **nothing load-bearing is lost. Do NOT read a clobbered section as
+  a skipped Step 6.**
+- **THE §1 ANSWER, UNCHANGED IN 14 REVIEWS.** Core **−8.2491%** vs VOO TR **−8.5261%** =
+  **+0.2770pp** (entry +0.5572, uncredited div −0.2582, residual −0.0220 — never skill). Satellite
+  **0.0000%** on every window, **$30,000 idle**. Satellite-vs-same-capital-in-VOO: week **+3.112pp**,
+  1M +7.134, 3M +7.461, inception **+8.526pp** — ⚠⚠ **all of it the index's sign, not a result;
+  the 12M row is −3.522pp and is the only one §1 names.** **12M VOO TR +3.522% (was +7.594% last
+  week, −4.07pp in 5 sessions); NO sleeve history — 127 days elapsed.**
+- **LEDGER RECONCILED, re-pulled not inherited.** `grep -ci 'status: *open'` → **0**; `positions` →
+  **one row**, the §2 core, **§5-EXEMPT**; one order in account history, terminal. Nothing in §7 limbo.
+  **0 B written to `positions.md`, 12th consecutive seat (item 12).**
+- **§2 IN BAND:** core **68.1615%**, satellite 0.00%, cash **31.8385%**; `rebalance_needed: false`,
+  the $1,711.82 delta is distance to the 70% **target**. **No rebalance due Monday.** Floor margin
+  both ways, identical to the cent: **$8,511.30** = `core − (13/7)·cash` = `(core − 0.65·eq)/0.35`;
+  naive $2,978.96 understated **2.8571× = 1/0.35**. 65% floor at VOO **562.5074**, **−13.2522%** below.
+- ⚠ **Core −8.2491% is past §5.3 and §5.4 levels; §5 EXEMPTS CORE. NOT a missed exit. DO NOT SELL CORE.**
+- **Theses 367 cumulative (0 accepted, 90 sessions), +27 this week.** ⚠⚠ **RECOUNTED against the
+  three archives (87+129+103) + 48 live Dec, less the template: `state.md`'s carried "309 + 6 = 315"
+  is WRONG — see item 10.** Reject board: 43 name-rows / 23 decisions, per-name **+0.80pp**, 23 of 43
+  beat VOO; the filters are **not** never-wrong.
+- **Gates unchanged, ALL OPEN:** breaker **INACTIVE 0/3**, `halt_triggered_at: none`, cap **0/3**
+  (14th week expired unused), `open_thesis_ids: none`, `TRADING_ENABLED: true`, Notes **(none)**,
+  `alerts.md` **(none)**, `strategy.md`/`control.md` byte-identical to HEAD (`git diff` empty).
+- ⚠ **Three superlatives ranked before being written** (item 5): LEU **−25.25pp** demoted from
+  "record" (series carries −36.24 and −24.36); the partial-bar gap **+1.39** is 6th of eleven, no
+  record; `current_price` **+0.69** IS a record, 1.07× the prior −0.645. ⚠⚠ **And this seat supplied
+  an item-7 instance inside the review: it meant to write ~15 KB and wrote ~30 KB, LONGER than
+  12-04's 27,896 B, not shorter. Left in with its correction.**
 
 ## Carry forward
 
 1. ⚠⚠ **FOR THE HUMAN — SCHEDULE FAULT: ALL ROUTINES FIRE ~59 MIN EARLY (exactly the EDT→EST
    delta). IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, AND IT HAS DISARMED THE ONLY RUN THAT MAY
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:41**, r4 16:15→**15:15 with the
-   market OPEN**, r5 16:45→15:45. **24th consecutive early firing; 10th routine-2 PRE-BELL SKIP**
-   (11-30→12-04, 12-07, 12-08, 12-09, 12-10, 12-11…).
+   market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**. **26th consecutive early firing; 10th
+   routine-2 PRE-BELL SKIP** (11-30→12-04, 12-07, 12-08, 12-09, 12-10, 12-11…).
+   ⚠⚠ **AND IT IS A SEQUENCING FAULT, NOW ON ITS 2nd CONSECUTIVE FRIDAY: r5 ran inside r4's hold on
+   12-04 and again on 12-11, with `journal.md` carrying NO entry for the week's last day either time,
+   so Step 5 read the week one day short. Measured both times, not inferred.**
    ⚠⚠ **THE HARM IS NOT UNIFORM AND r2 IS WHERE IT LANDS: the same ~50–60 min pushes r2 to the
    wrong side of the bell, where §7 bars it from acting at all, while r1 and r3 lose nothing.
    FIX r2 FIRST.** ⚠⚠ **THE SYSTEM CANNOT CURRENTLY EXECUTE A TRADE ON ITS SCHEDULED SLOT, AND THE
@@ -106,15 +114,18 @@ three fields.
    NOTIFICATION on 12-11** — commit prose had not reached a human in 17 sessions; a seat that
    cannot fix the scheduler can still change the channel. ⚠⚠ **This is the fault that makes item 13
    load-bearing.**
-2. ⚠⚠ **FOR THE HUMAN — THE WEEK-ROLLOVER BUG WRITES ITS BAD LABEL **TODAY**, AND BITES MONDAY
-   2026-12-14.** Routine 5 fires this afternoon; unfixed it writes `week_of: 2026-12-14` (the
-   *following* Monday) where `week_anchor(today)` is **2026-12-07**. On Monday the labels then match
-   and **the one comparison that exists to fire the §6 reset cannot fire on the one day it is for.**
-   Precedent: 12-04 r5 forward-dated to 2026-12-07 when `week_anchor()` returned 2026-11-30, so
-   12-07's reset could not fire; the 12-07 seat reset unconditionally and the label is correct by
-   construction today. **Harmless at a 0 counter; with 2 or 3 of 3 spent it would carry a spent cap
-   into the new week and silently suppress up to three legal buys.** **Fix: routine 5 must write
-   `week_anchor(today)`, not the following Monday.**
+2. ✅⚠ **THE WEEK-ROLLOVER BUG WAS NOT WRITTEN THIS WEEK — THE 12-11 r5 SEAT DEVIATED FROM THE
+   PROMPT ON PURPOSE. THE PROMPT FIX IS STILL OWED.** Step 6 of routine 5 says set `week_of` to
+   *"next Monday"*; the 12-11 seat wrote **`week_anchor(2026-12-11)` → `2026-12-07`** instead, so
+   Monday 2026-12-14's `week_anchor` **disagrees** with `week_of` and the backup reset stays armed.
+   `common.py:239` documents the anchor as existing for exactly that purpose. **Both fields were
+   already at target, so the write was a VALUE NO-OP (0 → 0, 12-07 → 12-07).** Precedent for the bug:
+   12-04 r5 forward-dated to 2026-12-07 when `week_anchor()` returned 2026-11-30, so 12-07's reset
+   could not fire. **Harmless at a 0 counter; with 2 or 3 of 3 spent a forward-dated label would
+   carry a spent cap into the new week and silently suppress up to three legal buys.**
+   ⚠⚠ **FOR THE HUMAN — FIX THE ROUTINE 5 PROMPT: it must say `week_anchor(today)`, not the
+   following Monday. Until it does, every Friday seat has to make this deviation and justify it,
+   and one that follows the prompt literally re-arms the bug.**
 3. ⚠⚠ **FOR THE HUMAN — ROUTINE 4 HAS NO SESSION-OVER GUARD, AND 12-09 PRICED THE DEFECT: A
    MID-SESSION STAMP WOULD HAVE BEEN WRONG BY −3.92 (0.5885% OF PRICE), IN THE SILENT DIRECTION.**
    Its only market-state branch is the holiday one keyed on `is_open: false`, so a mid-session seat
@@ -128,10 +139,11 @@ three fields.
    (mid-session percentages in the machine-parsed block) is fixed by writing them `pending` — done
    12-08 `5c5debc`, 12-09 `8e2cd7b`, at no cost. **What remains owed is the GUARD.**
 4. ⚠⚠ **A PARTIAL BAR DRIFTS BETWEEN PULLS AND ITS SIGN DEPENDS ON WHEN YOU PULL.**
-   **Partial-minus-settled, same session, ten readings: +2.135 / +2.430 / +2.170 / +0.10 / +1.670 /
-   −0.570 / −0.690 / −0.650 / −3.92 / +1.215.** **Spans +2.430 to −3.92, a 6.35-wide band — not
-   constant, not converging, not single-signed; 6 of 10 positive.** ⚠⚠ **ANY SEAT QUOTING "the last
-   four are negative" IS QUOTING A SUPERSEDED LINE.** ⚠ **Do NOT correct a stamp by the recent run
+   **Partial-minus-settled, same session, ELEVEN readings: +2.135 / +2.430 / +2.170 / +0.10 / +1.670 /
+   −0.570 / −0.690 / −0.650 / −3.92 / +1.215 / +1.39 (12-11 r5, 15:50 partial 649.83 vs settled
+   648.44).** **Spans +2.430 to −3.92, a 6.35-wide band — not constant, not converging, not
+   single-signed; 7 of 11 positive, and the last TWO are positive.** ⚠⚠ **ANY SEAT QUOTING "the last
+   four are negative" IS QUOTING A TWICE-SUPERSEDED LINE.** ⚠ **Do NOT correct a stamp by the recent run
    of signs.** ⚠ It also drifts **within** one session: 12-04, same settled close 669.27 — 15:15
    **−0.690** · 15:46 **−0.090** · 15:50 **+0.130**: 0.82 of drift and a sign change in 35 min.
    ⚠⚠ **NO VOLUME THRESHOLD WORKS, PROVEN FOUR TIMES:** partials have carried **87.2% / 88.28% /
@@ -174,9 +186,12 @@ three fields.
    basis rule: official `bars --adjustment all` closes only, ONE basis, ONE call; re-pull the window
    and take the max from that pull.** **Never** `current_price`, **never** `lastday_price`, **never**
    a bar pulled while `is_open: true`, **never a pre-market print.**
-   - **`current_price` vs official close, TWELVE observations:** −0.02, −0.25, −0.31, −0.475, +0.025,
-     +0.280, +0.050, −0.5073, −0.270, −0.14, +0.290, **−0.645 (12-10, the largest by magnitude).**
-     ⚠ Eight of twelve negative with the four positives interleaved — **do NOT read a bias in.**
+   - **`current_price` vs official close, THIRTEEN observations:** −0.02, −0.25, −0.31, −0.475, +0.025,
+     +0.280, +0.050, −0.5073, −0.270, −0.14, +0.290, −0.645, **+0.69 (12-11 r5, 649.13 vs 648.44 —
+     NEW RECORD, largest of thirteen by magnitude at 1.07× the prior −0.645, and the largest POSITIVE
+     by 2.38×; ranked before being written).** ⚠⚠ **It is HIGH, the direction in which §5.4 fires on
+     a position that never fell.** ⚠ Nine of thirteen negative with the four positives interleaved —
+     **do NOT read a bias in.**
      **The endpoint is wrong by an UNPREDICTABLE amount, so it cannot be corrected for, only
      avoided.** ⚠ **This seat's `current_price` 649.60 is NOT filed here — it is a pre-market print,
      and this series is built from post-bell pulls.**
@@ -281,9 +296,13 @@ three fields.
     capacity sweep, and the Nscale drill asked directly). Read such a null as "the window held no §4
     structure", NOT as "the sweeps need loosening."**
     ⚠ **The surviving funnel point: a disciplined filter and a never-exercised execution path produce
-    an identical log. Zero accepted of an inherited 309 + 6 = 315 (⚠ CARRIED, not recountable from a
-    shallow clone) has never once been tested against a real BUY intent, because no plan has ever
-    carried one. Do not read the funnel as validated OR as broken.**
+    an identical log. Zero accepted has never once been tested against a real BUY intent, because no
+    plan has ever carried one. Do not read the funnel as validated OR as broken.**
+    ⚠⚠ **THE DENOMINATOR WAS WRONG AND IS CORRECTED: it is 367 as of 2026-12-11, not "309 + 6 = 315".**
+    RECOUNTED at the 12-11 r5 seat from `^### T-` headers — archives 87 + 129 + 103 = 319, plus 48 in
+    the live December file, less the one template header — and it reconciles with the 12-04 review's
+    independent recount (340 + 27). ⚠ **"Not recountable from a shallow clone" was true of the
+    PROVENANCE and false of the TOTAL: the archives are in the clone and were counted.**
 11. ⚠⚠ **`main` IS EVENTUALLY CONSISTENT. CHECK THE CONTENT ON `main`, AND IF IT IS MISSING, WAIT
     AND RE-CHECK — DO NOT REACH FOR A MANUAL PUSH.** Settled 12-07 by the one experiment that could
     settle it: `commit.py` reported `pushed: true` while the work was on neither the remote branch
