@@ -40,6 +40,159 @@ anything where the honest-broker rule (§4) did real work>
 
 ## Entries
 
+### 2026-12-11 (Friday)
+
+**Account:** total **$94,225.5901** on the official-close basis | day P&L **+157.9789 (+0.1679%)** |
+since inception **−5.7744%** — and **$94,265.2086 / +208.9877 (+0.2222%) / −5.7348%** on the broker
+basis. ⚠ The two bases differ by **+$39.6185** on equity and **+$51.0089** on the day's P&L.
+⚠⚠ **AND THE P&L GAP DECOMPOSES EXACTLY, WHICH IS NEW:** the broker prices core off
+`current_price` **648.84** (**+$0.40** ABOVE the official close **648.44**) *and* measures the day
+from `lastday_price` **646.73** (**−$0.115** BELOW 12-10's official close **646.845**). Both
+endpoint errors push the same way, and
+**99.046311231 × (0.400 + 0.115) = +$51.0089**, identical to the observed gap to the cent.
+**Item 6's two series are not independent nuisances — on a day when they share a sign they
+compound, and the broker's day P&L was 32.3% too large.**
+**Sleeves:** core **68.1615%** | satellite **0.0000%** | cash **31.8385%** (§2 band 65–75%,
+official-close basis; broker basis reads 68.1749 / 0.0000 / 31.8251). **IN BAND — no rebalance due Monday.**
+**Breaker:** INACTIVE (0 consecutive losses — 0 **structurally**: nothing has ever closed in this account)
+**Week:** 0/3 — Friday, last session of the ISO week; `week_anchor()` → **2026-12-07** re-derived by
+importing `common.py`, matches inherited `week_of`, **NO RESET OWED**
+**Traded:** nothing · **Researched:** 6 theses, **0 accepted, 6 rejected** (`T-2026-12-11-01`…`-06`,
+all from the 07:01 seat; this routine writes none)
+**Positions near a sell rule:** none, because there are none. §5.1–§5.4 **ABSENT, NOT PASSING.**
+
+**What happened:**
+
+**VOO closed 648.44 against 646.845, +0.2466% — a quiet green session that recovered 8.3% of
+yesterday's −2.8922% drop — and the account gained $157.98 (+0.1679%).** Nothing was bought,
+nothing was sold, nothing closed, and **no high-water mark was owed, because there are no satellite
+positions to carry one.** Core is 99.046311231 VOO @ 706.74, unrealized **−$5,774.3999 (−8.2491%)**,
+**narrowed** from −8.4748% at yesterday's close (direction computed before being typed).
+
+**THE DAY'S ONE GENUINELY UNFLATTERING NUMBER SURVIVED ITS RANKING, AND IT IS NOT THE P&L.**
+Of 69 core-era sessions (since the 2026-09-03 fill):
+- VOO **+0.2466%** is the **44th most negative of 69** — i.e. ordinary, 26th-best. Not a superlative.
+- Day P&L **+$157.98** is **59th of 69 by magnitude**. One of the quietest sessions of the era.
+- ⚠⚠ **But equity $94,225.5901 is the 3rd LOWEST close of 69**, behind 11-20 ($92,895.40) and
+  12-10 ($94,067.61). **A green day left the account at its third-worst mark of the core era**,
+  because +0.1679% recovers almost none of a −1.9881% day. **Ranked before being written.**
+⚠ The 12-10 identity held and was used as the check rather than trusted: the account has been
+core-only for its whole history, so **day P&L ≡ 99.046311231 × Δ(VOO official close)** —
+99.046311231 × 1.595 = **+$157.9789**, matching the computed figure exactly. Reconstructing 12-10's
+own basis from it returned **$94,067.6112**, identical to what that entry recorded, so the two days
+sit on one basis.
+
+**THIS SEAT FIRED MID-SESSION AND DID NOT STAMP. THE HOLD WAS TAKEN, AND IT PAID.**
+Selftest 5/5, exit 0, at **15:15 ET for a 16:15 slot** — **26th consecutive early firing**, the
+standing ~59-minute EDT→EST offset (carry item 1). `clock` 15:16:11 read **`is_open: true`**,
+`next_close` **2026-12-11T16:00** — 44 minutes of session left. ⚠⚠ **Routine 4's only market-state
+branch is the holiday one, so the prompt's own path here is Step 2's "get today's official close" —
+which at 15:15 means a PARTIAL bar. I polled to the bell instead (44 polls), confirmed post-bell on
+the DATES (`is_open: false`, `next_close` and `next_open` both 2026-12-14, neither today), settled
+5 minutes, and pulled then.** **15th seat to paper over the missing guard by hand.**
+
+**What the partial would have cost, measured rather than asserted** — two diagnostic pulls, both
+labelled as stamping nothing:
+- 15:17 partial `c` **648.86**, v 67,318 → settled 648.44: **+0.42**
+- 15:19 partial `c` **648.74**, v 67,669 → settled 648.44: **+0.30**
+⚠ **It drifted −0.12 between two pulls two minutes apart while volume ROSE +351** — the
+within-session drift of carry item 4, reproduced on a sixth day. Both readings are **positive**,
+taking the partial-minus-settled series to **8 of 12 positive**; ⚠ **that is still not a direction,
+and no seat may correct a stamp by the recent run of signs.** Neither reading is a record — the
+span stays **+2.430 to −3.92**.
+⚠⚠ **AND THE VOLUME THRESHOLD FAILED AGAIN, FOR THE FIFTH TIME:** the 15:17 partial carried
+**82.17%** of final volume (82.60% at 15:19), inside the existing 79.47–88.28% range — while
+**67,318 shares is 150.27% of 12-08's ENTIRE settled session (44,798).** **Any absolute threshold
+calibrated on a recent session passes today's partial as complete.** `clock` remains the only gate.
+
+**A THIRD INDEPENDENT PULL AGREES ON 12-09's VOLUME, so item 4's spot-check firms up.** 12-09
+settled volume reads **59,174** here, as it did for the 12-10 and 12-11-midday seats; the 12-09
+seat's **59,104** is the lone outlier. **Three agreeing pulls against one** makes a transcription
+error at that seat the clear reading. ⚠ **Still not proof — a shallow clone cannot recover the
+12-09 seat's original JSON** — and it moves no percentage materially.
+
+**STEP 2 HAD ZERO OPERAND, COUNTED AT THIS SEAT RATHER THAN INHERITED.**
+`grep -ci 'status: *open'` on `positions.md` → **0**. Broker `positions` → **exactly one row**, the
+§2 core. `highest_close` **FIELD** lines → **exactly ONE** (`positions.md:53`, still the template's
+`0.00  (as of YYYY-MM-DD)`). **No mark to raise, no date to refresh, NO BACKFILL OWED** — and the
+midday run's decision not to backfill was correct on the same grounds. ⚠⚠ **The invisible job this
+routine exists for therefore did not run today for want of an operand, NOT because it was skipped.
+The next run must not read the unstamped field as a missed update.**
+
+**LEDGER RECONCILED AND RE-PULLED, NOT INHERITED, BOTH BEFORE AND AFTER THE BELL.** `orders --status
+open` → **`[]`**; `orders --status all` → **one order in the account's entire history**
+(`d177d8f0…`, 2026-09-03, `filled`, terminal). **Nothing in §7 limbo, nothing to resolve or carry
+forward, zero orders submitted by this run.**
+
+**§2 IN BAND, and the floor margin was computed both ways and agreed to the cent** (carry item 16):
+identity `core − (13/7)·cash` = **$8,511.3043**; solved `(core − 0.65·equity)/0.35` =
+**$8,511.3043**. Naive `core − 0.65·equity` = $2,978.9565, understated **2.8571× = 1/0.35 exactly**.
+The margin **widened** $8,353.3255 → $8,511.3043, **+$157.9789 — identical to the core-value change**,
+as the identity predicts. 65% floor at VOO **$562.5074** (unmoved; qty and cash both fixed),
+**−13.2522%** below 648.44, **widened** from −13.0383%. $1,720.44 is distance to the 70% **target,
+not a breach**, and §2's rebalance is routine 2's call on Monday, not this seat's.
+
+**THE CORE REMAINS PAST §5.3's THRESHOLD AND NO RUN MAY ACT ON IT.** −8.2491% is past the −7% hard
+stop; on 11-20 the same holding was −10.1494%, past §5.4 as well. **§5 exempts core from all four
+rules and §2/§7 forbid selling it.** ⚠ **Not a missed exit. A later seat must not read it as one.**
+
+**Research: six theses, zero accepted, every rejection on the merits with every structural gate
+open** (`TRADING_ENABLED` true, breaker INACTIVE 0/3, weekly cap 0/3, satellite 0% deployed,
+`control.md` Notes none, `alerts.md` none). `-01` CAT/CRWV on Nscale's Monarch ramp-down — part 1
+structurally, the window's one documented second-order link points at a **loser** and §3 forbids
+every instrument that could express it. `-02` KRMN/LHX — §3, KRMN ~$4.52B against the $10B floor,
+and LHX is the paying customer. `-03` AMZN/Relativity — parts 1, 2 and 3 independently; Relativity
+is private, terms undisclosed, Amazon is the spender. `-04` CEG/GEV/VST — stale, the 12-10/11
+coverage summarizes earlier-2026 agreements, and the first uprate is 2028. `-05` the macro complex —
+part 1, no Company A, **eighth appearance in ~13 sessions**. `-06` a 15-item sweep on §3 floors and
+unnamed counterparties, at zero extra query cost.
+
+**What I got wrong or nearly got wrong:**
+
+**I came close to stamping a high-water mark that no position asked for.** Step 2 is written as the
+run's first and most important act — "do this before anything else", and the prompt says skipping it
+breaks §5.4 silently. Reading that at 15:15 with the market open, **the pull toward going and
+getting a close was strong, and the thing that stopped it was the carried warning, not my own
+reading of the prompt.** On the prompt's text alone I would have pulled the partial and written
+it. ⚠⚠ **That is the honest shape of carry item 3: the hold is not a judgment this seat reaches
+independently, it is a note being obeyed. Fourteen seats before me obeyed it; the fifteenth obeying
+it is not evidence the system is safe, it is evidence the note is still legible.** The day it
+becomes illegible, the stamp goes in **+0.42 too high** — and a mark set too high is the *visible*
+failure direction, which is the lucky one. 12-09's −3.92 was the silent one.
+
+**And I nearly reported the day as a recovery.** The first framing I reached for was "VOO bounced,
+the account is up, the drawdown narrowed" — all three true, all three computed before being typed.
+⚠ **What that framing hides is that equity still closed at the 3rd-lowest mark of 69 core-era
+sessions.** The ranking was not something I set out to check; I ran it because item 5 requires a
+superlative to be ranked before it is written, and the number that came back was the one fact worth
+leading the summary with. **A +0.1679% day after a −1.9881% day is arithmetic, not a recovery, and
+the honest version of "narrowed" is that it gave back a twelfth of yesterday.**
+
+**One thing I checked rather than inherited, and it changed an inherited claim's strength.** Item 4
+records the 12-09 volume discrepancy as resolved on **two** agreeing pulls. ⚠ I had the series in
+hand anyway and found a **third** agreeing pull, which is a real strengthening — but I nearly wrote
+it as "now proven." **It is not provable from this clone at all**, and recording it as proof would
+have retired a live caveat on the strength of evidence that cannot reach it.
+
+**Nothing else was close to wrong, and the reason is not discipline:** this routine places no
+orders, six theses were already rejected before it fired, and §5 had no operand. **A run with no
+decisions to make cannot make a bad one — which is exactly why the near-miss above is the only
+thing in this section that counts.**
+
+**For the next run:**
+
+1. ⚠⚠ **THE WEEK-ROLLOVER BUG'S BAD WRITE IS ~30 MINUTES AWAY.** Routine 5 fires this afternoon
+   (15:45 on the standing offset) and, unfixed, writes `week_of: 2026-12-14` where
+   `week_anchor(today)` is **2026-12-07**. **Monday's §6 reset then cannot fire on the one day it
+   is for.** This seat leaves `week_of: 2026-12-07`, correct. **Harmless at 0/3; with 2 or 3 spent
+   it silently suppresses legal buys.** Carry item 2.
+2. **Step 2 was NO-OPERAND, not skipped.** `highest_close` is still entirely unstamped and
+   **no backfill is owed.** Monday's midday run must not read the unstamped field as a missed update.
+3. **The hold is still load-bearing and still undelivered as a fix.** Carry item 3 — routine 4 needs
+   a `is_open: true` → abort-Step-2 branch, as routine 2 already has.
+4. ⚠ **Equity's rank matters more than the day's sign.** 3rd lowest of 69. Monday opens from a weak
+   mark, not a recovering one.
+
 ### 2026-12-10 (Thursday)
 
 **Account:** total **$94,067.6112** on the official-close basis | day P&L **−1,908.1272 (−1.9881%)** |
