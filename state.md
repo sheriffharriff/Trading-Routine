@@ -20,7 +20,7 @@ not repeatable indefinitely.**
 
 ```
 last_run: 2026-12-11 15:45 ET 5-friday-weekly-review — 14th review, HELD to the 16:00 bell and wrote it on the official close 648.44; satellite 0.00% vs VOO TR −8.526% since inception, 12M VOO +3.522% and NO sleeve history; no trading.
-prior_run: 2026-12-11 11:30 ET 3-midday-management — market OPEN, ZERO open satellite positions, so §5 had no operand and no exit was owed.
+prior_run: 2026-12-11 15:15 ET 4-market-close-journal — fired MID-SESSION, HELD 44 polls to the bell; Step 2 had no operand at zero satellite positions, nothing stamped; its entry landed on `main` AFTER this review's Step 5 had read the week.
 week_of: 2026-12-07
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -55,13 +55,18 @@ call, pulled 16:06 after the post-bell `clock` signature at 16:00:46: `is_open: 
   **2026-12-07 → 2026-12-07**. ⚠ **Harmless only at a 0 counter. The routine-5 prompt still needs
   the fix, or every Friday seat must make this deviation again.**
 - ⚠⚠ **THE 12-04 SEQUENCING FAILURE RECURRED — 2nd CONSECUTIVE FRIDAY.** r5 ran inside r4's hold and
-  **`journal.md` has no 2026-12-11 entry**, locally or on `origin/main` (checked 16:10), so Step 5
-  read the week **one day short**. ✅ **The contended-hold hazard was checked BEFORE holding** (the
+  **`journal.md` had no 2026-12-11 entry**, locally or on `origin/main` (checked 16:10), so Step 5
+  read the week **one day short**. ⚠ **SUPERSEDED IN FACT, NOT IN FINDING: r4's entry merged to
+  `main` at ~16:18 ET, after Step 5 was done.** The entry exists; the review was written without it.
+  ✅ **r4's independently-derived close figures AGREE with this seat's to the cent** — equity
+  $94,225.5901, core 68.16%, cash 31.84% — which is the one piece of good news in the overlap. ✅ **The contended-hold hazard was checked BEFORE holding** (the
   12-07 seat's near-miss, paid forward): each routine run has its **own** session branch today, so
-  carry-11's 12-04 one-branch rebase collision cannot recur in that form. **Residual risk is merge
-  ordering into `main`, and it is bounded because Step 6 was a no-op** — if r4's merge lands second
-  and clobbers this day section, **nothing load-bearing is lost. Do NOT read a clobbered section as
-  a skipped Step 6.**
+  carry-11's 12-04 one-branch rebase collision cannot recur in that form. **Residual risk was merge
+  ordering into `main`, and it MATERIALISED AND WAS CONTAINED:** r4 merged FIRST, this branch's merge
+  stalled on a real `state.md` conflict, and it was resolved **on this session branch** (r5's day
+  section kept, `prior_run` corrected to r4, r4's `journal.md` entry kept) — **never by pushing to
+  `main` or force-pushing, per carry-11.** ✅ **Step 6 cost nothing either way: r4's own merged
+  `state.md` already carried `week_of: 2026-12-07` and `new_positions_this_week: 0`.**
 - **THE §1 ANSWER, UNCHANGED IN 14 REVIEWS.** Core **−8.2491%** vs VOO TR **−8.5261%** =
   **+0.2770pp** (entry +0.5572, uncredited div −0.2582, residual −0.0220 — never skill). Satellite
   **0.0000%** on every window, **$30,000 idle**. Satellite-vs-same-capital-in-VOO: week **+3.112pp**,
