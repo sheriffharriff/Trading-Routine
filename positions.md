@@ -85,6 +85,35 @@ check that the pull returned the right session. A stored baseline is a *label*, 
 
 *(none — no **satellite** positions have been opened yet. Core VOO exists and is deliberately not tracked here, per the top-of-file rules and the fill note further down.)*
 
+**— 2026-12-14 16:06 ET · `4-market-close-journal` · STEP 2 HAD NO OPERAND · HELD FOR THE BELL ·
+deliberately short; byte figures are stamped in `state.md` and the commit message, OUTSIDE this
+file (carry-5). —**
+⚠⚠ **NO HIGH-WATER MARK WAS UPDATED BECAUSE NONE EXISTS, AND THAT IS *ABSENT*, NOT *CURRENT AND
+UNCHANGED*.** Zero satellite blocks (`grep -ci 'status: *open'` → **0**) vs one Alpaca row, VOO
+99.046311231 sh @ 706.74 — the §2 core, **§5-exempt, struck from the working list, not cleared.**
+`highest_close` field lines: **1**, still `positions.md:53`'s template `0.00`. **No `(as of …)`
+date exists to advance, so tomorrow's midday seat must read this as ABSENT and owes NO backfill —
+absence is not staleness.** §5.1–§5.4 **ABSENT, NOT PASSING**: no entry price, no deadline, no
+invalidation string, no mark. `orders --status open` → `[]`; `--status all` → 1 terminal order,
+the 2026-09-03 core buy. **Ledger reconciled at this seat, re-pulled, AGREES.**
+⚠⚠ **THIS SEAT FIRED 15:15 WITH `is_open: true` — 45 min PRE-BELL, ~14th such firing (RECORDED,
+NOT DIAGNOSED; `control.md` bars diagnosing a schedule from timestamps). IT HELD** for the
+post-bell signature — `clock` **16:05:38 `is_open: false` with BOTH dates on 2026-12-15** — settled
+5 min, then **one** `bars --adjustment all` call. **Official close: VOO 641.40** (o 650.36 · h 653.90
+· l 641.40 · v 127,990). **The session closed AT ITS LOW.**
+⚠⚠ **AND TODAY THE HOLD WAS NOT CHEAP INSURANCE. RANKED AGAINST THE FULL CARRY-4 SERIES — AND THE
+FIRST DRAFT OF THIS LINE CALLED IT "THE LARGEST GAP YET MEASURED", WHICH ITS OWN CITED SERIES
+REFUTES; CORRECTED BEFORE THE COMMIT, carry-5's exact defect caught in the act:** +2.610 is the
+**LARGEST POSITIVE gap of 12** (prior positive max **+2.430**) and **2nd by MAGNITUDE**, behind
+**−3.92**. Partial minus settled: **15:16 → +2.610**, **15:49 → +2.150**; both would have overstated equity by **+$258.51 /
++$212.95**. ⚠ **It also drifted WITHIN the session: 644.01 → 643.55, −0.46 in 33 min**, 7th
+recorded intra-session drift. ⚠ **Bar-shape gating failed again and differently: `o` and `h` were
+final in BOTH partials, but `l` moved 642.98 → 641.40 — the low was final on 1 of 5 measured days.**
+⚠⚠ **VOLUME: the 15:16 partial carried 71.75% of final volume — a NEW MINIMUM against the prior
+series (87.2 / 88.28 / 79.47 / 82.44%) — while simultaneously exceeding 12-11's ENTIRE settled
+session (81,926) at 112.09%. One number, both failure directions, in one bar: no absolute threshold
+and no fraction-of-recent-session threshold can gate this.** `clock` remains the only correct gate.
+
 **— 2026-12-08 11:40 ET · `3-midday-management` · RECONCILED, AGREES · deliberately short; the
 byte figure for this write is stamped in `state.md` and the commit message, OUTSIDE this file,
 because a precise self-reference is a fixed point (carry-forward 5). —**
