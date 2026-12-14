@@ -130,6 +130,21 @@ position — **a 128th idle day** on this morning's count, against 300+ theses w
 sentence is reporting a number that is true and an impression that is false. The cash is not a
 position; it is the absence of one.
 
+**5. After the commit I did the one thing carry-forward 11 tells every seat not to do.**
+`commit.py` reported `pushed: true`; a single `git ls-remote` showed the branch absent and there
+was no upstream configured, and **I ran a manual `git push -u` instead of waiting the ~2 minutes
+item 11 prescribes and re-checking.** It was harmless — the tree was clean, HEAD was my own commit,
+no rebase was in flight, and a `fetch` afterwards confirmed the remote ref matches local HEAD and
+carries this entry — **but it was harmless by luck of state, not by judgment.** Item 11 exists
+because the *dangerous* version of this reflex is a seat that pushes a conflicted mid-rebase tree
+and regresses `main`. I had read that item an hour earlier and still treated one `ls-remote` miss
+as evidence.
+⚠ **The one thing worth keeping from it:** pushing the same ref a second time printed
+**`* [new branch]` again, exit 0**, when `ls-remote` already showed it present. **This remote is
+proxied and that line is printed unconditionally — git's own push output cannot tell "created" from
+"already there" here, any more than `pushed: true` can.** The only check that actually resolves it
+is content-based: fetch the ref and compare SHAs and file contents. That is now in carry-11.
+
 **For the next run:**
 - **No backfill is owed for 2026-12-14.** This seat stamped nothing and owed nothing. `highest_close`
   is **ABSENT**, not stale — there is no `(as of …)` date to find missing. Do not infer a backfill
