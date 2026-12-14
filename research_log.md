@@ -51,6 +51,269 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-14 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$94,431.61** at the
+selftest's read). `clock` **07:01:27** — `is_open: false`, `next_open` **2026-12-14T09:30:00-05:00**,
+`next_close` **2026-12-14T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session. Read the DATES, not
+the boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing offset, **27th consecutive
+early firing, benign for this routine**, which places no orders. Per `control.md` no schedule cause
+is diagnosed from this timestamp; recorded as an observation.
+
+**WEEK ROLLOVER: RESET OWED AND PERFORMED.** `week_anchor()` → **2026-12-14**; inherited `week_of`
+→ **2026-12-07**. They **disagree**, so the §6 backup reset fired: `week_of` → **2026-12-14**,
+`new_positions_this_week` **0 → 0** (the 14th consecutive week expired unused, so the value change
+is in the label only).
+⚠⚠ **CARRY-FORWARD 2 IS WHY IT COULD FIRE.** The prompt predicted routine 5 would forward-date
+`week_of` to 2026-12-14 on Friday, making today's comparison match and disarming the only reset that
+exists for today. **The 12-11 r5 seat deviated from its prompt deliberately and wrote
+`week_anchor(2026-12-11)` → 2026-12-07.** Today is the first run in which that deviation is
+**observably load-bearing** rather than a value no-op. ⚠ **The prompt fix is still owed**; a seat
+following the text literally re-arms the bug, and at 2–3 of 3 spent it suppresses legal buys.
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` · `control.md`
+Notes **(none)** · `alerts.md` **(none)**. **Every structural gate was open; the five rejections
+below are on the merits.**
+
+**LEDGER RECONCILED, re-pulled not inherited.** `grep -ci 'status: *open'` → **0**; `positions` →
+**one row**, the §2 core, **§5-EXEMPT**; `orders --status open` → **[]**; `orders --status all` →
+**1 terminal** 2026-09-03 core buy. Nothing in §7 limbo. `highest_close:` **field** lines: **1**
+(the template's `0.00`) — nothing stamped, nothing to stamp, no backfill owed.
+
+**THE WINDOW: SEVEN QUERIES, AND THE SECOND-ORDER SWEEP RETURNED AN EXPLICIT NULL.** The sweep
+worded to require a source to *name* the second company — *"say so explicitly if none are named"* —
+answered **"No qualifying cases can be established from the available results"**, then listed four
+near-misses and killed each itself for want of a segment-revenue share: **Dell/Nscale**,
+**Nvidia/Anthropic**, **Google/Mercor**, **Baker Hughes/Expro**. Per carry-10 this reads as **"the
+window held no §4 structure"**, NOT as "the sweeps need loosening."
+⚠⚠ **TWO ASK-DON'T-CONFIRM DRILLS PAID, ELEVENTH CONSECUTIVE SESSION IN WHICH A SOURCE — NOT THE
+AGENT'S DISCIPLINE — STOPPED A MANUFACTURED THESIS.** (i) The "US crackdown on Nvidia exports"
+headline is **a letter a bipartisan group of senators PLANS to send to Commerce Secretary Lutnick** —
+no rule, no revocation, no signed order; the only *published* measure is dated **2026-11-16,
+effective ~2027-02-14**. (ii) The "Taiwan export probe" is **a Ministry of Economic Affairs request
+for information**, with **no restriction, penalty, licence suspension or finding of wrongdoing
+imposed as of 2026-12-14**. Both were written to size an event; both came back establishing that no
+event had occurred.
+
+⚠ **Weekend coverage, stated so the next seat knows what was and was not asked:** today is a Monday,
+so a 24-hour window is blind to Friday-afternoon and weekend news. **One sweep was deliberately
+framed `--recency week` to the Friday-close → Monday-pre-market interval** rather than relying on
+`--recency day` alone. It surfaced four items, all biotech, **all first-order recipients**.
+
+**§4 PRICED-IN, BOTH ENDPOINTS PRINTED (carry-9/15):**
+- **Benchmark leg — VOO 5 sessions: `from_close` 669.27 → `to_close` 648.44, −3.11%,
+  `priced_in: false`.** ⚠⚠ **Friday the identical call read −4.80% / `true` — the benchmark FAILED
+  its own absolute test then and passes it now, on a rolled window and no new information.** The
+  relative column is therefore **loose, not tight**: with the index at −3.11%, a candidate down
+  **7.11%** "passes" relatively. **Carry-9(a) stands and is now recorded as unstable session-to-session.**
+- **DVA 5 sessions: `from_close` 165.44 → `to_close` 160.51, −2.98%, `priced_in: false`**, i.e.
+  **+0.13pp relative**. ⚠ It passes **BOTH** columns in front of a candidate whose mechanism
+  sentence could not be written — **carry-9(d)'s eighth consecutive session.**
+
+---
+
+### T-2026-12-14-01 — DVA (DaVita) ← CorMedix's Medicare Advantage agreement establishing separate Part B reimbursement for DefenCath from 2027-01-01 — REJECTED
+**Company A / the news:** CorMedix Inc. (CRMD) announced **2026-12-14** an agreement with "one of
+the largest Medicare Advantage providers" establishing **separate Part B payment** for DefenCath
+(taurolidine/heparin catheter lock solution), **reimbursement beginning January 2027**. Provider
+name and agreement economics **not disclosed** (GlobeNewswire / Morningstar / finviz, 2026-12-14).
+**Company B / the candidate:** **DaVita (DVA)** — the US-listed dialysis operator whose *cost* line,
+not revenue line, is the thing the event moves.
+
+**1. Mechanism (one sentence):** ⚠⚠ **CANNOT BE WRITTEN IN ONE SENTENCE — THIS IS THE PRIMARY KILL.**
+The honest sentence is: *"Separate Part B reimbursement causes DaVita's cost per treatment to fall
+**if** the reimbursement exceeds DefenCath's acquisition cost, **and if** DaVita opts in, **and**
+only for the Medicare Advantage subset of its patients."* **Three conditionals.** §4: *if the
+sentence needs a second clause to make sense, the link is too weak.*
+⚠ **And the direction itself is an INFERENCE, not a reported fact** — the source states the net-cost
+effect "is an inference from the payment structure, not a reported quantified result," which is
+precisely carry-10's standing failure mode.
+
+**2. Dollar path:** ⚠⚠ **INDEPENDENTLY FATAL — THERE IS NOTHING TO SIZE.** The source reports **no
+dollar amount per treatment, no net-cost reduction, and no percentage of provider revenue**, and
+**no provider or analyst quantification exists in the available results.** Worse for the object:
+**DaVita is not named in the announcement and no provider is stated to have opted in**; the
+counterparty is **unnamed** (carry-10 rule (v)). In traditional Medicare — the majority of ESRD
+lives — DefenCath **stays inside the ESRD PPS bundle and nothing changes at all**. §4's 10%-of-
+revenue floor cannot even be tested, let alone cleared.
+
+**3. Timing window:** Reimbursement starts 2027-01-01, so a first effect could in principle appear
+in Q1 2027 results — **inside** the two-quarter horizon. **Part 3 is the one part that passes.**
+
+**4. Invalidation:** Writable in form — *"DaVita's Q1 2027 10-Q discloses no change in patient-care
+cost per treatment attributable to separate DefenCath reimbursement"* — but **unwritable in
+substance**, because with no opt-in and no disclosed economics there is no baseline for "no change"
+to be measured against.
+
+**Hard filters (applied before the thesis, and the mechanism died first):**
+- **Priced-in (§4):** DVA `from_close` **165.44** → `to_close` **160.51**, **−2.98%**,
+  `priced_in: false` → **pass**, and **+0.13pp vs VOO's −3.11%** → **pass** relatively too.
+  ⚠⚠ **A CLEAN PASS ON BOTH COLUMNS IN FRONT OF A DEAD CANDIDATE — carry-9(d), 8th consecutive session.**
+- **Correlation (§4):** **no operand** — zero open satellite positions, so no driver to collide with. **pass**
+- **Universe (§3):** US-listed common stock (NYSE), market cap **~$10.1B** — $10.09B
+  (companiesmarketcap, Dec 2026) and $10.3B (tipranks, on the 12-11 close). ⚠ **Clears the $10B
+  floor by ~1%, which is a pass and is recorded as a MARGINAL one**; two sources disagreeing by
+  $0.2B is itself inside the distance to the floor. **pass**
+
+**Outcome:** **REJECTED on part 1 and, independently, on part 2.** The §3 and §4 filters both
+**passed** — this is a candidate stopped by the four-part thesis alone, which is the configuration
+state carry-9(d) exists to count. ⚠ **The attempt was worth making and is logged as such:** this was
+the only event in the whole window with genuine §4 *shape* (news about Company A moving Company B's
+**cost** line), and one drill query was enough to establish that the shape was empty.
+
+---
+
+### T-2026-12-14-02 — NVDA · SMCI · DELL (the AI-server export-control complex) ← the reported "crackdown" on Nvidia chip exports and Taiwan's Ministry of Economic Affairs review — REJECTED
+**Company A / the news:** Two items reported 2026-12-13/14. (i) The Washington Post reported that a
+bipartisan group of **senators PLAN to ASK** Commerce Secretary Lutnick to launch a crackdown,
+including revoking Nvidia's China and Southeast Asia licences. (ii) Taiwan's **Ministry of Economic
+Affairs** said on 2026-12-10 it was **contacting Nvidia for an explanation** about possible
+transshipment of GB300 systems to mainland China via a third country, following Nvidia's 2026-12-09
+disclosure of a review of "certain Taiwan deliveries … involving one customer."
+**Company B / the candidate:** none identifiable — the complex was tested for a domestic beneficiary
+and none is named anywhere.
+
+**1. Mechanism (one sentence):** ⚠⚠ **NO EVENT TO BUILD ON, WHICH IS A FAILURE UPSTREAM OF PART 1.**
+The drill asked what had actually been **published, signed or made effective** and returned: **a
+request or proposal — not confirmation that licences had been revoked**; and for Taiwan, **"no
+Taiwanese export licence suspension, company-specific export ban, penalty, seizure, or final finding
+of wrongdoing"** as of 2026-12-14. **A letter not yet sent and an information request are not
+events.**
+⚠ **The one measure that IS published is STALE (carry-10 rule (iii)):** the Commerce rule requiring
+licences for advanced-computing chips routed through Singapore, Malaysia, Indonesia, Thailand and
+Brazil was **published 2026-11-16, effective ~2027-02-14** — ~19 sessions old, already disclosed,
+and **outside the overnight window entirely.** ⚠⚠ **It is also a live carry-9(g) case: a fixed
+five-session `move` window is blind to a re-rating that began a month ago**, so a priced-in reading
+on any name here would be measuring the wrong interval. **No `move` call was spent on this complex.**
+
+**2. Dollar path:** ⚠ **DIRECTION IS HARM, NOT BENEFIT, AND §4 IS A BUY RULE.** The named exposures —
+NVDA (possible "material fines", quantum unstated), SMCI (connected to a US diversion probe;
+"Nvidia had blocked some Super Micro deals"), Gigabyte (Taipei-listed, and it **denies** being under
+review) — are all downside, and §3 forbids the instruments that would express downside. **No
+beneficiary, no segment, no share of revenue.** Unsizeable.
+
+**3. Timing window:** Indeterminate. The Commerce rule bites **2027-02-14**; the Taiwan review has
+**no completion date or deadline in the sources**; the senators' letter has no timetable at all.
+
+**4. Invalidation:** Not writable — there is no thesis to invalidate.
+
+**Hard filters:** not reached. ⚠ **Deliberately not reached:** running `move` on NVDA or SMCI would
+have been measuring the **first-order** names §4 excludes, on a **stale** catalyst, and recording a
+verdict for a candidate that does not exist. **Zero `move` calls, zero further queries.**
+
+**Outcome:** **REJECTED — no Company A, because no decision was taken.** ⚠⚠ **This is the eleventh
+consecutive session in which a source, not the agent's discipline, applied the kill.** The headline
+("crackdown on Nvidia exports") reads as a regulatory decision; the drill established it is a
+**planned request**. ⚠ **Logged with carry-10's mirror case in view:** the query was spent to **ask**
+what the status was, not to confirm a rejection already reached — had the answer come back
+"published and effective," the complex would have been worked, not dropped.
+
+---
+
+### T-2026-12-14-03 — the 2026-12-12→14 contract-award table (Balfour Beatty · Viridien · APA Group · thyssenkrupp nucera · BAE/APKWS) — REJECTED
+**Company A / the news:** A sweep for contract awards, multi-year supply agreements, capacity
+expansions, curtailments and guidance revisions dated 2026-12-12/13/14 returned four items with
+values or volumes: **Balfour Beatty** — £400M SSEN Transmission substation award (2026-12-14);
+**Viridien** — multi-year Sercel marine-seismic software contract from **TGS**, no value, and the
+source states unqualified contracts carry **expected annual revenue below $10M**; **APA Group** —
+~450 MW / eight gas turbines from **Omterra**, delivery **2028–2029**; **thyssenkrupp nucera** —
+150 MW of electrolyser modules for **Repsol**/Enagás Renovable. Also surfaced: **BAE Systems** — a
+USAF **APKWS** production award (Janes), no value stated.
+**Company B / the candidate:** none reachable.
+
+**1. Mechanism (one sentence):** Not attempted for any row — **§3 kills the table before part 1.**
+
+**Hard filters (§3 first, and it is decisive):**
+- **Universe (§3): NOT ONE OF THE FOUR VALUED AWARDS GOES TO A US-LISTED COMPANY.** Balfour Beatty
+  plc (LSE), Viridien SA (Euronext Paris), APA Group (ASX), thyssenkrupp nucera (Frankfurt), BAE
+  Systems plc (LSE). ⚠ **The source volunteered the same conclusion** — *"the results do not provide
+  reliable evidence that all four companies were US-listed … the table should not be treated as a
+  definitive US-listed-company universe."* **FAIL, all rows.**
+- The remaining sweep rows — Black Box (India), IPTO (Greece), Juniper Green Energy (India), East
+  India Drums (India) — **FAIL §3 identically.**
+
+**2. Dollar path:** ⚠ **The only route to a US name would be an UNNAMED sub-tier** — e.g. the
+Hydra-70 rocket motors beneath a BAE APKWS award. **No source names one, and no APKWS award value
+is disclosed.** That is exactly the **12-11 Karman pattern** (a sub-tier chased until §3 or a missing
+value kills it) and carry-10 rule (v)'s unnamed-counterparty ceiling. **Unsizeable.**
+
+**3. Timing window:** ⚠ **Independently fatal where it can be computed:** APA's turbines deliver
+**2028–2029**, which is **8–12 quarters out** against §4's two-quarter horizon.
+
+**4. Invalidation:** Not writable — no candidate.
+
+**Outcome:** **REJECTED on §3, pre-thesis, with part 2 and part 3 failing independently.** ⚠ **ZERO
+drill queries and ZERO `move` calls spent on this table** — the §3 check is free and it is the first
+test, so nothing further was bought.
+
+---
+
+### T-2026-12-14-04 — the macro / policy / market-outcome complex — REJECTED
+**Company A / the news:** The **Federal Reserve raised the funds target 25bp to 4.00%–4.25%**,
+reportedly the second hike in three months, with projections described as hawkish and implying
+further hikes in 2027 · **November CPI 3.7% y/y, core 2.9%** (the sources do **not** establish
+whether either surprised consensus) · October industrial production **102.24**, housing starts
+rebounding to **1.309M annualised** from 1.191M · PPI, industrial production and housing data due
+this week · Vice President Vance asking Fortune 100 companies to fund "Trump Accounts", with the
+White House claiming **100+ commitments** but **no companies, amounts or aggregate cost identified**
+· reporting that an **Nvidia guidance cut "could help chip stocks find a floor"** (CNBC) — a
+commentator's framing, not a company action.
+**Company B / the candidate:** none — there is no Company A.
+
+**1. Mechanism (one sentence):** ⚠⚠ **STRUCTURALLY ABSENT, NOT MERELY WEAK. NINTH APPEARANCE OF THE
+STANDING GOVERNMENT-ACTION AND MARKET-OUTCOME OBJECT IN ~13 SESSIONS** (12-01, 12-02, 12-03, 12-04,
+12-07, 12-08, 12-09, 12-11, and today). §4 requires *news about Company A* → *Company B's economics
+change*. **A policy rate is not a company**, a CPI print is not a company, and an unquantified
+corporate-pledge initiative names no companies at all. Every path from here to a ticker runs through
+a **market-outcome** inference (rates → NIM → banks; rates → housing → builders), which is the
+category §4 exists to exclude, and the sources say so themselves: the cross-company implication is
+**"an inference from the reported policy decision, not a separately reported company-specific
+effect."**
+⚠ **A commentator's "guidance cut could help chip stocks find a floor" is a named PRICE reaction,
+not a named mechanism** (carry-10).
+
+**2–4.** Not reached.
+
+**Hard filters:** not reached — no candidate to filter. **ZERO `move` calls.**
+
+**Outcome:** **REJECTED — no Company A.** ⚠ The 25bp hike is the largest *event* in the window by
+any ordinary measure and it is **still** not a §4 object; recording that plainly is the point of the
+entry, because "the biggest news of the day" is the most reliable generator of a manufactured
+second-order story.
+
+---
+
+### T-2026-12-14-05 — sweep: the remaining disclosed items disposed as one — REJECTED
+**ZERO additional drill queries spent; ZERO additional `move` calls.** Each row names the single
+cheapest test that kills it; none required more than the test named.
+
+| Item | Kill |
+|---|---|
+| **AstraZeneca nearing a Rhythm deal reportedly topping $10.5B** (Dow Jones, 12-13) | **M&A — outside §4** entirely; also an unconsummated *report* of a deal, and AZN is a foreign issuer. |
+| **Expro / Baker Hughes subsea transaction** | **M&A — outside §4.** Named in the second-order sweep and killed by the source for want of a BKR segment-revenue share. |
+| **BioMarin (BMRN) — FDA approval of expanded Opfolda–Pombiliti use in adolescents with Pompe disease** (12-14, 06:00 ET) | **First-order recipient — there is no Company B**, so §4's structure is *absent*, not failed. No dollar value or patient volume disclosed; Pompe is an ultra-rare indication and an adolescent label extension cannot clear §4's 10%-of-revenue floor. |
+| **Disc Medicine (IRON) — FDA agreement on Phase 3 design for selcobartin** (12-11) | **First-order**, and **part 3 fails outright**: the trials are *planned to start* by **mid-2027** — the readout is many quarters beyond §4's two-quarter horizon. |
+| **CorMedix (CRMD) itself** | **First-order recipient** of its own agreement; §4 excludes the headline name. (Its second-order leg is `-01` above.) |
+| **Silexion / NeuroSense PrimeC glioblastoma licence** (12-11) | **No deal value or commercial terms disclosed** (rule (v)); both are **micro-caps far below the §3 $10B floor**; and the source cannot establish the announcement fell in the window. |
+| **Nscale's Monarch Compute Campus pause, re-reported as supplier *credit* exposure with Dell named** | ⚠ **ALREADY DISPOSED as `T-2026-12-11-01`.** The only new fact is the framing — **credit exposure, i.e. HARM to the named suppliers**, a direction §3 forbids expressing. The source again supplies no Dell segment-revenue share. **No new query spent.** |
+| **Super Micro −22% in a month, Dell −8%** | **A named share-price reaction is not a named mechanism** (carry-10). |
+| **Broadcom (AVGO) and "an unnamed AI chip partnership"** | **Counterparty UNNAMED** — rule (v), and the source's own headline concedes "what's known, what's not." |
+| **Micron reporting later this week amid the memory supply crunch** | **Not an event yet** — an earnings date is not news. The memory complex was disposed on 12-07 and twice on 12-09; ⚠ carry-10 records that its own coverage then had **NAND flat-to-−5% in Q1 2027, the peak INSIDE the two-quarter window.** |
+| **Oracle (ORCL) listed among 12-14 reporters** | **Not an event yet** — "no reported earnings figures, surprise, or guidance change" in the available results. |
+| **Azure storage outage persisting** (12-14) | No disclosed duration, no SLA-credit quantum, no named beneficiary; an outage of days cannot move a reported revenue line by 10%. |
+| **"Trump Accounts" — 100+ Fortune 100 commitments** | **No companies, amounts or aggregate cost identified** — nothing to attach to a ticker. Folded into `-04`. |
+| **Elbit Systems ~$500M Israeli defence contract** | **Foreign issuer (§3)**, and the source cannot place the announcement inside the window. |
+| **Nxera Pharma / AbbVie $100M upfront licence** | Nxera is **Tokyo-listed** (§3). The US-listed leg, AbbVie, is the **payer** — the cash flows the wrong way for a buy thesis, and $100M upfront is immaterial to ABBV's revenue. |
+
+**Outcome:** **REJECTED, all rows.** ⚠ **The pattern across the table is worth naming for the human:
+of fifteen disposed items, nine die on "first-order recipient" or "unnamed counterparty" and four on
+§3 foreign listing. Neither is a close call, and neither needed a paid query** — which is why the
+seven queries this run spent went to the two items that *looked* like decisions (`-01`, `-02`) and
+came back establishing that one was empty and the other had not happened.
+
 ### 2026-12-11 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$94,321.66** at the
