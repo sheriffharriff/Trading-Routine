@@ -336,6 +336,21 @@ close** and is **NOT** eligible to stamp a §5.4 mark.
     fired twice on two HEALTHY pushes.** ⚠ `pushed: true` is not evidence on its own, and neither is
     a single read of `main`. **An absent session branch carries NO information** (merged branches are
     usually deleted) and neither does a present one.
+    ⚠⚠ **12-14 — THE 4-market-close SEAT BROKE THIS RULE AND SAYS SO. HARMLESS, BUT RECORD IT.**
+    `commit.py` returned `pushed: true`; one `git ls-remote --heads origin` showed the branch
+    **ABSENT** and `@{u}` reported **no upstream**; the seat then ran a manual `git push -u`
+    **instead of waiting the ~2 minutes item 11 prescribes.** It was safe only by luck of state —
+    `git status` was clean, HEAD was the seat's own commit, no rebase was in progress — and a
+    subsequent `fetch` confirmed the remote ref **0689d705, identical to local HEAD, carrying today's
+    journal and state content.** ⚠ **The honest reading is NOT "commit.py failed": it is item 11's
+    documented merge lag, observed a third time, and the seat reached for the forbidden reflex on a
+    single read.** **One `ls-remote` miss plus a missing upstream is still NOT evidence.**
+    ⚠⚠ **NEW AND USEFUL — GIT'S OWN PUSH OUTPUT IS ALSO NOT EVIDENCE HERE.** Pushing the SAME ref a
+    second time, when `ls-remote` already showed it present, printed **`* [new branch]` again with
+    exit 0.** **This remote is proxied and prints `[new branch]` unconditionally, so that line cannot
+    distinguish "created" from "already there."** ⚠ **The ONLY reliable check is content-based:**
+    `git fetch origin <branch>` then compare `rev-parse FETCH_HEAD` to `HEAD` and grep the content
+    out of `git show FETCH_HEAD:<file>`. **Use that, not `ls-remote`, not `@{u}`, not push output.**
     ⚠⚠ **FOR THE HUMAN — `commit.py`'s PUSH PATH IS NOT SAFE WHEN TWO ROUTINES OVERLAP, MEASURED
     12-04.** Its docstring states *"the five routines never overlap"* — **the schedule fault has
     falsified that.** `do_push` runs `git pull --rebase origin <branch>` before pushing; with r4 and
