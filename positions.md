@@ -85,6 +85,20 @@ check that the pull returned the right session. A stored baseline is a *label*, 
 
 *(none — no **satellite** positions have been opened yet. Core VOO exists and is deliberately not tracked here, per the top-of-file rules and the fill note further down.)*
 
+**— 2026-12-15 11:30 ET · `3-midday-management` · RECONCILED, AGREES · NOTHING TO MANAGE ·
+deliberately short; byte figures are stamped in `state.md` and the commit message, OUTSIDE this
+file (carry-5). —**
+⚠⚠ **STEPS 2–5 HAD NO OPERAND. ZERO OPEN SATELLITE POSITIONS** — `grep -ci 'status: *open'` → **0**
+vs one Alpaca row, VOO 99.046311231 sh @ 706.74, the §2 core, **§5-exempt, struck from the working
+list per Step 3, not cleared.** Market **OPEN** (`clock` 11:30:53 `is_open: true`, `next_open`
+2026-12-16 = in-session signature), so this is **not** the closed-market branch.
+✅ **THE 12-14 CLOSE SEAT'S INSTRUCTION TO THIS SEAT WAS FOLLOWED AS WRITTEN: the missing
+`(as of …)` date was read as ABSENT, not stale, and NO BACKFILL WAS OWED OR PERFORMED.** `highest_close`
+field lines: **1**, still the template `0.00` at `positions.md:53`. **No `bars` call was spent.**
+§5.1–§5.4 **ABSENT, NOT PASSING** — no entry price, deadline, invalidation string or mark to measure
+from; **no `perplexity` call was spent on §5.1**, which needs a condition to test against.
+**ZERO EXITS, ZERO ORDERS** (Step 4 unreached); nothing in §7 limbo. **91st absent seat.**
+
 **— 2026-12-14 16:06 ET · `4-market-close-journal` · STEP 2 HAD NO OPERAND · HELD FOR THE BELL ·
 deliberately short; byte figures are stamped in `state.md` and the commit message, OUTSIDE this
 file (carry-5). —**
