@@ -18,8 +18,8 @@ queue prose alone — item 8(2) is the fix. Rewriting the queue in place is the 
 actually has, and it is not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-15 08:35 ET 2-market-open-execution — PRE-BELL (is_open false, next_open 09:30 TODAY), fired ~60 min early, §7 SKIP with ZERO orders placed; plan was FRESH and carried zero intents, core established and in band, so a hold to the bell would have placed the same nothing.
-prior_run: 2026-12-15 07:01 ET 1-premarket-research — PRE-MARKET, selftest 5/5, ledger reconciled and agrees, 6 theses written and all 6 rejected on the merits, plan dated 2026-12-15 with ZERO intents.
+last_run: 2026-12-15 11:30 ET 3-midday-management — market OPEN, selftest 5/5, ZERO open satellite positions so Steps 2-5 had no operand; nothing evaluated, nothing exited, no backfill owed, core §5-exempt and in band.
+prior_run: 2026-12-15 08:35 ET 2-market-open-execution — PRE-BELL (is_open false, next_open 09:30 TODAY), fired ~60 min early, §7 SKIP with ZERO orders placed; plan was FRESH and carried zero intents.
 week_of: 2026-12-14
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -27,56 +27,65 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.06
+core_pct: 67.87
 satellite_pct: 0.0
-cash_pct: 31.94
+cash_pct: 32.13
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — PRE-MARKET PRINT `current_price` 645.33** (08:35 ET), not a close. Core
-**$63,917.556027** + cash **$30,000.00** = equity **$93,917.56**, core **68.0573%**. ⚠ **The settled
+⚠ **SLEEVE BASIS — INTRASESSION PRINT `current_price` 639.71** (11:30 ET, `is_open: true`), not a
+close. Core **$63,360.915758** + cash **$30,000.00** = equity **$93,360.92**, core **67.8666%**.
+⚠ Alpaca's own `equity` read **$93,362.90** (`long_market_value` 63,362.90) — a **$1.98** gap against
+the qty×price basis above; both are the same intrasession mark, neither is settled. ⚠ **The settled
 basis to inherit for any §5.4 arithmetic remains the 2026-12-14 OFFICIAL CLOSE 641.40** → core
-$63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not stamp a mark.**
+$63,528.3040, equity $93,528.3040, core 67.9241%. **An intrasession print may not stamp a mark.**
 ⚠ No code reads the three percentage fields.
 
 ---
 
-## Where things stand (2026-12-15 08:35 ET, routine 2 — PRE-BELL, §7 SKIP, ZERO ORDERS)
+## Where things stand (2026-12-15 11:30 ET, routine 3 — MARKET OPEN, NOTHING TO MANAGE)
 
-- ⚠⚠ **MARKET WAS CLOSED AT THIS SEAT AND NOTHING WAS PLACED.** `clock` 08:35:49 — `is_open: false`,
-  `next_open` **2026-12-15T09:30:00-05:00**, `next_close` 16:00, **both dates TODAY** = the
-  **pre-market** signature, **not** a holiday. Step 1's closed-market branch fired: skip logged,
-  committed, exit 0. **12th routine-2 pre-bell skip** (item 1).
-- ⚠ **Fired 08:35 for a 09:35 slot (~60 min early) — 32nd consecutive early firing.** **RECORDED,
-  NOT DIAGNOSED** (`control.md` bars diagnosing a schedule from a timestamp). ⚠⚠ **RE-ESCALATED BY
-  PUSH NOTIFICATION at this seat** — second escalation after 12-11; commit prose alone has not moved
-  it in ~18 sessions. **Space the next one; do not ping daily on an unchanged, zero-cost condition.**
-- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true` (LIVE, paper), `HALT_CLEARED_AT: none` —
-  **none needed, there is no halt.** `control.md` Notes **(none)**, `alerts.md` Open incidents
-  **(none)**. Equity at selftest **$93,917.56**.
-- ✅ **STALENESS GATE PASSED — `plan_date: 2026-12-15` IS TODAY.** The skip was **§7/market-closed,
-  NOT staleness**; no `stale-plan` alert was posted and none was owed. ⚠ **Do not record today as a
-  stale-plan day** — r1 delivered on time and the plan was fresh.
-- **Plan carried ZERO BUY, ZERO SELL, no rebalance (14th consecutive empty intent set).** Steps 4–6
-  had **no operand**; Step 5's `move` re-validation was never reached because there was nothing to
-  re-validate. **0 orders submitted, 0 fills, 0 skipped-on-merit at this seat** (the 6 rejections are
-  r1's, not this run's).
-- ✅ **LEDGER RECONCILED, re-pulled at this seat, AGREES.** `grep -ci 'status: *open' positions.md`
-  → **0** vs one Alpaca row, VOO **99.046311231 sh** @ 706.74, the §2 core, **§5-EXEMPT, struck from
-  the working list, not cleared.** `orders --status open` → `[]`; `--status all` → **1** terminal
-  order, the 2026-09-03 core buy. **Nothing in §7 limbo, nothing unverified.**
-- **Step 3 NO-OP:** `core_established: true` — the bootstrap path never runs again.
-- **Step 7 §2 IN BAND, NO REBALANCE.** Core **68.0573%** · satellite **0.0000%** · cash **31.9427%**;
-  `core_in_band: true`, `rebalance_needed: false`. The **$1,824.74** delta is distance to the 70%
-  **target**, not a breach of the 65–75% band. **65% floor at VOO 562.51** (share count and cash
-  unchanged), ceiling ~908.67.
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS — STEPS 2–5 HAD NO OPERAND AND WERE NOT PERFORMED ON ANYTHING.**
+  Not "all rules passed": **there was nothing to evaluate.** `grep -ci 'status: *open' positions.md`
+  → **0**, against **one** Alpaca row, VOO **99.046311231 sh** @ 706.74 — the §2 core, **§5-EXEMPT,
+  struck from the working list per Step 3, not cleared.** **91st absent seat.**
+- ✅ **MARKET WAS OPEN** — `clock` 11:30:53 `is_open: true`, `next_close` **2026-12-15T16:00**,
+  `next_open` **2026-12-16T09:30** (TOMORROW) = the in-session signature. **Not the closed-market
+  branch.** Fired **11:30 for a 12:30 slot (~60 min early)** — **33rd consecutive early firing**,
+  **RECORDED, NOT DIAGNOSED** (`control.md` bars diagnosing a schedule from a timestamp). ⚠ **r3 is
+  one of the two routines the fault costs nothing** — it is still inside the session either way.
+- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true` (LIVE, paper), equity at selftest **$93,355.30**,
+  `trading_blocked: false`. `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — **none needed,
+  there is no halt.** `alerts.md` Open incidents **(none)**.
+- **NO HIGH-WATER BACKFILL WAS OWED OR PERFORMED (Step 2).** `highest_close` is **entirely unstamped
+  across this account's history** because no position has ever existed to carry one. ⚠ **Absence is
+  not staleness — do not infer a backfill from a missing `(as of …)` date on a position that does not
+  exist.** **No `bars` call was spent.**
+- **NO §5.1 NEWS CALL WAS SPENT.** §5.1 needs an invalidation condition to test against and none
+  exists. **0 `perplexity` calls at this seat.** §5.2/5.3/5.4 likewise had no entry price, deadline
+  or mark to measure from. ⚠ **All four rules remain UNEXECUTED CODE; the first satellite position
+  will be their first live test.**
+- **ZERO EXITS, ZERO ORDERS (Step 4 unreached).** This routine is **forbidden to open a position**
+  and had nothing to close. `orders --status open` → not re-pulled; the account's whole history is
+  **one terminal order**, the 2026-09-03 core buy, and **no order can have appeared overnight in a
+  system that placed none** — stated as an inference, not an observation. **Nothing in §7 limbo.**
+- **§2 band: IN BAND, NO REBALANCE** (and r3 may not rebalance regardless). Core **67.8666%** ·
+  satellite **0.0000%** · cash **32.1334%** · `core_in_band: true`. **65% floor at VOO 562.5074,
+  75% ceiling at 908.6658** — **re-solved at this seat** from the raw share count and the fixed
+  $30,000 cash, **invariant while both are unchanged.** From 639.71 that is **−12.0686%** and
+  **+42.0470%**. The **$1,991.73** delta is distance to the 70% **target, NOT a breach** — §2
+  rebalances on leaving the band, not on missing it.
 - Breaker **INACTIVE**, `consecutive_closed_losses` **0 of 3** — **structurally 0: nothing has ever
-  closed here.** Week **0 of 3**, `week_of` **2026-12-14**; no rollover owed or performed at this
-  seat. `open_thesis_ids: none`. Satellite **$30,000 idle for a 129th day**.
-- ⚠ **NOT RECORDED, BECAUSE THE SEAT NEVER REACHED THE SESSION:** VOO's official close against
-  **644.66** (the −10% line from the 716.29 high of 2026-10-06), which `plan_today.md` flagged for
-  the open run. **Routine 4 must take it** — a close at/above 644.66 ends the core −10% condition in
-  item 17, below it extends it. **Core is §5-exempt either way; this is an observation, not an act.**
+  closed here.** Week **0 of 3**, `week_of` **2026-12-14**, no rollover owed. `open_thesis_ids:
+  none`. Satellite **$30,000 idle for a 130th day**.
+- ⚠ **CORE IS DOWN −9.4844%** from the 706.74 entry on the 639.71 intrasession mark (unrealized
+  **−$6,639.07**), `change_today` **−0.204%**. ⚠⚠ **CORE IS §5-EXEMPT AND −9.4844% IS NOT A §5.3
+  EVENT** — §2 says core is not sold on news and is held permanently. **DO NOT SELL CORE.** This is
+  recorded as context, not as a signal.
+- ⚠ **THE 644.66 LINE (item 17) IS STILL ROUTINE 4's TO TAKE, NOT THIS SEAT'S.** 639.71 at 11:30 sits
+  **−0.7678% BELOW** it, but that is an **intrasession print and settles nothing** — only an official
+  close decides whether the core −10%-from-the-716.29-high condition extends or ends. **Passed to r4
+  unresolved for a second day.**
 
 ## Carry forward
 
@@ -85,7 +94,7 @@ $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not s
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:30–11:41 (the r3 offset is NOT
    fixed: 12-14 fired 11:30, ~60 min, vs 11:41 previously — corrected at the 12-14 midday seat)**,
    r4 16:15→**15:15 with the market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**.
-   **32nd consecutive early firing (12-15 r2: 08:35 for a 09:35 slot); 12th
+   **33rd consecutive early firing (12-15 r3: 11:30 for a 12:30 slot, ~60 min — the SAME offset as 12-14, so the r3 variance noted below has not recurred); 12th
    routine-2 PRE-BELL SKIP, ENUMERATED: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09,
    12-10, 12-11, 12-14, 12-15 — twelve.**
    ⚠⚠ **AND IT IS A SEQUENCING FAULT, NOW ON ITS 2nd CONSECUTIVE FRIDAY: r5 ran inside r4's hold on
@@ -499,15 +508,17 @@ $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not s
     "−10.5% from the high" out of context — or reads the §5 table without reading the exemption —
     reaches for the sell button on the one position the strategy forbids selling. **Expect this
     figure to recur daily while VOO CLOSES below 644.66** (the −10% line from 716.29).
-    ⚠⚠ **12-15's PRE-MARKET print 644.83 sits ABOVE that line — if VOO closes there, the −10%
-    condition lapses. A pre-market print is NOT a close: do not pre-empt it, and do not read either
-    the condition or its lapse as calling for an action. Core is exempt in both states.**
+    ⚠⚠ **12-15 HAS NOW PRINTED ON BOTH SIDES OF THAT LINE INTRADAY: the 08:35 PRE-MARKET print
+    644.83 sat ABOVE it, the 11:30 INTRASESSION print 639.71 sits −0.7678% BELOW it. Neither is a
+    close and neither settles the condition — which is exactly why the line is routine 4's to take.
+    Do not pre-empt it, and do not read either the condition or its lapse as calling for an action.
+    Core is exempt in every one of these states.**
     ⚠ **And it is NOT a `highest_close` stamp.** 716.29 was computed here for a §5-exempt position
     that `positions.md` deliberately does not track; **no mark was written and none is owed.**
 18. ⚠⚠ **FOR THE HUMAN — THE BOOK IS AHEAD OF ITS BENCHMARK AND NONE OF IT IS THE STRATEGY.**
     VOO is **−9.5192%** from its 2026-09-03 close of 708.88 (**re-derived at the 12-15 seat from a
     fresh `--adjustment all` pull, not read off this label** — carry-6's rule); the account is
-    **−6.1320%** on the 12-15 pre-market equity $93,868.03. **The whole +3.3872pp excess is ~32% of
+    **−6.6391%** on the 12-15 11:30 intrasession equity $93,360.92 (the pre-market read was −6.1320% on $93,868.03; **both are unsettled marks**). **The whole excess (+3.3872pp pre-market, **+3.1185pp** on the 11:30 marks against VOO's −9.7576% from 708.88)  is ~32% of
     the book sitting in cash through a falling market.** §1's objective is being met **by the
     residual, while the satellite sleeve the strategy is actually about has never opened a
     position** — **129 idle days, 378 theses, 0 accepted.**
