@@ -18,8 +18,8 @@ queue prose alone — item 8(2) is the fix. Rewriting the queue in place is the 
 actually has, and it is not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-15 07:01 ET 1-premarket-research — PRE-MARKET (both clock dates today, NOT a holiday), selftest 5/5, ledger reconciled and agrees, 6 theses written and all 6 rejected on the merits, plan dated 2026-12-15 with ZERO intents.
-prior_run: 2026-12-14 16:06 ET 4-market-close-journal — fired 15:15 with the market OPEN, HELD for the post-bell signature, recorded official close VOO 641.40; ZERO satellite positions so Step 2 had no operand.
+last_run: 2026-12-15 08:35 ET 2-market-open-execution — PRE-BELL (is_open false, next_open 09:30 TODAY), fired ~60 min early, §7 SKIP with ZERO orders placed; plan was FRESH and carried zero intents, core established and in band, so a hold to the bell would have placed the same nothing.
+prior_run: 2026-12-15 07:01 ET 1-premarket-research — PRE-MARKET, selftest 5/5, ledger reconciled and agrees, 6 theses written and all 6 rejected on the merits, plan dated 2026-12-15 with ZERO intents.
 week_of: 2026-12-14
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -27,52 +27,56 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.04
+core_pct: 68.06
 satellite_pct: 0.0
-cash_pct: 31.96
+cash_pct: 31.94
 open_thesis_ids: none
 ```
 
-⚠ **SLEEVE BASIS — PRE-MARKET PRINT `current_price` 644.83**, not a close. Core **$63,868.032871**
-+ cash **$30,000.00** = equity **$93,868.032871**, core **68.0404%**. ⚠ **The settled basis to
-inherit for any §5.4 arithmetic remains the 2026-12-14 OFFICIAL CLOSE 641.40** → core
+⚠ **SLEEVE BASIS — PRE-MARKET PRINT `current_price` 645.33** (08:35 ET), not a close. Core
+**$63,917.556027** + cash **$30,000.00** = equity **$93,917.56**, core **68.0573%**. ⚠ **The settled
+basis to inherit for any §5.4 arithmetic remains the 2026-12-14 OFFICIAL CLOSE 641.40** → core
 $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not stamp a mark.**
 ⚠ No code reads the three percentage fields.
 
 ---
 
-## Where things stand (2026-12-15 07:01 ET, routine 1 — PRE-MARKET)
+## Where things stand (2026-12-15 08:35 ET, routine 2 — PRE-BELL, §7 SKIP, ZERO ORDERS)
 
-- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true`, `HALT_CLEARED_AT: none` — **and none is
-  needed, there is no halt.** `control.md` Notes **(none)**, `alerts.md` Open incidents **(none)**.
-- ⚠ **Fired 07:01 for an 08:00 slot (~59 min early) — 31st consecutive early firing.** **RECORDED,
-  NOT DIAGNOSED** (`control.md` bars diagnosing a schedule from timestamps). Benign for routine 1,
-  which places no orders; **not benign for routine 2** — items 1 and 13.
-- ✅ **MARKET IS OPEN TODAY. NOT A HOLIDAY.** `clock` 07:01:27 — `is_open: false` with **both**
-  dates on **2026-12-15** = the **pre-market** signature; `next_close` 16:00 = a full session.
+- ⚠⚠ **MARKET WAS CLOSED AT THIS SEAT AND NOTHING WAS PLACED.** `clock` 08:35:49 — `is_open: false`,
+  `next_open` **2026-12-15T09:30:00-05:00**, `next_close` 16:00, **both dates TODAY** = the
+  **pre-market** signature, **not** a holiday. Step 1's closed-market branch fired: skip logged,
+  committed, exit 0. **12th routine-2 pre-bell skip** (item 1).
+- ⚠ **Fired 08:35 for a 09:35 slot (~60 min early) — 32nd consecutive early firing.** **RECORDED,
+  NOT DIAGNOSED** (`control.md` bars diagnosing a schedule from a timestamp). ⚠⚠ **RE-ESCALATED BY
+  PUSH NOTIFICATION at this seat** — second escalation after 12-11; commit prose alone has not moved
+  it in ~18 sessions. **Space the next one; do not ping daily on an unchanged, zero-cost condition.**
+- ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true` (LIVE, paper), `HALT_CLEARED_AT: none` —
+  **none needed, there is no halt.** `control.md` Notes **(none)**, `alerts.md` Open incidents
+  **(none)**. Equity at selftest **$93,917.56**.
+- ✅ **STALENESS GATE PASSED — `plan_date: 2026-12-15` IS TODAY.** The skip was **§7/market-closed,
+  NOT staleness**; no `stale-plan` alert was posted and none was owed. ⚠ **Do not record today as a
+  stale-plan day** — r1 delivered on time and the plan was fresh.
+- **Plan carried ZERO BUY, ZERO SELL, no rebalance (14th consecutive empty intent set).** Steps 4–6
+  had **no operand**; Step 5's `move` re-validation was never reached because there was nothing to
+  re-validate. **0 orders submitted, 0 fills, 0 skipped-on-merit at this seat** (the 6 rejections are
+  r1's, not this run's).
 - ✅ **LEDGER RECONCILED, re-pulled at this seat, AGREES.** `grep -ci 'status: *open' positions.md`
-  → **0** vs one Alpaca row, VOO **99.046311231 sh** @ 706.74, the §2 core, **§5-EXEMPT, struck
-  from the working list, not cleared.** `orders --status open` → `[]`; `--status all` → **1**
-  terminal order, the 2026-09-03 core buy. **Nothing in §7 limbo.**
-- ⚠ **STEP 4 HAD NO OPERAND. §5.1–§5.4 are ABSENT, not passing.** `highest_close` field lines:
-  **1**, still the template `0.00`. **No `(as of …)` date exists to advance, so no backfill is
-  owed. Absence is not staleness.** Per item 12, **no "nothing to reconcile" note was appended to
-  `positions.md` — 0 B written there, deliberately, tenth consecutive seat.**
-- **§2 IN BAND, NO REBALANCE QUEUED.** Core **68.0404%** · satellite **0.0000%** · cash
-  **31.9596%**. Floor margin `core − (13/7)·cash` = **$8,153.747157** = `(core − 0.65·eq)/0.35`,
-  identical to the cent (item 16); **65% floor at VOO 562.51, −12.30% from 641.40**; ceiling
-  ~908.67, +41.67%. The $1,839.59 delta is distance to the 70% **target**, not a breach.
-- **0 trades, 0 fills, 0 closed. 6 theses, 0 accepted, 6 rejected** (`T-2026-12-15-01`…`-06`).
-  Breaker **INACTIVE**, 0 of 3 — **structurally 0: nothing has ever closed here.** Week **0/3**;
-  `week_anchor(today)` → **2026-12-14** matches inherited `week_of` **legitimately** (today is
-  Tuesday, inside that ISO week), **so no rollover was owed and nothing was suppressed** — the
-  test that tells this apart from item 2's forward-dating bug is in `plan_today.md` Status.
-- **The window: 6 queries. One event with real §4 shape and no Company B** — Cloudflare's $8.6B /
-  7-year agreement ($7.9B CPU contract, ~$2.3B company-estimated capex, ≈half in fiscal Q4 2026):
-  **two drills returned explicit nulls on any named supplier.** ⚠ **The $7.9B is Cloudflare's
-  REVENUE, not procurement — sizing a vendor off it overstates by 3.4×.** Both
-  name-a-beneficiary sweeps returned explicit nulls (item 10). **Oracle's $26B backlog cut under
-  the Commerce IFR and Stellantis idling nine plants both have NO long side.**
+  → **0** vs one Alpaca row, VOO **99.046311231 sh** @ 706.74, the §2 core, **§5-EXEMPT, struck from
+  the working list, not cleared.** `orders --status open` → `[]`; `--status all` → **1** terminal
+  order, the 2026-09-03 core buy. **Nothing in §7 limbo, nothing unverified.**
+- **Step 3 NO-OP:** `core_established: true` — the bootstrap path never runs again.
+- **Step 7 §2 IN BAND, NO REBALANCE.** Core **68.0573%** · satellite **0.0000%** · cash **31.9427%**;
+  `core_in_band: true`, `rebalance_needed: false`. The **$1,824.74** delta is distance to the 70%
+  **target**, not a breach of the 65–75% band. **65% floor at VOO 562.51** (share count and cash
+  unchanged), ceiling ~908.67.
+- Breaker **INACTIVE**, `consecutive_closed_losses` **0 of 3** — **structurally 0: nothing has ever
+  closed here.** Week **0 of 3**, `week_of` **2026-12-14**; no rollover owed or performed at this
+  seat. `open_thesis_ids: none`. Satellite **$30,000 idle for a 129th day**.
+- ⚠ **NOT RECORDED, BECAUSE THE SEAT NEVER REACHED THE SESSION:** VOO's official close against
+  **644.66** (the −10% line from the 716.29 high of 2026-10-06), which `plan_today.md` flagged for
+  the open run. **Routine 4 must take it** — a close at/above 644.66 ends the core −10% condition in
+  item 17, below it extends it. **Core is §5-exempt either way; this is an observation, not an act.**
 
 ## Carry forward
 
@@ -81,9 +85,9 @@ $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not s
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:30–11:41 (the r3 offset is NOT
    fixed: 12-14 fired 11:30, ~60 min, vs 11:41 previously — corrected at the 12-14 midday seat)**,
    r4 16:15→**15:15 with the market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**.
-   **31st consecutive early firing (12-15 r1: 07:01 for an 08:00 slot); 11th
+   **32nd consecutive early firing (12-15 r2: 08:35 for a 09:35 slot); 12th
    routine-2 PRE-BELL SKIP, ENUMERATED: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09,
-   12-10, 12-11, 12-14 — eleven** (today's r2 has not yet run).
+   12-10, 12-11, 12-14, 12-15 — twelve.**
    ⚠⚠ **AND IT IS A SEQUENCING FAULT, NOW ON ITS 2nd CONSECUTIVE FRIDAY: r5 ran inside r4's hold on
    12-04 and again on 12-11, with `journal.md` carrying NO entry for the week's last day either time,
    so Step 5 read the week one day short. Measured both times, not inferred.**
@@ -96,12 +100,10 @@ $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not s
    `journal.md` from the same parent commit — a data-integrity risk the schedule created, not the
    agents. **Fix: anchor the schedule to `America/New_York`, not a fixed UTC instant.**
    ⚠ Per `control.md` **no schedule cause may be diagnosed from a timestamp**; the evidence is the
-   pattern across five routines over ~25 sessions. ⚠ **No ClickUp alert key covers this**, which is
-   why `alerts.md` reads (none) while it has gone unactioned ~17 sessions. **A fifth key, or a
-   schedule-sanity check in `selftest.py`, would make it loud.** ⚠⚠ **ESCALATED BY PUSH
-   NOTIFICATION on 12-11** — commit prose had not reached a human in 17 sessions; a seat that
-   cannot fix the scheduler can still change the channel. ⚠⚠ **This is the fault that makes item 13
-   load-bearing.**
+   pattern across five routines over ~29 sessions. ⚠ **No ClickUp alert key covers this** — hence
+   `alerts.md` (none) while it has gone unactioned ~18 sessions. **A fifth key, or a schedule-sanity
+   check in `selftest.py`, would make it loud.** ⚠⚠ **ESCALATED BY PUSH NOTIFICATION 12-11 and again
+   12-15 (2nd).** ⚠⚠ **This is the fault that makes item 13 load-bearing.**
 2. ✅⚠⚠ **THE 12-11 DEVIATION PAID OFF ON 2026-12-14 — MEASURED, NOT PREDICTED — AND THE PROMPT FIX
    IS STILL OWED.**
    ⚠ **12-15 NOTE, SO A LATER SEAT DOES NOT MISREAD A MATCHING LABEL AS THE BUG:** `week_anchor()`
@@ -408,7 +410,7 @@ $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not s
     both `clock` dates today, a fresh plan), the enumerated routine-2 runs split:
     - **POLLED TO THE BELL and executed inside the session: 11-25 (09:35), 11-27 (09:36).**
     - **EXITED on the pre-market `false`: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09,
-      12-10, 12-11, 12-14 — eleven.** ⚠ **Split is 2-to-11 over THIRTEEN enumerated runs; the
+      12-10, 12-11, 12-14, 12-15 — twelve.** ⚠ **Split is 2-to-12 over FOURTEEN enumerated runs; the
       enumeration is the authority, never an inherited total (item 14).**
     Both readings are defensible from the text, which is the problem: the routine says *"If the
     market is closed, log the skip … and exit successfully"* and §7 says *"never trade when the
@@ -421,11 +423,12 @@ $63,528.3040, equity $93,528.3040, core 67.9241%. **A pre-market print may not s
     two branches are observationally identical, and the coin flip is only ever paid for by a plan that
     carries a BUY.** ⚠ **Do not read the eleven-skip majority as a settled convention: it is eleven
     runs that were never asked the question.**
-    ⚠⚠ **2026-12-14 ADDS A RUN AND NO INFORMATION, AND IT IS WORTH SAYING WHY IT IS NOT EVEN WEAK
-    EVIDENCE FOR THE SKIP: the plan was FRESH (the staleness gate passed for once), yet it carried
-    zero BUY, zero SELL and no rebalance, and core was already established and in band — so holding
-    54 minutes to the bell would have placed exactly the same nothing. This seat did not choose the
-    skip over the hold; there was no choice on the table. THE BRANCH IS STILL UNTESTED.**
+    ⚠⚠ **12-14 AND 12-15 EACH ADD A RUN AND NO INFORMATION, AND IT IS WORTH SAYING WHY NEITHER IS
+    EVEN WEAK EVIDENCE FOR THE SKIP: both plans were FRESH (the staleness gate passed), yet each
+    carried zero BUY, zero SELL and no rebalance, with core already established and in band — so
+    holding ~55 minutes to the bell would have placed exactly the same nothing. Neither seat chose
+    the skip over the hold; there was no choice on the table. THE BRANCH IS STILL UNTESTED, and the
+    enumeration now reads 2-to-12 WITHOUT a single run having been asked the question.**
     **Fix: one explicit branch in the routine 2 prompt — hold to the bell when `is_open: false` AND
     both `clock` dates are today AND `next_open` is within N minutes, else skip.**
     ⚠ **Withdrawn and recorded as withdrawn: "routine 2 is structurally incapable of buying" was
