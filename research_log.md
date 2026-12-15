@@ -51,6 +51,363 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-15 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$93,845.25** at the
+selftest's read). `clock` **07:01:27** — `is_open: false`, `next_open` **2026-12-15T09:30:00-05:00**,
+`next_close` **2026-12-15T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session. Read the DATES, not
+the boolean: FALSE has three meanings (holiday, pre-market, post-bell), TRUE has one.
+⚠ Run fired **07:01 for an 08:00 slot (~59 min early)** — the standing offset, **31st consecutive
+early firing, benign for this routine**, which places no orders. Per `control.md` no schedule cause
+is diagnosed from this timestamp; recorded as an observation. See state carry-1 and **13**.
+
+**WEEK ROLLOVER: NO RESET OWED, AND IT MATCHES LEGITIMATELY.** `week_anchor()` imported from
+`common.py` → **2026-12-14**; inherited `week_of` → **2026-12-14**. They match because yesterday's
+routine-1 seat performed the reset. Counter **0 of 3**. ⚠ **This is the benign form of the match**
+— carry-2's bug produces a match by forward-dating the label, and the distinguishing test is
+whether `week_anchor(today)` equals the stored label *and* today is inside that ISO week. It is:
+today is Tuesday 2026-12-15, Monday of this ISO week is 2026-12-14. **Nothing suppressed.**
+
+**NEW POSITIONS PERMITTED THROUGHOUT.** Breaker **INACTIVE 0/3** · `halt_triggered_at: none` · cap
+**0 of 3** · satellite **0.00% deployed, $30,000.00 cash** · `TRADING_ENABLED: true` ·
+`HALT_CLEARED_AT: none` (none needed, there is no halt) · `control.md` Notes **(none)** ·
+`alerts.md` Open incidents **(none)**, nothing SYSTEMIC. **Every structural gate was open; the six
+rejections below are on the merits, which is the only condition under which a no-trade day carries
+information.**
+
+**LEDGER RECONCILED, re-pulled at this seat, AGREES.** `grep -ci 'status: *open'` on `positions.md`
+→ **0**. `alpaca.py positions` → **exactly one row**, VOO **99.046311231 sh** @ 706.74 avg entry —
+the §2 **core**, **§5-EXEMPT** and untracked there by design. `orders --status open` → **`[]`**;
+`orders --status all` → **one order in the account's entire history**, the 2026-09-03 core buy,
+`status: filled`, terminal. **Nothing in §7 limbo.** `highest_close:` **field** lines: **1**
+(`positions.md:53`, the template's `0.00`) — nothing stamped, nothing to stamp, **no backfill owed**
+(carry-6). §5.1–§5.4 remain **ABSENT, NOT PASSING** — no operand.
+
+**THE WINDOW: SIX QUERIES, AND THE TWO SWEEPS THAT REQUIRE A SOURCE TO NAME A BENEFICIARY BOTH
+RETURNED EXPLICIT NULLS.** The second-order sweep — worded to require a source to *name* the second
+company, *"say so explicitly rather than constructing one"* — answered **"No qualifying cases can be
+established from the available sources"**, and named the Cloudflare agreement as the only clearly
+relevant US announcement, killing it itself because the counterparty is undisclosed. The
+capacity/guidance sweep found **one** item (Stellantis) and stated **"No source in the available
+reporting names a different publicly traded U.S. company whose input costs would fall or revenue
+would rise as a direct result."** Per carry-10 both read as **"the window held no §4 structure"**,
+NOT as "the sweeps need loosening."
+
+⚠⚠ **ASK-DON'T-CONFIRM, TWELFTH CONSECUTIVE SESSION — AND TODAY IT PAID IN THE *OTHER* DIRECTION,
+WHICH CARRY-10 EXPLICITLY WARNS IS THE EASIER MISTAKE TO MISS.** The Cloudflare vendor drill
+(`-01`) was written to find the CPU supplier and returned an explicit null **twice** — but it also
+**corrected a fact this run's own first sweep had got wrong.** The broad sweep characterised the
+**~$2.3B** figure as *"a separate report estimates a $2.3 billion buildout; that is an estimate, not
+a company-reported contract value."* The drill establishes it is **Cloudflare's OWN stated
+incremental-capex estimate**, with a disclosed phasing (≈half in fiscal Q4 2026, ≈40% in H1 fiscal
+2027, remainder in fiscal Q3 2027). ⚠ **A seat that had taken the first sweep's provenance at face
+value would have rejected the dollar path for the wrong reason** — carry-10's mirror case, the lazy
+*rejection*. **The kill stands on the unnamed vendor, not on the provenance of the capex figure.**
+
+⚠⚠ **AND THE DOLLAR PATH POINTS AT THE WRONG OBJECT, WHICH IS WORTH SAYING PLAINLY: the $7.9B is
+what the AI customer PAYS Cloudflare over seven years — it is Cloudflare's REVENUE line, not its
+procurement spend.** The only number a supplier could ever book against is the **$2.3B** capex.
+**A seat that sized a CPU vendor's upside off $7.9B would be off by 3.4×, in the flattering
+direction.** Computed before being typed.
+
+**§4 PRICED-IN, BOTH ENDPOINTS PRINTED (carry-9 / carry-15):**
+- **Benchmark leg — VOO 5 sessions: `from_close` 662.82 → `to_close` 641.40, −3.23%,
+  `priced_in: false`.** ⚠ Third reading in three sessions: 12-11 **−4.80% / `true`**, 12-14
+  **−3.11% / `false`**, today **−3.23% / `false`**. **Carry-9(a) stands** — with the index at
+  −3.23%, a candidate down **7.23%** still "passes" the relative leg, so that leg is **loose, not
+  tight**, and its verdict has now flipped once on a rolled window with no new information.
+- **RKLB 5 sessions: `from_close` 54.50 → `to_close` 56.89, +4.39%, `priced_in: true`**, i.e.
+  **+7.62pp vs the index.** ⚠ **FAILS BOTH COLUMNS, and this is the filter working as §4 intends**
+  — the move went **WITH** the thesis, so "you are late" is the correct reading, unlike the
+  carry-9(b) cases.
+- **NET 5 sessions: `from_close` 362.13 → `to_close` 311.55, −13.97%, `priced_in: true`.**
+  ⚠⚠ **CARRY-9(b), A NEW INSTANCE: a stock that got 14% CHEAPER reads `true`.** Ranked against the
+  full series before being written — **3rd by magnitude of ten** (CRWV −19.56%, GEV −17.81%, then
+  this), **not** a record. Prior: NVDA −7.78%, TSLA −10.98%, MU −9.11%, LULU −7.53%, ALB −4.09%,
+  ALAB −7.29%, CAT −11.07%, CRWV −19.56%, GEV −17.81%.
+- **ORCL 5 sessions: `from_close` 94.805 → `to_close` 98.56, +3.96%, `priced_in: false`** — passes
+  the absolute column by **0.04pp** — while the relative column is **+7.19pp over the index**.
+  ⚠⚠ **CARRY-9(e), THE THIRD INSTANCE AND THE LARGEST RELATIVE GAP OF THE THREE** (12-07 RTX
+  +3.95%/+4.06pp; 12-09 HPQ +2.05%/+4.10pp; today +3.96%/**+7.19pp**). **Ranked before being
+  written.** The two columns disagree in the direction of **rejecting**, and §4 as written is the
+  test: ORCL **passes**. It dies on being the first-order name, not on this.
+- ⚠ **Carry-9(g) applies to `-03` and is recorded: the Commerce interim final rule was published
+  and effective 2026-11-19, ~18 sessions back. A five-session window cannot see a catalyst that
+  old**, which is exactly the EXPD-shaped blindness measured on 12-10.
+
+**Six candidates reached a thesis test. ZERO accepted, six rejected: `-01` … `-06`.**
+
+---
+
+### T-2026-12-15-01 — the CPU / server / data-center supply tier ← Cloudflare's $8.6B seven-year AI compute agreement, including a $7.9B CPU-infrastructure contract — REJECTED
+**Company A / the news:** **Cloudflare (NET)** announced **2026-12-14** a **seven-year agreement
+worth more than $8.6 billion** with an **unnamed "leading U.S.-based AI company"**, comprising a
+**$7.9 billion CPU-compute infrastructure contract** plus **more than $750 million** of additional
+cloud services. **~45% of the CPU capacity is due by the end of fiscal Q2 2027**, full deployment by
+fiscal year-end 2027. Cloudflare estimates **~$2.3 billion of incremental capital expenditure**,
+≈half in fiscal Q4 2026, ≈40% in H1 fiscal 2027, remainder in fiscal Q3 2027 (Cloudflare press
+release and 12-14 investor presentation; Reuters; Bloomberg; MarketWatch; 8-K per StockTitan).
+**Company B / the candidate:** the US-listed **CPU, server and data-center-equipment tier** that
+would supply the $2.3B buildout. **No specific ticker ever got as far as being named.**
+
+**1. Mechanism (one sentence):** ⚠⚠ **CANNOT BE WRITTEN — THE SUBJECT OF THE SENTENCE DOES NOT
+EXIST.** §4's template requires "[Event] causes **[Company B]**'s [specific revenue line] to
+improve"; **there is no Company B to put in the slot.** Asked **twice**, two different ways, the
+sources returned an explicit null both times: *"No publicly traded U.S. supplier of CPUs, servers,
+networking, or data-center equipment is explicitly named in the cited coverage"*, and *"no vendor is
+connected to the December 2026 contract in these sources"* — the second drill adding that the
+available results **do not even establish which CPU vendors Cloudflare uses in its Gen 11/Gen 12
+servers**, so no fleet-level attribution is verifiable either. ⚠ **Cloudflare states it designs and
+operates its own servers** and refers only generically to "supply agreements for compute, memory and
+network components." **Carry-10 rule (v): unnamed counterparty.** ⚠⚠ **This seat had a vendor in
+mind before it asked — which is precisely the 12-04 failure mode carry-10 records — and the
+discipline that held is that the query was worded to let the source say "none," and it did.**
+
+**2. Dollar path:** ⚠⚠ **INDEPENDENTLY FATAL, AND THE SIZEABLE NUMBER IS THE WRONG OBJECT.** The
+$7.9B is **revenue flowing INTO Cloudflare**, not procurement flowing out; the only figure a
+supplier could book against is the **$2.3B** incremental capex, and even that is **Cloudflare's own
+estimate, not a reported spend**. With no vendor named, there is no denominator — **§4's 10%-of-
+revenue floor cannot be tested, let alone cleared.** ⚠ **Sizing a vendor off $7.9B would overstate
+the opportunity by 3.4×, in the flattering direction.**
+
+**3. Timing window:** **The one part that passes, and it passes well.** ≈half the capex lands in
+fiscal Q4 2026 and ≈40% in H1 fiscal 2027 — **inside** §4's two-quarter horizon, with a
+company-disclosed phasing, which is rarer than it sounds. ⚠ **Part 3 passing is not evidence for
+parts 1 and 2**; recorded because a well-specified timing window is the thing most likely to make a
+later seat re-open a dead name.
+
+**4. Invalidation:** **Unwritable in substance.** A form exists — *"the vendor's Q1 2027 10-Q shows
+data-center segment revenue flat or declining"* — but with no vendor identified there is no filing
+to read and no baseline to measure against.
+
+**Hard filters (applied before the thesis; the mechanism died first):**
+- **Priced-in (§4), endpoints printed:** no candidate to test. **For the record on the first-order
+  name: NET `from_close` 362.13 → `to_close` 311.55, −13.97%, `priced_in: true`** — ⚠⚠ a
+  **carry-9(b)** instance, a stock **14% cheaper** returning "LATE", **3rd by magnitude of ten,
+  ranked before being written**. ⚠ NET is in any case the **headline name §4 excludes**, and the
+  −13.97% is dominated by the five-session drawdown, not the one-day +4.8% deal reaction.
+- **Correlation (§4):** **no operand** — zero open satellite positions, no `driver` to collide
+  with. **pass**
+- **Universe (§3):** **not reached** — no ticker was ever named, so there is nothing to check a
+  market cap against. ⚠ Recorded as *not reached*, **not** as *passed*.
+
+**Outcome:** **REJECTED on part 1 (no Company B exists) and, independently, on part 2 (nothing to
+size, and the large number is Cloudflare's revenue, not a supplier's).** ⚠ **This was the one event
+in the window with genuine §4 shape — a disclosed dollar amount, a disclosed phasing, and a real
+signed agreement filed on an 8-K — and the attempt was worth making.** Two drills established that
+the shape was empty. **A third query would have been spent to confirm, not to ask.**
+
+---
+
+### T-2026-12-15-02 — RKLB (Rocket Lab) ← Viasat's selection of Rocket Lab to build 160 satellite buses for the Equatys constellation — REJECTED
+**Company A / the news:** **Viasat (VSAT)** announced **2026-12-14** that it had selected **Rocket
+Lab** to provide **160 satellite buses** for **Equatys'** initial direct-to-device constellation.
+Viasat's own prime technology contract for the constellation and ground infrastructure is valued
+**up to $2.6 billion**. ⚠ **Rocket Lab's own scope carries NO company-disclosed value and NO
+delivery schedule**; a third-party article reports **$591 million**, which Viasat's announcement does
+not state (Viasat IR release; GlobeNewswire via Canadian Press; Reuters).
+**Company B / the candidate:** **Rocket Lab (RKLB)**, Space Systems segment.
+
+**1. Mechanism (one sentence):** ⚠⚠ **§4's STRUCTURE IS ABSENT, NOT FAILED — RKLB IS THE FIRST-ORDER
+RECIPIENT AND IS NAMED IN THE HEADLINE OF ITS OWN AWARD.** §4 is explicit: *"you are not chasing the
+headline name."* The only genuine Company B here would be **Rocket Lab's own component sub-tier** for
+160 buses — and **no source names one.** Same disposal as `T-2026-12-04-02` (AVAV) and the 12-14
+BMRN row.
+
+**2. Dollar path:** **Not sizeable from company disclosure.** The RKLB scope has **no disclosed
+value**; the only figure available is a **third-party $591M** the parties did not confirm, and
+**no delivery schedule exists** to spread it over. ⚠ **The segment share is also unconfirmed:** a
+third-party article puts Space Systems at **$214.8M of $268M** of a quarterly revenue figure
+(~80% by calculation), **but the sources do not establish the reporting period and supply no
+company filing**, so it is not a company-reported share. ⚠⚠ **Note the shape of this failure: the
+segment share, if true, is comfortably ABOVE §4's 10% floor — the part that fails is PROVENANCE, not
+magnitude.** That is a different kill from "the segment is too small," and conflating the two is how
+a floor gets quietly lowered.
+
+**3. Timing window:** **Not establishable.** With no delivery schedule disclosed, there is no date
+on which 160 buses convert to recognised revenue. A 160-unit bus programme is on its face a
+multi-year build — **presumptively beyond §4's two-quarter horizon** — but that is this seat's
+inference and is recorded as such, not as a sourced fact.
+
+**4. Invalidation:** Writable in form (*"RKLB's Q1 2027 10-Q shows Space Systems revenue flat or
+declining"*), **unenforceable in substance** — with no contract value and no schedule, no quarter can
+be named in which the award was supposed to show up.
+
+**Hard filters (applied before the thesis):**
+- **Priced-in (§4), endpoints printed:** RKLB `from_close` **54.50** → `to_close` **56.89**,
+  **+4.39%**, `priced_in: true` → **FAIL**, and **+7.62pp vs VOO's −3.23%** → **FAIL relatively
+  too.** ⚠ **Both columns agree, and the move went WITH the thesis** — this is the priced-in filter
+  doing exactly the job §4 wrote it for, which is worth recording in a log otherwise full of its
+  defects.
+- **Correlation (§4):** **no operand** — zero open satellite positions. **pass**
+- **Universe (§3):** US-listed common stock (Nasdaq), market cap **$35.3B** (**source: Reuters
+  company profile, as of 2026-12-14**) → **pass**, comfortably clear of the $10B floor.
+  ⚠ Recorded with its source per Step 5c, even though the name dies earlier.
+
+**Outcome:** **REJECTED on part 1 (first-order recipient — §4's structure is absent) and
+independently on the §4 priced-in filter, which FAILS on both columns.** ⚠ **Of the six candidates
+this is the only one that both cleared §3 and had a real, named, US-listed object** — and it is
+also the only one the priced-in filter killed on a move in the thesis's own direction.
+
+---
+
+### T-2026-12-15-03 — the displaced-compute tier ← Oracle's $26B backlog reduction under the Commerce interim final rule on remote access to advanced computing — REJECTED
+**Company A / the news:** **Oracle (ORCL)** reported fiscal Q2 2027 on **2026-12-15**: revenue
+**$22.1B (+38%)**, adjusted EPS **$2.04** vs **$1.89** expected, and **remaining performance
+obligations / backlog DOWN from $664B to $638B** despite ~$42B of new bookings. Reporting attributes
+part of the removal to the **US Commerce Department's interim final rule on remote access to
+advanced computing capacity** — ⚠ **established by drill as a PUBLISHED interim final rule, Federal
+Register notice published and effective 2026-11-19**, requiring licences for certain remote-access
+arrangements involving advanced US chips, with a **transitional provision giving existing covered
+providers 90 days (to 2027-02-17)** to obtain authorisation (TrendForce; techpartner.news;
+financefeeds; eastfrontier; Yahoo Finance).
+**Company B / the candidate:** a US-listed compute provider whose revenue **rises** because
+China-linked workloads are displaced toward domestic-only capacity.
+
+**1. Mechanism (one sentence):** ⚠⚠ **CANNOT BE WRITTEN WITHOUT INVENTING THE SUBJECT.** The drill
+was asked directly whether any source names a US-listed company whose revenue **rises** because of
+the rule and answered: **"They do not name a publicly traded U.S. company whose revenue rises
+because of the rule. No such beneficiary is established by these sources."** ⚠⚠ **And the
+displacement premise is itself an inference, not a reported fact: a licensing requirement removes
+contracts; it does not follow that the same workloads reappear anywhere US-listed.** That is
+**carry-10's standing failure mode in its cleanest regulatory form** — the event's own content is
+*capacity withdrawn*, and "so a rival gains" is the step the sources decline to take.
+
+**2. Dollar path:** ⚠ **The one well-quantified number in the whole window points the WRONG WAY.**
+$26B of backlog came **off** Oracle; the sources explicitly say Oracle **has not quantified** the
+rule-attributable portion, so even the harm is unsized. There is **no beneficiary and therefore no
+segment, no magnitude and no denominator.** **§4's 10% floor is untestable.**
+
+**3. Timing window:** The rule is **already in force** (effective 2026-11-19) with the transition
+closing **2027-02-17** — **inside** §4's two-quarter horizon. ⚠ **Part 3 passes and is the only part
+that does.** ⚠⚠ **And carry-9(g) bites precisely here: the catalyst is ~18 sessions old, so
+`move --sessions 5` is structurally blind to any re-rating it caused.** The 12-10 EXPD case measured
+that blindness at **+10.93% since publication against a −1.69% / `false` five-session read.**
+
+**4. Invalidation:** **Unwritable** — no company, so no filing and no line item.
+
+**Hard filters:**
+- **Priced-in (§4), endpoints printed:** no Company B to test. **For the record on the first-order
+  name: ORCL `from_close` 94.805 → `to_close` 98.56, +3.96%, `priced_in: false`** — ⚠⚠ a
+  **carry-9(e)** instance, passing the absolute column by **0.04pp** while sitting **+7.19pp over
+  the index**; **third instance and the largest relative gap of the three, ranked before being
+  written.** ⚠ ORCL is the **headline name §4 excludes**, so the filter's verdict decides nothing
+  here. ⚠ **And carry-9(g) makes the five-session window the wrong window for this catalyst
+  regardless.**
+- **Correlation (§4):** **no operand** — zero open satellite positions. **pass**
+- **Universe (§3):** **not reached** — no beneficiary named.
+
+**Outcome:** **REJECTED on part 1 (no beneficiary exists in any source) and independently on part 2
+(the only quantified figure is harm to Company A, and even that is unattributed).** ⚠ **The drill
+earned its cost by establishing what the rule IS** — a published, in-force interim final rule, not a
+proposal — **which is the opposite of the 12-14 "crackdown" and "Taiwan probe" drills, where the
+headline read as a decision and no decision had occurred.** Carry-10 cuts both ways and today it cut
+toward the event being real; **the thesis still has no long side.**
+
+---
+
+### T-2026-12-15-04 — the US auto supply tier ← Stellantis idling nine North American plants in Q1 2027 — REJECTED
+**Company A / the news:** **Stellantis** said **2026-12-14** it would **idle nine plants across the
+US, Canada and Mexico for one to eight weeks in Q1 2027**, citing **alignment with market conditions
+and inventory reduction**. Named US sites include **Toledo South and North (OH)** and **Mack,
+Jefferson, Warren Truck and Sterling Heights (MI)**. ⚠ **No total capacity reduction and no dollar
+value of affected output is disclosed anywhere** (CNBC; WSJ; stockanalysis; GuruFocus; Yahoo
+Finance).
+**Company B / the candidate:** none survived nomination — see below.
+
+**1. Mechanism (one sentence):** ⚠⚠ **THE EVENT'S OWN STATED CAUSE RUNS AGAINST EVERY LONG
+MECHANISM AVAILABLE — carry-10's standing failure mode, and this is the textbook instance.**
+Stellantis is idling **because inventory is high and demand is soft**. The two candidate sentences
+both die on that: *"a rival automaker's revenue rises because Stellantis builds fewer trucks"*
+requires the demand to exist and go elsewhere, which the stated cause denies; and the US supplier
+tier (seats, driveline, electronics) is **HARMED** by idled lines, **a direction §4 cannot express
+because this strategy can only buy.** ⚠ The capacity/guidance sweep was asked the beneficiary
+question directly and answered **"No source in the available reporting names a different publicly
+traded U.S. company whose input costs would fall or revenue would rise as a direct result."**
+
+**2. Dollar path:** ⚠ **Nothing to size in either direction.** No units, no capacity, no dollar
+value of affected output, and nine plants idled for a **range of one to eight weeks** — an 8× spread
+that is not a magnitude estimate.
+
+**3. Timing window:** Q1 2027 — **inside** the two-quarter horizon. **Part 3 passes; it is the only
+part that does, in a thesis with no subject.**
+
+**4. Invalidation:** **Unwritable** — no Company B, hence no filing and no segment line.
+
+**Hard filters:**
+- **Priced-in (§4):** **no `move` call spent.** ⚠ Deliberate: with no Company B nominated there is
+  no symbol to pass to the script, and running it on **STLA** would test the **foreign-issuer
+  first-order name** §3 and §4 both exclude. **Recorded as not run and not due.**
+- **Correlation (§4):** **no operand** — zero open satellite positions. **pass**
+- **Universe (§3):** **Stellantis is a foreign issuer** and in any case the first-order name; no
+  US-listed Company B was ever nominated, so §3 is **not reached**.
+
+**Outcome:** **REJECTED on part 1.** ⚠ **The honest summary is that this is a real, material,
+well-reported industrial event with a confirmed Q1 2027 window and NO long side anywhere in it** —
+the same shape as 12-11's Nscale ramp-down and 12-07's cancelled NAND fab. **Three sessions in
+~seven have now produced exactly this: a big event whose only documented second-order parties are
+losers.**
+
+---
+
+### T-2026-12-15-05 — the macro / policy / market-outcome complex (December PPI due 08:30 ET today; Fed speakers on the calendar; "banks bear market" / "December slide" market commentary) — REJECTED
+**Company A / the news:** A 12-15 economic calendar lists the **December Producer Price Index at
+08:30 ET today**, with Fed speakers following (Investing.com). ⚠⚠ **The release figure does not
+exist yet** — this run fires **~90 minutes before it prints** — and the available results establish
+**no actual December 15 macroeconomic data**. Surrounding items are **market commentary**, not
+events: a "banks bear market" framing and a "December slide" (federalistfoundation.com, 12-15).
+
+**1. Mechanism (one sentence):** ⚠⚠ **THERE IS NO COMPANY A.** A statistical release, a Fed
+speaking calendar and a sector drawdown narrative are not an event about a company whose economics
+move another company's. **The standing government-action / market-outcome object — EIGHTH appearance
+in ~13 sessions** (`T-2026-12-14-04`, `-12-11-05`, `-12-07-05`, `-12-04-05`, `-12-03-04`,
+`-12-02-05`, `-12-01-04`, and today).
+
+**2. Dollar path:** No object, no segment, no magnitude. ⚠ **And the PPI figure is not merely
+unsized — it is UNPUBLISHED at this seat.** A thesis built on an expected print would be a
+prediction, which is not what §4 asks for.
+**3. Timing window:** Not applicable — no mechanism to time.
+**4. Invalidation:** Not applicable — "the macro gets worse" is the form §4 names as inadmissible.
+
+**Hard filters:** **NOT RUN, AND NONE WAS DUE** — standing rule (i): screen on the mechanism first;
+there is no ticker to filter. ⚠ **Zero `move` calls and zero drill queries spent on this entry.**
+
+**Outcome:** **REJECTED on part 1 — no Company A.** ⚠ **Logged rather than silently dropped**,
+because the eight-session count is the point: the macro complex reliably fills a window that
+contains no §4 structure, and a seat that stops logging it loses the evidence that it keeps showing
+up. ⚠ **A later seat should NOT read the PPI print's absence as a reason to re-open this** — routine
+1 fires pre-market by design, and the fix for "the data prints after the run" is not to trade on the
+forecast.
+
+---
+
+### T-2026-12-15-06 — sweep: the remaining disclosed items disposed as one — REJECTED
+**ZERO additional drill queries spent; ZERO additional `move` calls.** Each row names the single
+cheapest test that kills it; none required more than the test named.
+
+| Item | Kill |
+|---|---|
+| **York Space Systems — classified-mission contract award with a potential follow-on of five or more spacecraft** (12-14) | **York Space Systems is PRIVATELY HELD** — not in §3's universe at all. Customer, contract value and any confirmed follow-on are all **undisclosed** (rule (v)). No US-listed sub-tier is named. |
+| **Rolls-Royce — £773M / ~$773M UK submarine reactor-core contract** (Reuters, 12-14) | **Foreign issuer (§3)**, and the counterparty is a **government** — the standing object. No US-listed second-order party named. |
+| **MIS (Saudi) — SAR 356M SDAIA award and SAR 291M SaudiNIC project** (12-14/15) | **Not US-listed (§3).** Surfaced only as sweep citations. |
+| **Oracle itself — the Q2 beat ($22.1B, +38%; EPS $2.04 vs $1.89)** | **First-order recipient** of its own results; §4 excludes the headline name. Its second-order leg is `-03` above. ⚠ Its priced-in reading (+3.96% / `false` / +7.19pp) is filed in the survey as a **carry-9(e)** instance, not as a verdict on a candidate. |
+| **Cloudflare itself — raised revenue forecasts on the $8.6B agreement** | **First-order recipient**; §4 excludes it. Priced-in **`true`** at **−13.97%**, a carry-9(b) instance. Its second-order leg is `-01` above. |
+| **Viasat itself — prime technology contract "up to $2.6B" for Equatys** | **First-order recipient.** ⚠ And **"up to"** is a **ceiling with no task orders or funded value disclosed** — rule (v), the same disposal as 12-04's AVAV IDIQ. |
+| **Equatys** | **Not a listed company** — it is the constellation's sponsor, and no listing is established in the sources. |
+| **"Trump Accounts" / Fortune-100 commitment framing, carried over in general coverage** | **No companies, amounts or aggregate cost identified** — nothing to attach to a ticker. Same disposal as 12-14. Folded into `-05`. |
+| **Micron / the memory supply crunch, still circulating** | **Not an event** — disposed on 12-07 and twice on 12-09; ⚠ carry-10 records that its own coverage had **NAND flat-to-−5% in Q1 2027**, the peak INSIDE §4's two-quarter window. **No new fact in this window.** |
+| **Azure storage outage follow-through** | **Already disposed 12-14.** No new disclosed duration, SLA-credit quantum or named beneficiary. **No new query spent.** |
+
+**Outcome:** **REJECTED, all rows.** ⚠ **The pattern is worth naming for the human and it is the
+same one as 12-14: of ten disposed items, SIX die on "first-order recipient" or "unnamed/unlisted
+counterparty" and three on §3 listing status. Neither is a close call and neither needed a paid
+query** — which is why the six queries this run spent went to the three items that looked like they
+might carry a second-order leg (`-01` twice, `-02`, `-03`), and all three came back establishing
+that no source names a beneficiary.
+
+---
+
 ### 2026-12-14 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$94,431.61** at the
