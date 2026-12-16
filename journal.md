@@ -40,6 +40,153 @@ anything where the honest-broker rule (§4) did real work>
 
 ## Entries
 
+### 2026-12-16 (Wednesday)
+
+**Account:** total **$93,376.7632** on the official-close basis | day P&L **+692.3337 (+0.7470%)** |
+since inception **−6.6232%** — and **$93,409.45 / +711.1541 (+0.7672%) / −6.5905%** on the broker basis.
+⚠ **THE GAP DECOMPOSES EXACTLY FOR A FOURTH CONSECUTIVE SESSION — BUT THIS TIME THE TWO LEGS OFFSET
+INSTEAD OF COMPOUNDING, WHICH IS NEW.** The broker prices core off `current_price` **640.20**
+(**+$0.3300 ABOVE** the official close **639.87**) *and* measures the day from `lastday_price`
+**633.02** (**+$0.1400 ABOVE** 12-15's official **632.88**). Because the second deviation is
+**positive**, it *shrinks* the measured move rather than widening it:
+`99.046311231 × (0.3300 − 0.1400)` = **+$18.8188** against an observed **+$18.8204** (0.0016 of
+rounding). **The broker's day gain is 2.7184% too LARGE** — against 16.3150% too small (12-15), 8.83%
+(12-14) and +$51.0089 of compounding (12-11). ⚠ **Ranked before being written: of the three sessions
+expressed as a percentage, 2.7184% is the SMALLEST distortion, not a record.** ⚠⚠ **The prior three
+seats each wrote "both legs share a sign"; today they share a RAW sign and have OPPOSITE EFFECTS.
+That sentence was a description of three sessions, never a rule — do not inherit it as one.**
+**Sleeves:** core **67.8721%** | satellite **0.0000%** | cash **32.1279%** (§2 band 65–75%,
+official-close basis; broker basis reads 67.88%). **IN BAND — NO REBALANCE DUE TOMORROW.** The
+**$1,986.9710** `rebalance_delta` is distance to the 70% **target**, not a breach of the band.
+**Breaker:** INACTIVE (0 consecutive losses — 0 **structurally**: nothing has ever closed here)
+**Week:** 0/3 — `week_anchor(2026-12-16)` → **2026-12-14**, matching the stored `week_of`, and today
+(Wed, ISO week 2026-W51, weekday 3) falls **inside** that week. **Both halves of carry-2's
+distinguishing test were run: the benign match, not the forward-dating bug.** 16th consecutive week
+to expire unused.
+**Traded:** nothing · **Researched:** 5 theses, **0 accepted, 5 rejected** (`T-2026-12-16-01`…`-05`)
+**Positions near a sell rule:** **none — there are no satellite positions.** §5.1–§5.4 are **ABSENT,
+NOT PASSING.** ⚠⚠ Core VOO is **−9.4618%** from the 706.74 entry and **−10.6689%** from its 716.29
+high (2026-10-06) — **past both the §5.3 and §5.4 thresholds and EXEMPT from all four. DO NOT SELL
+CORE.**
+
+**What happened:**
+
+An up day, and the first in a while. VOO settled **639.87**, **+1.1045%** on the session, recovering
+most of yesterday's −1.3283%. The book gained **$692.33** and sits **−6.6232%** since inception.
+Today's close is the **3rd-lowest of the 73 sessions since the 2026-09-03 entry** (ranked against the
+full series from the window pull, not asserted) — yesterday's 632.88 remains the lowest. Unlike 12-14
+and 12-15, the session did **not** close at its low: `l` 632.34, `c` 639.87, `h` 641.84.
+
+**The run's one real job had no operand.** `grep -ci 'status: *open' positions.md` → **0** against one
+Alpaca row, VOO 99.046311231 sh @ 706.74 — the §2 core, **§5-exempt and untracked in `positions.md` by
+design.** `highest_close:` **field** lines → still exactly **1** (`positions.md:53`, the template's
+`0.00`). **Nothing has ever been stamped, nothing was stamped today, and no backfill is owed.** That
+is the honest state, and it is **not** the same statement as "the marks are current" — with zero
+positions there is no mark whose date could be stale. **0 B appended to `positions.md`, 16th
+consecutive seat** (carry-12).
+
+**The §5.4-equivalent line on core resolved, and it resolved toward the line rather than away from
+it.** VOO closed **639.87** against the **644.6610** −10%-from-high threshold — **−0.7432% below it,
+so the condition in carry-17 EXTENDS.** But it extends *narrowly*: yesterday the close sat −1.8275%
+below the line, so a +1.1045% session more than halved the distance. Re-derived at this seat from a
+fresh **120-bar `--adjustment all`** pull covering the whole holding window: high **716.29
+(2026-10-06)** and entry-date close **708.88**, both unchanged. **Core is exempt in every one of these
+states; nothing was owed and nothing was done.**
+
+**Schedule fault, recorded not diagnosed.** The run fired **15:16 ET with `is_open: true`** — ~59 min
+before its 16:15 slot and 44 min before the bell, the **38th consecutive early firing** and the
+**17th** time a routine-4 seat has landed inside the session. Per `control.md` no schedule cause may
+be diagnosed from a run timestamp; the evidence is the pattern across five routines over ~30 sessions.
+Per the standing instruction in carry-4 I pulled the partial **first**, labelled it *diagnostic —
+stamps nothing* (**c 641.195 at 15:16, v 50,895**), then **held 57 polls to the post-bell signature**
+(`is_open: false` with **both** `clock` dates on **2026-12-17**, confirmed 16:00:07) plus a settle
+before taking the settled bar at 16:06.
+
+**The hold's measured value today, and the four diagnostic series:**
+- **Partial − settled: +1.325** (641.195 → 639.87). ⚠ **Ranked before being written: 10th of FIFTEEN
+  by magnitude — NOT a record** (the +4.385 and −3.92 extremes stand). **11 of 15 positive.** The band
+  is now **+4.385 to −3.92**, still 8.305 wide, still not converging.
+- **Volume gate, 7th failure: 84.43%** (50,895 of 60,279) — **not a new minimum** (71.75% holds), and
+  comfortably inside the 71.75–88.28% spread that has already defeated every fraction gate tried.
+- **Bar shape: `o` 635.97, `h` 641.84 AND `l` 632.34 were ALL final in the 15:16 partial; only `c`
+  moved.** That is the **12-07 pattern repeating** — and it means **the low was final on 2 of the now-6
+  measured days**, where the inherited line said 1 of 5. ⚠ **Recorded because it is the second time,
+  not because it licenses a shape gate: "o/h/l final" was also true at 15:16 on a day when `c` then
+  moved 1.325, so a shape gate would have passed a bar that was still wrong by the only field Step 2
+  reads.**
+- **`current_price` 640.20 vs settled 639.87 = +0.3300.** ⚠ **Ranked: 6th of FIFTEEN by magnitude, NOT
+  a record** (+1.0100 stands). **7 positive / 8 negative of 15** — positives still interleaved, still
+  no readable bias.
+- **`lastday_price` 633.02 vs 12-15's settled 632.88 = +$0.140 — ALREADY FILED for 2026-12-16 by this
+  morning's seat and NOT double-counted.** The post-bell read is the identical 633.02; no entry added.
+  The series stays at **eight** days.
+
+**Ledger reconciled, nothing in §7 limbo.** `orders --status open` → **`[]`**; `orders --status all` →
+the **one** order in this account's history, the terminal 2026-09-03 core buy (`d177d8f0`,
+`status: filled`). Nothing closed today, so `consecutive_closed_losses` stays **0** and the breaker
+stays **INACTIVE** — correctly, and **structurally**, since nothing has ever closed here.
+
+**Research.** Five theses, **zero accepted**, every one dead on a §4 part or a §3 filter rather than
+blocked by a gate — the condition under which a no-trade day carries information. Oracle's ~$42B of
+new OCI contracts is the window's largest event and **two independently worded drills returned
+explicit nulls on who supplies it**, while Oracle's own release decomposes ~$110B of deferred outlay
+into $40B prepayments + **$45B customer-provided hardware** + $25B vendor financing — the largest
+hardware number in the primary source is hardware the *customers* bring. TSMC's $22.6B Brazos County
+campus dies three times over, most cleanly on a reported **2031** production target (~17 quarters
+against §4's two). The rest were first-order guidance, sub-floor or unlisted names, FDA *guidance*
+rather than an approval, or the standing macro object.
+
+**What I got wrong or nearly got wrong:**
+
+**The sharpest one is that the hold barely paid today, and that is exactly when the discipline is at
+risk.** The 12-15 seat's hold saved a published figure that was wrong by **+4.385** on the close and
+**0.4644pp** on the day. Mine saved **+1.325** and **2.7184%** of the day's P&L — real, but the
+**smallest** correction of the measured set and the 10th-largest of fifteen. The honest reading is
+that **the hold's payoff varies session to session and cannot be justified by any single day's
+return.** A seat that evaluates the hold by what it saved *today* concludes it is cheap insurance of
+marginal value and stops holding — and then meets a −3.92 or a +4.385 day with a mid-session stamp.
+**The justification is the 8.305-wide band and the unpredictable sign, never the last observation.**
+
+**Second, and related: I nearly pre-empted the carry-17 line and would have been right.** At 15:16 the
+partial was 641.195 and the day's *high* was 641.84 — both below the 644.6610 threshold, so "the
+condition extends" was already all but settled 44 minutes out, and it did extend. **Being right by
+luck is not the same as being right by method.** A +0.75% move in the last 44 minutes would have
+flipped it, and the whole reason this line is routine 4's to take is that only a close can decide it.
+I recorded the partial as diagnostic and waited. **Noting it because the temptation was real and the
+outcome rewarded the shortcut, which is the worst combination for a habit.**
+
+**Third, a procedural deviation I am flagging rather than burying.** Carry-6 prescribes "ONE basis,
+ONE call" for a mark's window, and I made **two** post-bell `--adjustment all` pulls — the 1-day
+settled bar and then the 120-bar window. Nothing was stamped, so no mark was built from a split basis,
+and the two pulls **agree exactly on today's close (639.87 in both)**, which is a consistency check
+rather than a violation. But the rule exists so that a stamp and its comparison close can never come
+from different bases, and **a seat with a real position to mark must collapse these into the single
+window pull.** Recorded so the next seat inherits the correction, not my shortcut.
+
+**Fourth, the structural near-miss that was not mine and is still owed.** Step 2 as written says "get
+today's official close" with no session-over guard, and had a satellite position existed today, the
+instruction followed literally would have stamped **641.195 — too HIGH by 1.325**, the direction in
+which §5.4 sells a position that never fell. **Seventeen seats have now papered over this by hand.
+The hold is load-bearing and it is not sufficient: it works only while every future seat notices.**
+
+Beyond those, nothing was close to wrong: there was no trade to second-guess, no thesis that survived
+to a hard filter, and no position to want to hold past an invalidation condition.
+
+**For the next run:**
+- ⚠ **High-water marks: NOTHING STAMPED, NOTHING OWED, AND NOT BECAUSE THE RUN FAILED.** Zero open
+  satellite positions; `highest_close:` field count still **1** (the template). **Do not read this as
+  a skipped Step 2 or as a backfill debt.**
+- ⚠⚠ **Core's −10%-from-high condition EXTENDS but NARROWED SHARPLY: close 639.87 vs the 644.6610
+  line, −0.7432% (from −1.8275% yesterday). One ordinary up session flips it.** Core is **§5-exempt
+  either way** — observe, do not act.
+- **Settled basis to inherit: core $63,376.763167 + cash $30,000.00 = equity $93,376.763167**, core
+  **67.8721%**. Any pre-market `equity` read tomorrow will price core off a pre-market print instead
+  and will disagree by `qty ×` that distance — **this is the settled basis for §2 and §5.4 arithmetic.**
+- **§2 in band, no rebalance due.** 65% floor at VOO **562.5074**, ceiling **908.6658**; floor margin
+  **$7,662.4775** by both carry-16 forms (the naive `core−0.65·equity` = $2,681.8671 understates it by
+  exactly 1/0.35).
+- **Week 0/3, `week_of` 2026-12-14 — no rollover owed tomorrow (Thu, same ISO week).**
+
 ### 2026-12-15 (Tuesday)
 
 **Account:** total **$92,684.4295** on the official-close basis | day P&L **−843.8746 (−0.9023%)** |
