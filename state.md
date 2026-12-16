@@ -18,8 +18,8 @@ queue prose alone — item 8(2) is the fix. Rewriting the queue in place is the 
 actually has, and it is not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-16 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL, market CLOSED (pre-market), so §7 barred every order; staleness gate PASSED on a fresh but empty plan; ledger reconciled; zero orders, 13th consecutive routine-2 skip.
-prior_run: 2026-12-16 07:01 ET 1-premarket-research — market open today (pre-market, not a holiday); 5 theses, 0 accepted; plan dated 2026-12-16 carries no intents.
+last_run: 2026-12-16 11:31 ET 3-midday-management — market OPEN and the session WAS reached; ZERO open satellite positions, so Steps 2–5 had no operand; 0 exits, 0 held, 0 queries spent, ledger reconciled, breaker INACTIVE.
+prior_run: 2026-12-16 08:36 ET 2-market-open-execution — fired ~54 min PRE-BELL, market CLOSED, so §7 barred every order; fresh but empty plan; zero orders, 13th consecutive routine-2 skip.
 week_of: 2026-12-14
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -42,49 +42,46 @@ above is the one to inherit for any §5.4 or §2 arithmetic.** ⚠ No code reads
 
 ---
 
-## Where things stand (2026-12-16 08:36 ET, routine 2 — PRE-BELL SKIP, NO ORDERS PLACED)
+## Where things stand (2026-12-16 11:31 ET, routine 3 — NO OPERAND, NO EXITS, NOTHING OWED)
 
-- ⚠⚠ **MARKET CLOSED — PRE-MARKET, NOT A HOLIDAY. §7 BARS TRADING WHEN CLOSED, SO NOTHING WAS
-  PLACED. 13th consecutive routine-2 pre-bell skip** (carry-1, 13). `clock` 08:36:08:
-  `is_open: false`, **both** dates **2026-12-16**, `next_open` **09:30**, `next_close` **16:00**
-  — the pre-market signature, bell **~54 min away**. ⚠ **Read the DATES, not the boolean.**
-  **36th consecutive early firing** (08:36 for a 09:35 slot, ~59 min = the EDT→EST delta).
-- ✅ **STALENESS GATE PASSES.** `plan_date` **2026-12-16** = today in ET. The plan is **FRESH** —
-  **no `stale-plan` alert owed and none posted.** But it carries **zero BUY, zero SELL, zero
-  REBALANCE** (15th consecutive empty intent set), so **hold-to-bell and skip place exactly the
-  same nothing: today adds a run to carry-13's enumeration and NO information.**
-- ✅ **Selftest 5/5, exit 0**, equity **$93,034.06**. `TRADING_ENABLED: true` (LIVE, paper),
-  `trading_blocked: false`, `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — **none needed.**
-  `alerts.md` Open incidents **(none)**.
-- ✅ **LEDGER RECONCILED AT THIS SEAT, NO DISCREPANCY.** `grep -ci 'status: *open' positions.md` →
-  **0** against **one** Alpaca row, VOO **99.046311231 sh** @ 706.74 — the §2 core, **§5-EXEMPT**
-  and deliberately untracked. `orders --status open` → `[]`; `orders --status all` → the **one**
-  order in this account's history, the terminal 2026-09-03 core buy. **Nothing in §7 limbo.**
-  **0 B appended to `positions.md` — 14th consecutive seat** (carry-12).
-- **STEPS 3–7 ALL NO-OPS, EACH FOR ITS OWN REASON, NOT ONE FOR WANT OF TIME.** Step 3:
-  `core_established: true`, bootstrap never runs again. Step 4: **no SELL intents and zero
-  positions — §5.1–§5.4 have NO OPERAND.** Steps 5–6: **no BUY intents, so no `move` call was
-  spent and no thesis re-checked.** Step 7: **core IN BAND, no rebalance owed** — and the market
-  being closed means none could have been placed either way.
-- **§2 IN BAND.** Broker pre-market read: core **$63,034.062931** = **67.75%**, satellite
-  **0.0000%** (count 0), cash **32.25%**, equity **$93,034.06**, `core_in_band: true`,
-  `rebalance_needed: false`, `rebalance_delta` **$2,089.78** — distance to the 70% **target**, not
-  a breach of the 65–75% **band**. On the inherited settled basis (632.88) core is **67.6321%**.
-  **65% floor still at VOO 562.5074**, ceiling **908.6658** — they depend only on share count and
-  the fixed $30,000 cash. Floor margin **$6,970.143738** on the settled basis (carry-16).
-- ⚠ **ENDPOINT READS, FILED PER CARRY-6, NOT ACTED ON:** equity **$93,034.06** vs the
-  **$92,684.429452** settled basis = **+$349.6305** (**11th entry, 4th of eleven by magnitude — no
-  record; 5th consecutive positive**); it is `qty × 3.53` to the cent, 3.53 being the gap from the
-  632.88 close to the **636.41** pre-market print. ⚠ **`current_price` 636.41 is a PRE-MARKET print
-  and is NOT filed** in the post-bell series. ⚠⚠ **`lastday_price` reads 633.02, IDENTICAL to this
-  morning's r1 read — already filed once for 2026-12-16 (+$0.140). NOT DOUBLE-COUNTED, still nine
-  entries.** Selftest **$93,034.06** vs `sleeves` **$93,034.06** = **0.00 apart, the 4th such pair
-  (20.80, 22.78, 3.96, 0.00) and the FIRST exact match — ranked before being written; still not a
-  series and no direction read into it.**
-- ⚠ **THE PLAN'S TWO "IF YOU REACH THE SESSION" ITEMS WENT UNRECORDED BECAUSE NO SESSION WAS
-  REACHED.** VOO's official close against **644.6610** (the level at which item 17's −10%-from-high
-  condition lapses) is **not obtainable pre-bell** — it falls to routine 4. The `lastday_price`
-  comparison was the one that could be done, and it was already filed.
+- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS, SO STEPS 2–5 HAD NO OPERAND AT ALL.**
+  `grep -ci 'status: *open' positions.md` → **0** against **one** Alpaca row, VOO
+  **99.046311231 sh** @ 706.74 — the §2 core, **§5-EXEMPT, struck from the working list per the
+  prompt's "take it out", not cleared.** **No high-water to repair (Step 2), no §5.1–§5.4 to
+  evaluate (Step 3), no exit to place (Step 4), no `sell_rule_status` to refresh (Step 5).**
+  **No Perplexity query was spent** — there is no `invalidation` line to test, and carry-10
+  forbids spending a query to confirm a known nothing. **0 B appended to `positions.md`,
+  15th consecutive seat** (carry-12).
+- ✅ **THE MARKET WAS OPEN AND THIS RUN REACHED THE SESSION** — `clock` 11:31:00:
+  `is_open: true`, `next_close` **2026-12-16 16:00**, `next_open` **12-17 09:30**. **Unlike r2
+  this morning, r3's ~59-min offset lands it INSIDE the session, so the schedule fault cost this
+  run nothing** (carry-1: the harm is not uniform and r2 is where it lands). **37th consecutive
+  early firing** (11:31 for a 12:30 slot).
+- ✅ **Selftest 5/5, exit 0**, equity **$92,668.58**. `TRADING_ENABLED: true` (LIVE, paper),
+  `trading_blocked: false`, `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — **none needed,
+  breaker INACTIVE, streak 0.** `alerts.md` Open incidents **(none)**. **No `dry_run` intent exists
+  to flag: nothing was owed, so nothing failed to fire.**
+- ✅ **LEDGER RECONCILED AT THIS SEAT, NO DISCREPANCY.** `orders --status open` → **`[]`**;
+  `orders --status all` → the **one** order in this account's history, the terminal 2026-09-03
+  core buy (`d177d8f0`, `status: filled`, 99.046311231 @ 706.74). **Nothing in §7 limbo.**
+- **§2 IN BAND.** Intrasession `sleeves` 11:31: core **$62,761.190343** = **67.66%**, satellite
+  **0.0000%** (count 0), cash **32.34%**, equity **$92,761.19**, `core_in_band: true`,
+  `rebalance_needed: false`, `rebalance_delta` **$2,171.64** — distance to the 70% **target**, not
+  a breach of the 65–75% band. ⚠ **The state block keeps the 12-15 SETTLED basis (632.88 → core
+  67.6321%), because an intrasession mark is no more settled than a pre-market one.** §2's
+  rebalance is routine 2's call, not this run's.
+- ⚠ **ENDPOINT READS, FILED PER CARRY-6, NOT ACTED ON:** `positions` `current_price` **633.55**
+  (intrasession, **NOT** filed in the post-bell series); equity **$92,761.19** vs the
+  **$92,684.429452** settled basis = **+$76.76**, which is `qty × 0.67` to the cent — the gap from
+  the 632.88 close to 633.55. ⚠⚠ **`lastday_price` reads 633.02, IDENTICAL to both of this
+  morning's reads and ALREADY FILED ONCE for 2026-12-16 (+$0.140). NOT DOUBLE-COUNTED, still nine
+  entries.** Selftest **$92,668.58** vs `sleeves` **$92,761.19** = **92.61 apart — the LARGEST of
+  the five such pairs (20.80, 22.78, 3.96, 0.00, 92.61), ranked before being written; the two
+  calls are ~30 s apart in a live session, so the spread is the tape moving, not a defect.**
+- ⚠ **PLAN ITEM 1 STILL FALLS TO ROUTINE 4, EVEN THOUGH THIS SEAT REACHED THE SESSION.** VOO's
+  **official close** against **644.6610** cannot be read at 11:31 any more than it could pre-bell;
+  the intrasession **633.55** is **−1.7238%** below the line but **a print is not a close — do not
+  pre-empt it** (item 17). Plan item 2 was already filed and was not re-filed.
 
 
 ## Carry forward
@@ -93,7 +90,9 @@ above is the one to inherit for any §5.4 or §2 arithmetic.** ⚠ No code reads
    delta). IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, AND IT HAS DISARMED THE ONLY RUN THAT MAY
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:30–11:41 (r3's offset is NOT
    fixed)**, r4 16:15→**15:15 with the market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**.
-   **36th consecutive early firing (12-16 r2: 08:36 for a 09:35 slot, ~59 min).**
+   **37th consecutive early firing (12-16 r3: 11:31 for a 12:30 slot, ~59 min).**
+   ⚠ **12-16 CONFIRMS THE NON-UNIFORMITY FROM BOTH SIDES IN ONE DAY: the same offset pushed r2 to
+   the wrong side of the bell (barred by §7) and left r3 comfortably inside the session (cost nil).**
    **13th routine-2 PRE-BELL SKIP, ENUMERATED: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08,
    12-09, 12-10, 12-11, 12-14, 12-15, 12-16 — thirteen.**
    ⚠⚠ **THE HARM IS NOT UNIFORM AND r2 IS WHERE IT LANDS: the same ~50–60 min pushes r2 to the
@@ -577,6 +576,10 @@ above is the one to inherit for any §5.4 or §2 arithmetic.** ⚠ No code reads
     these states; nothing was owed and nothing was done.**
     ⚠ **And it is NOT a `highest_close` stamp.** 716.29 was computed here for a §5-exempt position
     that `positions.md` deliberately does not track; **no mark was written and none is owed.**
+    ⚠ **12-16 MIDDAY, INTRASESSION ONLY, NOT A RE-DERIVATION:** no `bars` pull was spent — there is
+    no satellite position to measure and carry-6's rule governs any mark that would be WRITTEN, which
+    none was. The 11:31 print **633.55** sits **−1.7238%** below the 644.6610 line, so the condition is
+    **on track to extend, but only the 16:00 close decides it** and that is routine 4's to take.
 18. ⚠⚠ **FOR THE HUMAN — THE BOOK IS AHEAD OF ITS BENCHMARK AND NONE OF IT IS THE STRATEGY.**
     VOO is **−9.5192%** from its 2026-09-03 close of 708.88 (**re-derived at the 12-15 seat from a
     fresh `--adjustment all` pull, not read off this label** — carry-6's rule); **on the 2026-12-15 SETTLED
