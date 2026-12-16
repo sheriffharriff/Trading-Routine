@@ -51,6 +51,204 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-16 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$93,027.13** at the
+selftest's read). `clock` **07:01:10** — `is_open: false`, `next_open` **2026-12-16T09:30:00-05:00**,
+`next_close` **2026-12-16T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session.
+
+**Queries spent: 6** — two broad sweeps (5a), four drills (5b). **Three returned EXPLICIT NULLS**,
+which per state carry-10 reads as *"the window held no §4 structure"*, not as *"the sweeps need
+loosening."*
+
+**The window's disclosed inventory:** Oracle FQ2-2027 results (rev **$22.09B** vs **$21.32B** est,
+EPS **$2.04** vs **$1.89**) plus **~$42B** of new OCI contracts with **Google and Meta**; TSMC's
+**$22.6B** Brazos County, Texas campus (announced by Gov. Abbott **2026-12-15**); November PPI
+(headline **−0.1% m/m**, **+5.7% y/y**; core **+0.4% m/m** vs **+0.2%** est); NY Fed's Williams
+signalling further 2027 hikes; the 2s10s spread at **10 bp**, flattest in two years; Pfizer's 2027
+revenue guide **$58.0–61.0B**; UnitedHealth's 2027 outlook (**>$457B** revenue, EPS **>$22.30**);
+a MedPharm CDMO supply agreement (counterparty unnamed, **no value disclosed**); Guidewire closing
+its hyperexponential acquisition; a LightPath **$19.9M** follow-on order; and a TrendForce report
+that **Nvidia has extended payment terms to Amazon (up to a year) and Meta (90 days)** for GPUs.
+
+⚠ **ORCL and TSM are the first-order names §4 excludes. No priced-in call was spent on either** —
+with no Company B identified, the filter would have decided nothing (state carry-9's ORCL lesson
+from 12-15, one day old). **Benchmark context only:** `move --symbol VOO --sessions 5` →
+`from_close` **665.67**, `to_close` **632.88**, **−4.93%**, **`priced_in: true`** — printed as
+`from_close`/`to_close` per carry-15(2), and see carry-9(a): **the benchmark fails its own absolute
+test for the second time in four readings, and −4.93% is the LARGEST of that series by magnitude
+(ranked before being written: 12-11 −4.80% `true` · 12-14 −3.11% `false` · 12-15 −3.23% `false` ·
+12-16 −4.93% `true`, so 1.0271× the prior max).**
+
+---
+
+### T-2026-12-16-01 — the data-center supply tier (servers · networking · power · cooling · construction) ← Oracle's ~$42B of new OCI contracts with Google and Meta — REJECTED
+**Company A / the news:** Oracle reported FQ2-2027 revenue **$22.09B** / EPS **$2.04** (both above
+consensus) on **2026-12-14**, disclosed **~$42B** of new cloud-infrastructure contracts with
+**Google, Meta and "several other customers"**, reaffirmed FY2027 capex guidance of **$90–95B**
+(≈**$70B** net cash outlay), and reported **$30.8B** of quarterly capex. Backlog nonetheless fell to
+**$638B** (the **$26B** reduction already disposed as `T-2026-12-15-03`). Source: Oracle's own
+Q2-FY27 release 2026-12-14, Reuters/CNBC coverage 2026-12-15–16.
+**Company B / the candidate:** **NONE IDENTIFIABLE.** Asked twice, worded both times to let the
+sources say "none."
+
+**1. Mechanism (one sentence):** ❌ **UNWRITABLE — there is no Company B to put in the sentence.**
+The drill returned: *"No supplier of servers, networking equipment, power, cooling, or data-center
+construction is named in the cited reporting as providing capacity for the $42 billion in
+contracts. Oracle's release identifies Google, Meta and 'several other customers' as customers —
+not suppliers."* The second-order sweep returned, independently: *"No source in the available
+reporting explicitly names a different publicly traded U.S. company … whose revenue would rise or
+input costs would fall as a direct consequence."* ⚠ **Naming a likely vendor here would be
+invention, not research** — the 12-15 Cloudflare seat's failure mode (carry-10), one day old.
+
+**2. Dollar path:** ❌ Unwritable without part 1. ⚠⚠ **AND THE DISCLOSURE RUNS THE OTHER WAY — this
+is carry-10's standing failure mode in a fresh and unusually clean form.** Oracle's own release
+decomposes **~$110B** of deferred upfront cash outlay into **$40B of contracted customer
+prepayments, $45B of CUSTOMER-PROVIDED HARDWARE, and $25B of vendor financing.** **$45B of the
+hardware for this buildout is supplied BY the customers, not bought from a vendor** — the single
+largest hardware number in the release is an argument *against* server-vendor revenue, not for it.
+⚠ **And check whose line the big number sits on (carry-10): the $42B is contracted REVENUE INTO
+Oracle. Only the capex line could ever reach a supplier, and Oracle explicitly declines to allocate
+the $30.8B or the $90–95B guide to these contracts.**
+**3. Timing window:** n/a — not reached. (Oracle did say early capacity delivery *"brought forward
+related capital expenditures"* with no full-year change, so even the capex leg carries no new
+timing information.)
+**4. Invalidation:** n/a — not reached.
+
+**Hard filters:**
+- Priced-in (§4): **not spent.** ORCL is the first-order name §4 excludes and no Company B existed
+  to test. Benchmark `VOO` −4.93% (665.67 → 632.88) recorded above as context only.
+- Correlation (§4): **vacuous — zero open satellite positions, no `driver` fields to compare.**
+- Universe (§3): not reached.
+
+**Outcome:** **REJECTED on part 1.** A real signed deal with a disclosed dollar amount, a disclosed
+capex programme and a disclosed phasing — and **no second-order counterparty anywhere in the
+reporting.** ⚠ **This is the second consecutive session in which the window's largest event had
+genuine §4 shape and no Company B to attach it to** (12-15: Cloudflare's $8.6B). **The null is the
+finding.**
+
+---
+
+### T-2026-12-16-02 — the semiconductor equipment / construction / materials tier ← TSMC's $22.6B Brazos County, Texas campus — REJECTED
+**Company A / the news:** Texas Gov. Abbott announced **2026-12-15** that TSMC selected **Brazos
+County, Texas** for a new semiconductor campus, a **$22.6B** investment, first phase creating
+**2,099** jobs. TrendForce (**2026-12-16**) reports it is for **2nm-or-beyond** and that TSMC
+**"eyes 2031 launch."** A genuinely new Texas commitment, distinct from the Arizona programme
+(**$265B** cumulative after July's **+$100B**). Sources: Reuters 2026-12-16, gov.texas.gov release,
+TrendForce 2026-12-16.
+**Company B / the candidate:** **NONE NAMED.** The drill was worded to permit "none" and returned
+it.
+
+**1. Mechanism (one sentence):** ❌ **UNWRITABLE.** The drill returned: *"None of the supplied
+sources names a publicly traded U.S. semiconductor-equipment, construction, or materials company as
+receiving a direct order from this announcement, or provides a dollar amount for such an order. The
+sources establish the investment and site selection, not quantified supplier contracts."*
+**2. Dollar path:** ❌ Unwritable — **no supplier, therefore no segment, therefore no revenue
+share.** A $22.6B headline is a site-selection number, not an order book.
+**3. Timing window:** ❌ **FAILS INDEPENDENTLY, AND THIS ONE WOULD KILL IT EVEN WITH A NAMED
+SUPPLIER.** Production is reported to target **2031** — roughly **17 quarters** out. §4 caps the
+horizon at **two quarters**. Even the construction leg has **no sourceable award, schedule or
+recognition period**: the drill states explicitly that the results *"do not give a construction
+schedule or production start date."* ⚠ **This is carry-9(g)'s problem inverted — not a catalyst too
+OLD for a five-session window, but an effect too FAR OUT for a two-quarter horizon. Both failures
+come from a window that is fixed while the event's clock is not.**
+**4. Invalidation:** n/a — not reached.
+
+**Hard filters:**
+- Priced-in (§4): **not spent** — TSM is the first-order name and, as a Taiwan-domiciled ADR, would
+  need a §3 check before a §4 one anyway.
+- Correlation (§4): **vacuous — zero open satellite positions.**
+- Universe (§3): not reached.
+
+**Outcome:** **REJECTED on parts 1, 2 and 3, each independently sufficient.** ⚠ **The most seductive
+item in the window and the easiest to get wrong:** a $22.6B number, a named US state, and an
+obvious-sounding cast of equipment and construction beneficiaries that **no source names and whose
+revenue would not be recognised inside this strategy's horizon if they did.** **"Obvious" is
+indistinguishable from "invented" once written down** (carry-10).
+
+---
+
+### T-2026-12-16-03 — the macro / policy / market-outcome complex (November PPI · Williams on 2027 hikes · the 2s10s at 10 bp · "Dow and Nasdaq erase 2026 gains") — REJECTED
+**Company A / the news:** November PPI released **2026-12-16**: headline **−0.1% m/m** / **+5.7%
+y/y**; **core +0.4% m/m against a +0.2% estimate** — softer headline, firmer core. NY Fed President
+**Williams** said further increases would likely be appropriate next year (the Fed having raised 25
+bp the prior week). The **2-year/10-year Treasury spread narrowed to 10 bp**, flattest in two years.
+Index coverage reports the Dow and Nasdaq erasing 2026 gains and Nvidia at a year low.
+**Company B / the candidate:** **NONE — there is no Company A.**
+
+**1. Mechanism (one sentence):** ❌ **UNWRITABLE BY CONSTRUCTION.** A statistical release, a
+speech, a yield spread and an index level are not a company doing something to another company's
+revenue or cost line. ⚠ **A named share-price reaction is not a named mechanism** (carry-10;
+instances 12-04 `-03`, 12-07 `-02`) — *"Nvidia hits year low"* is an outcome, not a cause.
+**2. Dollar path:** ❌ No segment, because no company.
+**3. Timing window:** ❌ n/a.
+**4. Invalidation:** ❌ n/a — and *"the macro backdrop improves"* is not observable in the §4 sense.
+
+**Hard filters:** not reached — the §4 structure is absent before any filter applies.
+
+**Outcome:** **REJECTED — the standing government-action / market-outcome object, with no Company
+A.** Disposed in one entry rather than four, exactly as on 12-01 `-04`, 12-03 `-04`, 12-14 `-04` and
+12-15 `-05`. ⚠ **Recorded, not re-litigated.** ⚠ **One thing here IS worth carrying forward as
+context rather than as a thesis:** core PPI at **+0.4% m/m, double the estimate**, alongside a Fed
+official pointing at 2027 hikes, is a **cost-side** datapoint — and carry-10's rule applies to it
+too: *a price fact is not a thesis until you have asked what the sources expect to happen to it
+next.* **No query was spent asking, because there is no candidate on the other end of it.**
+
+---
+
+### T-2026-12-16-04 — AMZN · META ← Nvidia reportedly extending GPU payment terms (Amazon up to a year, Meta 90 days) — REJECTED
+**Company A / the news:** TrendForce, **2026-12-15**: *"Nvidia reportedly gives Amazon up to a year,
+Meta 90 days to pay for GPUs as AI funding pressures mount."* **Reported, not confirmed by any
+party.**
+**Company B / the candidate:** Amazon and Meta — the parties receiving the extended terms.
+
+**1. Mechanism (one sentence):** ❌ **FAILS THE ONE-CLAUSE TEST ON THE WRONG LINE.** "Extended
+supplier payment terms cause Amazon's **working capital** to improve" is writable — but §4 part 1
+requires a **revenue or cost line**, and payment timing moves **neither**. The goods still cost what
+they cost; only the cash date changes. **Writing it as a cost improvement would require a second
+clause about financing expense, which is precisely the "and also" the test exists to catch.**
+**2. Dollar path:** ❌ **FAILS INDEPENDENTLY.** Even granting an interest-carry benefit on deferred
+payment, the amount cannot plausibly reach **10% of revenue** at companies guiding to hundreds of
+billions — and **no source quantifies the deferred balance at all.**
+**3. Timing window:** n/a — not reached.
+**4. Invalidation:** n/a — not reached.
+
+**Hard filters:**
+- Priced-in (§4): **not spent** — the thesis dies on part 1 before a filter is owed.
+- Correlation (§4): **vacuous — zero open satellite positions.**
+- Universe (§3): both clear the $10B floor comfortably; **not the binding constraint.**
+
+**Outcome:** **REJECTED on parts 1 and 2, each independently sufficient**, and on a
+**single-sourced "reportedly"** besides. ⚠ **Logged rather than waved past, because it is the
+window's one item with a real causal chain to a large US company** — and the chain lands on the
+**cash flow statement**, not on a revenue or cost line. **A balance-sheet effect dressed as an
+operating one is a new entry in the catalogue of ways a plausible connection is mistaken for an
+opportunity.**
+
+---
+
+### T-2026-12-16-05 — sweep: the remaining disclosed items disposed as one — REJECTED (ZERO additional drill queries spent)
+Every remaining item surfaced by the two broad sweeps, with the test each dies on:
+
+| Item | Date | Dies on |
+|---|---|---|
+| **Pfizer** 2027 revenue guide **$58.0–61.0B**, 2026 reaffirmed at **$62.0–64.0B** | 12-15 | **First-order guidance, no Company A→B structure.** A company's own forecast is not an event that changes a *different* company's economics. **No second-order party named** by the beneficiary sweep. |
+| **UnitedHealth** 2027 outlook, revenue **>$457B**, EPS **>$22.30** | 12-15/16 | **Same — first-order guidance.** The sweep returned no named outside beneficiary with a segment and a revenue share. ⚠ The provider/payer reimbursement chain is *constructible* and that is exactly why it is not written: **no source states it, and §4 part 2 would need a segment share nobody has published.** |
+| **MedPharm** commercial manufacturing & supply agreement, Durham NC, revenue from 2027 | 12-16 | **§3 and part 2 together: counterparty UNNAMED, NO dollar value disclosed, and MedPharm is not a US-listed company above $10B.** Unsizeable and uninvestable. |
+| **Guidewire** completes **hyperexponential** acquisition | 12-16 | **First-order M&A completion, no disclosed value in the available reporting, no second-order revenue line.** |
+| **LightPath Technologies** **$19.9M** follow-on optical-assembly order (C-UAS defense supplier) | 12-15 | **§3 market-cap floor — the drill states LightPath "does not meet the stated market-cap threshold"** — and the award sweep adds that **no revenue-recognition period is specified.** The awarding party is unnamed, so there is no Company A either. |
+| **Power Leaves** US$800k purchase order; **Renxs** $634k road work; **FOFO**/U-Power robot training data | 12-15/16 | **§3 outright — micro-cap or non-US-listed. Not in the universe at any price.** |
+| **FDA Federal Register item** (premarket requirements, certain NIOSH-approved respirators) | 12-16 | **Compliance-policy GUIDANCE, not an approval** — the drill said so explicitly. **No company named, no dollar amount, no segment.** |
+
+**Outcome:** **REJECTED, all of them.** ⚠ **The award sweep's verdict verbatim: *"No qualifying
+announcement was identified in the available results."*** Per carry-10 that is the window being
+empty of §4 structure, **not** evidence that the filters need relaxing. ⚠ **Note what the
+beneficiary sweeps actually asked for — a source to NAME a company, its segment, and that segment's
+revenue share. Three of this run's six queries came back explicitly empty on that, and the queries
+were worded to make "none" an available answer.** That is the discipline working, not failing.
+
+---
 ### 2026-12-15 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$93,845.25** at the
