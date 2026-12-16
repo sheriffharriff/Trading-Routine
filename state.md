@@ -13,13 +13,13 @@ format exactly.
 ⚠⚠ **KEEP `last_run`/`prior_run` TO ONE SENTENCE EACH, AND KEEP THIS FILE SHORT.** Byte count goes
 in the run's output and commit message, **never inside this file** (item 5). ⚠ **Cut the day
 section, not the queue:** day-section lines are superseded tomorrow; queue lines outlive the run
-that wrote them. ⚠⚠ **Seven seats have now compressed a day section and watched the file grow on
+that wrote them. ⚠⚠ **Nine seats have now compressed a day section and watched the file grow on
 queue prose alone — item 8(2) is the fix. Rewriting the queue in place is the only lever a seat
 actually has, and it is not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-15 15:15 ET 4-market-close-journal — fired MID-SESSION (is_open true, 45 min pre-bell); pulled the partial as a labelled diagnostic, HELD 44 polls to the post-bell signature, then ONE bars call — VOO closed 632.88, the LOWEST close of the 72 sessions since entry; zero satellite positions so Step 2 had no operand.
-prior_run: 2026-12-15 11:30 ET 3-midday-management — market OPEN, selftest 5/5, ZERO open satellite positions so Steps 2-5 had no operand; nothing evaluated, nothing exited, no backfill owed.
+last_run: 2026-12-16 07:01 ET 1-premarket-research — market open today (pre-market, not a holiday); selftest 5/5; ledger reconciled with ZERO satellite positions; 5 theses written, 0 accepted, 5 rejected; plan dated 2026-12-16 carries no intents.
+prior_run: 2026-12-15 15:15 ET 4-market-close-journal — fired MID-SESSION, held 44 polls to the post-bell signature, then one bars call: VOO closed 632.88, the LOWEST of the 72 sessions since entry.
 week_of: 2026-12-14
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -35,58 +35,71 @@ open_thesis_ids: none
 
 ✅ **SLEEVE BASIS — THE 2026-12-15 OFFICIAL CLOSE 632.88**, taken post-bell from one
 `bars --adjustment all` call. Core **$62,684.429452** + cash **$30,000.00** = equity
-**$92,684.429452**, core **67.6321%**, cash **32.3679%**. ⚠ Alpaca's own `equity` read
-**$92,784.47** — it prices core off `current_price` **633.89**, **+$1.0100 ABOVE the close**; the
-**$100.04** gap is `qty × 1.0100` exactly. **The settled basis above is the one to inherit for any
+**$92,684.429452**, core **67.6321%**, cash **32.3679%**. ⚠ Alpaca's pre-market `equity` read
+**$93,023.17** — it prices core off the **pre-market** `current_price` **636.30**, **+$3.420 above
+the close**; the **$338.7405** gap is `qty × 3.420` to the cent. **The settled basis above is the one to inherit for any
 §5.4 or §2 arithmetic.** ⚠ No code reads the three percentage fields.
 
 ---
 
-## Where things stand (2026-12-15 15:15 ET, routine 4 — FIRED MID-SESSION, HELD TO THE BELL)
+## Where things stand (2026-12-16 07:01 ET, routine 1 — PRE-MARKET, market opens today)
 
-- ⚠⚠ **ZERO OPEN SATELLITE POSITIONS — STEP 2 HAD NO OPERAND.** `grep -ci 'status: *open'
-  positions.md` → **0** against **one** Alpaca row, VOO **99.046311231 sh** @ 706.74 — the §2 core,
-  **§5-EXEMPT and deliberately untracked in `positions.md`.** **No `highest_close` was stamped and
-  none was owed; no `(as of …)` date exists to advance.** ⚠ **Read that as ABSENT, not as
-  current-and-unchanged** — the date-stamp is the only thing that distinguishes them, and with zero
-  positions there is no date to stamp. **§5.4's staleness detector and backfill branch stay
-  unexecuted.** **0 B appended to `positions.md`** (carry-12 convention, 12th consecutive seat).
-- ✅ **FIRED 15:15 WITH `is_open: true` — 34th consecutive early firing, ~16th mid-session r4 seat.
-  RECORDED, NOT DIAGNOSED.** Partial pulled FIRST per carry-4 and labelled *diagnostic — stamps
-  nothing*: **c 637.265, v 61,767 @ 15:16.** **HELD 44 polls** to `is_open: false` with **both**
-  clock dates **2026-12-16**, settled 5 min, then one `bars --adjustment all` call.
 - ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true` (LIVE, paper), `trading_blocked: false`,
-  `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — none needed. `alerts.md` **(none)**.
-- ⚠⚠ **SETTLED CLOSE 632.88 IS THE LOWEST OF ALL 72 SESSIONS SINCE THE 2026-09-03 ENTRY** — ranked
-  against the full series, not asserted. ⚠ **The DAY is not a record: −1.3283% ranks 8th of 71
-  sessions** (11-05 −4.373% is worst). **Equity $92,684.429452, day −$843.8746 (−0.9023%), since
-  inception −7.3156%.** Broker basis $92,784.47 / −$706.1964 (−0.7554%) / −7.2155%.
-- **BROKER-VS-CLOSE GAP DECOMPOSES EXACTLY, 3rd CONSECUTIVE SESSION, BOTH LEGS SHARING A SIGN A
-  3rd TIME:** `current_price` 633.89 is **+$1.0100** above the close, `lastday_price` 641.02 is
-  **−$0.3800** below 12-14's official 641.40; `qty × 1.3900` = **+$137.674373** vs observed
-  **+$137.678147**. **The broker's day loss is 16.3150% TOO SMALL** (8.83% on 12-14). ⚠ **Observed,
-  never ruled — decompose it, do not assume the direction.**
-- **§2 IN BAND, NO REBALANCE DUE AT TOMORROW'S OPEN.** Core **67.6321%** · satellite **0.0000%** ·
-  cash **32.3679%**. **65% floor at VOO 562.5074, ceiling 908.6658** — invariant while share count
-  and the $30,000 cash are unchanged. Floor margin **$6,970.143738**, identical to the cent by
-  `core − (13/7)·cash` and `(core − 0.65·eq)/0.35`; the naive form gives $2,439.55, understating by
-  **2.8571× = 1/0.35** (carry-16). The **$2,194.6712** delta is distance to the 70% **target**.
-- **ZERO TRADES, ZERO ORDERS. Nothing closed, so no realized P&L and no streak change.** Breaker
-  **INACTIVE**, `consecutive_closed_losses` **0 of 3** — **structurally 0.** Week **0 of 3**,
-  `week_of` **2026-12-14** — `week_anchor(today)` matched AND today (Tue, ISO 2026-W51) falls
-  **inside** that week, so **the benign match, both halves of the test run.** 15th unused week.
-  `open_thesis_ids: none`. Satellite **$30,000 idle for a 130th day**.
-- **§7 LIMBO: NOTHING.** `orders --status open` → `[]`; `orders --status all` → the **one** order in
-  this account's history, the terminal 2026-09-03 core buy. **Observed at this seat, not inferred.**
-- **Research: 6 theses, 0 accepted, 6 rejected** (`T-2026-12-15-01`…`-06`), all written by r1. ⚠
-  **Denominator RECOUNTED, not incremented: 319 archived + 60 live − 1 template = 378, 0 accepted**
-  — and it reconciles with the increment, so both methods agree.
-- ⚠⚠ **ITEM 17 IS SETTLED FOR 12-15 AND THE ANSWER IS "EXTENDS": VOO CLOSED 632.88, −1.8275% BELOW
-  THE 644.66 LINE.** The stock printed on **both** sides intraday (pre-market 644.83 above; 639.71
-  and 637.265 below) and only the close could decide it. Core is **−10.4508%** from the 706.74 entry
-  and **−11.6447%** from the 716.29 high (2026-10-06), **re-derived from the same single pull.**
+  `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — **none needed, there is no halt.**
+  `alerts.md` Open incidents **(none)**, nothing SYSTEMIC.
+- ✅ **MARKET IS OPEN TODAY — NOT A HOLIDAY.** `clock` 07:01:10: `is_open: false`, **both** date
+  fields **2026-12-16**, `next_close` **16:00** = full session. ⚠ **Read the DATES, not the boolean.**
+  **35th consecutive early firing** (~59 min, the EDT→EST delta) — **benign for r1, which places no
+  orders; see carry-1 and 13 for where it is not.**
+- ✅ **LEDGER RECONCILED, NO DISCREPANCY.** `grep -ci 'status: *open' positions.md` → **0** against
+  **one** Alpaca row, VOO **99.046311231 sh** @ 706.74 — the §2 core, **§5-EXEMPT and deliberately
+  untracked in `positions.md`.** `orders --status open` → `[]`; `orders --status all` → the **one**
+  order in this account's history, the terminal 2026-09-03 core buy. **Nothing in §7 limbo.**
+  **0 B appended to `positions.md`** — Step 6's "update `sell_rule_status` for each position" has
+  **NO OPERAND** at zero positions (carry-12, **13th consecutive seat**).
+- ✅ **WEEK ROLLOVER: NO RESET OWED, AND THE MATCH IS THE BENIGN KIND.** ISO-week Monday
+  **2026-12-14** = stored `week_of` **2026-12-14**, **and** today (Wed, 2026-W51) falls **inside**
+  that week — **both halves of carry-2's distinguishing test run.** Counter **0 of 3**, **16th
+  unused week.** Breaker **INACTIVE**, `consecutive_closed_losses` **0 of 3** — **structurally 0**,
+  nothing has ever closed. `open_thesis_ids: none`. Satellite **$30,000 idle for a 131st day**.
+- **§2 IN BAND, NO REBALANCE INTENT.** Settled-close basis (632.88): core **$62,684.429452** =
+  **67.6321%**, satellite **0.0000%**, cash **32.3679%**, equity **$92,684.429452**. Broker
+  pre-market read: core **67.75%**, equity **$93,023.17**, `rebalance_delta` **$2,093.05** —
+  distance to the 70% **target**, not a breach of the band. **Floor margin $6,970.143738**,
+  identical to the cent by `core − (13/7)·cash` and `(core − 0.65·eq)/0.35`; naive form
+  $2,439.55, understating by **2.8571× = 1/0.35** (carry-16). **65% floor at VOO 562.5074,
+  ceiling 908.6658.**
+- ⚠ **ENDPOINT READS, FILED PER CARRY-6, NOT ACTED ON:** `lastday_price` **633.02** vs the settled
+  **632.88** = **+$0.140** (9th entry; **9th-largest of nine by magnitude — the SMALLEST, ranked
+  before being written**, and it breaks the four-session negative run, which was never a direction).
+  Equity pre-market **$93,023.17** vs the **$92,684.429452** close basis = **+$338.7405** (**10th
+  entry, 5th of ten by magnitude — NO record; 4th consecutive positive**). Selftest **$93,027.13**
+  vs `sleeves` **$93,023.17** read **$3.96** apart inside the same minute — **3rd such pair (20.80,
+  22.78, 3.96); still not a series and no direction read into it.** ⚠ `current_price` **636.30** is
+  a **pre-market print and is NOT filed** in the post-bell series.
+- **RESEARCH: 5 THESES, 0 ACCEPTED, 5 REJECTED** (`T-2026-12-16-01`…`-05`). **6 queries — 2 broad
+  sweeps, 4 drills. THREE returned EXPLICIT NULLS**, all three worded to make "none" available.
+  ⚠⚠ **THE WINDOW HELD TWO EVENTS WITH GENUINE §4 SHAPE AND NO COMPANY B FOR EITHER — the 2nd
+  consecutive session with that finding.** Oracle's **~$42B** OCI contracts with Google/Meta against
+  a reaffirmed **$90–95B** FY27 capex: **no supplier named by either drill**, and ⚠⚠ **Oracle's own
+  release decomposes ~$110B of deferred outlay into $40B prepayments + $45B CUSTOMER-PROVIDED
+  HARDWARE + $25B vendor financing — the largest hardware number in the document is hardware the
+  CUSTOMERS bring, which argues AGAINST a vendor thesis.** ⚠ **And the $42B is revenue INTO Oracle,
+  not procurement out of it** (carry-10). TSMC's **$22.6B** Brazos County campus dies three times:
+  **no supplier named, no order value, and a reported 2031 production target — ~17 quarters against
+  §4's two.** ⚠ **DENOMINATOR RECOUNTED, NOT INCREMENTED: archives 87+129+103 = 319 + live 65 − 1
+  template = 383, `grep -ciE 'verdict: *accept'` → 0 across live and all archives. It also
+  reconciles with the increment (378 + 5), so both methods AGREE. 383 theses, 0 accepted.**
+- ⚠⚠ **PLAN DATED 2026-12-16 — FRESH, AND EMPTY. FIFTEENTH CONSECUTIVE EMPTY INTENT SET.** Zero
+  BUY, zero SELL, zero REBALANCE. **Not one candidate was blocked by a gate** — every structural
+  gate was open, which is the only condition under which a no-trade day carries information.
+- ⚠⚠ **ITEM 17 EXTENDS, RE-DERIVED FROM ONE FRESH `--adjustment all` PULL** (120 bars, 72 since the
+  2026-09-03 entry): high **716.29 (2026-10-06)**, settled **632.88** → **−11.6447%** from the high
+  and **−10.4508%** from the 706.74 entry. **632.88 is the LOWEST close of all 72 sessions since
+  entry — ranked against the full series at this seat, not read off a label.**
   ⚠⚠ **PAST BOTH §5.3 AND §5.4 AND EXEMPT FROM ALL FOUR. DO NOT SELL CORE. NOTHING WAS DONE.**
   ⚠ **Not a `highest_close` stamp** — computed for a §5-exempt position `positions.md` does not track.
+
 
 ## Carry forward
 
@@ -95,7 +108,7 @@ open_thesis_ids: none
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:30–11:41 (the r3 offset is NOT
    fixed: 12-14 fired 11:30, ~60 min, vs 11:41 previously — corrected at the 12-14 midday seat)**,
    r4 16:15→**15:15 with the market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**.
-   **34th consecutive early firing (12-15 r4: 15:15 for a 16:15 slot, ~60 min, WITH THE MARKET OPEN — it HELD 44 polls to the bell); 12th
+   **35th consecutive early firing (12-16 r1: 07:01 for an 08:00 slot, ~59 min — benign for r1, which places no orders); 12th
    routine-2 PRE-BELL SKIP, ENUMERATED: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09,
    12-10, 12-11, 12-14, 12-15 — twelve.**
    ⚠⚠ **AND IT IS A SEQUENCING FAULT, NOW ON ITS 2nd CONSECUTIVE FRIDAY: r5 ran inside r4's hold on
@@ -270,7 +283,10 @@ open_thesis_ids: none
    `research_log.md` 543,500 → 120,006 B and `journal.md` 242,959 → 42,675 B (both on 12-04). **But
    `positions.md` is **407,296 B** describing ZERO positions and `weekly_review.md` is **500,729 B**
    and is explicitly never archived — both re-measured at the 2026-12-15 CLOSE seat. `positions.md` has
-   GROWN AGAIN (403,423 → 406,106 → 407,296) while `weekly_review.md` held flat today.** Step 6 names only `research_log`/`trade_log`/`journal`, so **no run
+   GROWN AGAIN (403,423 → 406,106 → 407,296) while `weekly_review.md` held flat.** ⚠ **2026-12-16: BOTH
+   held EXACTLY flat — the 13th consecutive seat wrote 0 B to `positions.md` (carry-12) and routine 1 never
+   touches `weekly_review.md`. Flat is the ceiling an agent can reach here; neither file can be shrunk by
+   any run that has standing to write it.** Step 6 names only `research_log`/`trade_log`/`journal`, so **no run
    has standing to truncate the other two.** Unchanged asks: **(1)** a retention rule for
    `positions.md` (excluded from rollover on the premise that it "only holds open positions", false
    for all 127 days — **now six runs old and unactioned**); **(2)** a code-enforced cap on
@@ -279,7 +295,12 @@ open_thesis_ids: none
    the day section AND rewrote FOUR queue items in place (4, 6, 9, 11) — and the file still grew
    net, on that day's new measured evidence alone. TIGHTENING IN PLACE IS NOT A SUFFICIENT LEVER AND
    IT IS NOT REPEATABLE — the evidence arrives faster than prose can be squeezed out from under it.**
-   ⚠⚠ **THE 12-15 CLOSE SEAT IS THE NINTH AND REPRODUCES IT EXACTLY: it replaced the whole day section and
+   ⚠⚠ **THE 12-16 PRE-MARKET SEAT IS THE TENTH AND REPRODUCES IT A TENTH TIME: it replaced the whole day
+   section and rewrote NINE items in place (the header, the sleeve-basis note, and queue items 1, 9, 10 ×2,
+   13, 17, 18) and STILL GREW NET — on one session's new measured evidence alone (a new benchmark-series
+   record, three explicit sweep nulls, a recounted denominator). TEN FOR TEN; the lever does not exist at
+   the agent's end.**
+   ⚠⚠ **THE 12-15 CLOSE SEAT WAS THE NINTH AND REPRODUCED IT EXACTLY: it replaced the whole day section and
    rewrote SIX queue items in place (1, 3, 4, 6, 8, 17) and STILL GREW NET — the session produced two new
    series records, a corrected count and a resolved item-17 question, all load-bearing. NINE FOR NINE:
    the lever does not exist at the agent's end, and a code-enforced cap is the only remaining fix.**
@@ -295,8 +316,11 @@ open_thesis_ids: none
    relatively.** ⚠⚠ **THE BENCHMARK CAN FAIL ITS OWN ABSOLUTE TEST, AND ITS VERDICT IS UNSTABLE
    SESSION-TO-SESSION — `move --symbol VOO --sessions 5`, three sessions running: 12-11 679.43 →
    646.845, −4.80%, `true`; 12-14 669.27 → 648.44, −3.11%, `false`; 12-15 662.82 → 641.40, −3.23%,
-   `false`** — one failure then two passes, on rolled windows and NO new information. At −4.80% a
-   candidate down 8.8% "passes" relatively; at −3.23%, one down 7.23% does. **The relative leg is
+   `false`; ⚠⚠ 12-16 665.67 → 632.88, −4.93%, `true`** — fail, pass, pass, FAIL on rolled windows
+   and NO new information. ⚠⚠ **−4.93% is the LARGEST of the four by magnitude (ranked before being
+   written: 1.0271× the prior max −4.80%), and the benchmark now fails its own absolute test in TWO
+   of four readings.** At −4.93% a candidate down 8.93% "passes" relatively; at −3.23%, one down
+   7.23% does. **The relative leg is
    loose, not tight, in every configuration measured — it is NOT a drop-in tightening, and whatever
    the fix is, it cannot be a leg whose sign flips when the window rolls.**
    **(b) Direction-agnostic** — `alpaca.py:177` uses `abs(move)`, so declines read `true`; "you are
@@ -383,14 +407,35 @@ open_thesis_ids: none
     ⚠⚠ **RULE: a price, capacity or disruption fact is not a thesis until you have asked the sources
     what they expect to happen to it NEXT.** That question is **invisible in a priced-in reading and
     absent from routine 1's checklist.**
+    ⚠⚠ **12-16 ×3 — THE LARGEST SINGLE-SESSION CROP OF EXPLICIT NULLS YET, AND IT DECIDED THE WHOLE
+    RUN:** the Oracle-supplier drill returned *"no supplier of servers, networking equipment, power,
+    cooling, or data-center construction is named … Oracle's release identifies Google, Meta and
+    'several other customers' as CUSTOMERS — not suppliers"*; the beneficiary sweep returned *"no
+    source … explicitly names a different publicly traded U.S. company whose revenue would rise or
+    input costs would fall as a direct consequence"*; the award sweep returned *"no qualifying
+    announcement was identified."*
+    ⚠⚠ **AND THE SAME RUN ADDS THE SHARPEST FORM YET OF "AN EVENT WHOSE OWN DISCLOSURE RUNS AGAINST
+    ITS APPARENT IMPLICATION": Oracle's release decomposes ~$110B of deferred cash outlay into $40B
+    prepayments + $45B CUSTOMER-PROVIDED HARDWARE + $25B vendor financing — the largest hardware
+    number in the primary source is hardware the CUSTOMERS bring, which forecloses the "a huge
+    buildout implies vendor revenue" inference from inside the document. A seat that read only the
+    $42B headline would have built the thesis the release itself kills.**
+    ⚠ **TSMC's $22.6B Texas campus is carry-9(g) INVERTED at the same seat — not a catalyst too OLD
+    for a five-session window but an effect too FAR OUT for a two-quarter horizon (reported 2031
+    production, ~17 quarters). Both failures come from a fixed window against an event whose clock
+    is not.**
     ⚠ **Sweeps that require a source to NAME a beneficiary return explicit nulls on some days and
     find things on others — 12-09 ×2, 12-10 ×2, 12-11 ×3 (the second-order sweep, the guidance/
-    capacity sweep, and the Nscale drill asked directly). Read such a null as "the window held no §4
+    capacity sweep, and the Nscale drill asked directly), 12-16 ×3. Read such a null as "the window held no §4
     structure", NOT as "the sweeps need loosening."**
     ⚠ **The surviving funnel point: a disciplined filter and a never-exercised execution path produce
     an identical log. Zero accepted has never once been tested against a real BUY intent, because no
     plan has ever carried one. Do not read the funnel as validated OR as broken.**
-    ⚠⚠ **THE DENOMINATOR IS 378 AS OF 2026-12-15, AND IT WAS RECOUNTED, NOT INCREMENTED.**
+    ⚠⚠ **THE DENOMINATOR IS 383 AS OF 2026-12-16, AND IT WAS RECOUNTED, NOT INCREMENTED.** Fresh count
+    at the 12-16 seat: archives **87 + 129 + 103 = 319** plus **65** live, **less the one template
+    header = 383**; `grep -ciE 'verdict: *accept'` → **0** across the live file and all three
+    archives. It reconciles with the increment (378 + 5), so both methods AGREE. **383 theses, 0
+    accepted.** *(The 12-15 recount below is superseded, kept for the method:)*
     Fresh count of `^### T-` headers at this seat: archives **87 + 129 + 103 = 319** plus **60** in
     the live December file, **less the one template header = 378.** ⚠ **It also reconciles with the
     increment (367 at 12-11 + 5 on 12-14 + 6 on 12-15 = 378), so the two methods AGREE** — but the
@@ -450,7 +495,10 @@ open_thesis_ids: none
     - **POLLED TO THE BELL and executed inside the session: 11-25 (09:35), 11-27 (09:36).**
     - **EXITED on the pre-market `false`: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09,
       12-10, 12-11, 12-14, 12-15 — twelve.** ⚠ **Split is 2-to-12 over FOURTEEN enumerated runs; the
-      enumeration is the authority, never an inherited total (item 14).**
+      enumeration is the authority, never an inherited total (item 14).** ⚠⚠ **TODAY'S PLAN
+      (2026-12-16) IS THE FIFTEENTH CONSECUTIVE EMPTY INTENT SET, so today cannot add information
+      either: with zero BUY, zero SELL, no rebalance and core in band, hold and skip place exactly
+      the same nothing.**
     Both readings are defensible from the text, which is the problem: the routine says *"If the
     market is closed, log the skip … and exit successfully"* and §7 says *"never trade when the
     market is closed"*, while neither says whether a 54-minute wait for a session that `clock` itself
@@ -538,6 +586,10 @@ open_thesis_ids: none
     "−10.5% from the high" out of context — or reads the §5 table without reading the exemption —
     reaches for the sell button on the one position the strategy forbids selling. **Expect this
     figure to recur daily while VOO CLOSES below 644.66** (the −10% line from 716.29).
+    ✅⚠⚠ **RE-DERIVED 12-16 PRE-MARKET FROM ONE FRESH 120-BAR `--adjustment all` PULL AND UNCHANGED,
+    BECAUSE THE COMPARISON CLOSE HAS NOT MOVED:** high **716.29 (2026-10-06)**, settled **632.88** →
+    **−11.6447%** from the high, **−10.4508%** from the 706.74 entry. ⚠ Today's pre-market print
+    **636.30 is BELOW the 644.6610 line — but a pre-market print is not a close. Do not pre-empt it.**
     ✅⚠⚠ **SETTLED FOR 12-15 BY THE CLOSE SEAT, AND THE ANSWER IS "EXTENDS": VOO CLOSED 632.88,
     −1.8275% BELOW THE 644.66 LINE.** The stock printed on **both** sides intraday — pre-market 644.83
     ABOVE, intrasession 639.71 and 637.265 BELOW — and **only the close could decide it, which is exactly
@@ -557,7 +609,7 @@ open_thesis_ids: none
     and −6.1320%; **both were unsettled marks and are superseded by this one.**) **The whole excess is
     ~32.37% of the book sitting in cash through a falling market.** §1's objective is being met **by the
     residual, while the satellite sleeve the strategy is actually about has never opened a
-    position** — **129 idle days, 378 theses, 0 accepted.**
+    position** — **131 idle days, 383 theses, 0 accepted.**
     ⚠ **A run that reports "ahead of benchmark" without that sentence reports a true number and a
     false impression.** The cash is not a position; it is the absence of one. **This is a question
     about the strategy, not a defect to fix in code — it belongs in the Friday review.**
