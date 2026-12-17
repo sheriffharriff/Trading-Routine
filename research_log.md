@@ -51,6 +51,262 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-17 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$94,192.90** at the
+selftest's read). `clock` **07:01:13** — `is_open: false`, `next_open` **2026-12-17T09:30:00-05:00**,
+`next_close` **2026-12-17T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market
+signature, NOT a holiday**; `next_close` 16:00 confirms a full 6.5-hour session.
+
+**Queries spent: 6** — three broad sweeps (5a + the regulatory sweep), two distinct drills (5b), and
+**one WASTED duplicate**. ⚠ **Recorded as waste, not rounded away:** the beneficiary drill was piped to
+`tail`, which cut the `answer` field, and the identical prompt was re-sent to recover it. **The fix is
+one line — extract `answer` from the JSON rather than tailing it** — and it is written here because a
+query budget quietly spent twice on one question looks, in a log, exactly like two questions asked.
+
+**THREE OF THE SIX RETURNED EXPLICIT NULLS, AND THEY ARE THE THREE THAT WOULD HAVE NAMED A COMPANY B**
+(the Micron-supplier drill, the cross-event beneficiary drill, the regulatory/award sweep). Per state
+carry-10 that reads as *"the window held no §4 structure"*, **not** as *"the sweeps need loosening."*
+
+**The window's disclosed inventory:** **Apple and Micron** announced ~**$8.5B** of financial
+commitments for US-made memory, production **beginning 2028 and continuing beyond 2030**, with Micron
+investing **>$1B** to expand **Manassas, Virginia** (MU +5% to +7.9% on the session); **Lennar** FQ4
+profit **$14M vs $490.2M** a year earlier on falling revenue, with a stated plan of ~**70,000 FY2027
+deliveries**; **Google** reported to have settled with the **FTC for $1B**, restricting AI for
+children; **Optimum Communications** agreed to cut debt by **$17.9B** via prepackaged Chapter 11
+(confirmation expected **late Jan 2027**, emergence **mid-2027**); **TSMC** confirmed the **$22.6B**
+Texas 2-nm factory; **Aurora Innovation** trimmed FY2026 revenue to ~**$9M** on a six-week-to-two-month
+rollout delay; **MillerKnoll** cut FY2027 (May year-end) guidance, figures not disclosed in the
+sources; **Terrion** emerged from stealth with a **$165M** Department of War synthetic-graphite
+agreement. Macro: November **retail sales unchanged** m/m at **$748.7B** (October revised to +0.3%),
+November **industrial production −0.1%**, **flash composite PMI 51.3** — the lowest since March; the
+**Fed raised to 4.00–4.25%** the prior week and signalled further 2027 tightening; the **dollar at a
+21-month high**. Today's Federal Register carried Fed **Regulation D** and **Regulation A** final rules
+— the mechanical plumbing of that hike, not new information.
+
+⚠⚠ **AAPL, MU, TSM, LEN and GOOGL are the first-order names §4 excludes, and NO priced-in call was
+spent on any of them.** Per state carry-9's ORCL lesson (12-15), with **no Company B identified on any
+event** the filter would have decided nothing. **Benchmark context only:** `move --symbol VOO
+--sessions 5` → `from_close` **666.11**, `to_close` **639.87**, **−3.94%**, **`priced_in: false`** —
+printed as `from_close`/`to_close` per carry-15(2). ⚠ **Carry-9(a), FIFTH reading, and the instability
+holds:** 12-11 −4.80% `true` · 12-14 −3.11% `false` · 12-15 −3.23% `false` · 12-16 −4.93% `true` ·
+**12-17 −3.94% `false`** — fail, pass, pass, FAIL, pass on rolled windows and no new information.
+**Ranked before being written: −3.94% is 3rd of the five by magnitude, NOT a record** (−4.93%, −4.80%
+are larger). ⚠ `to_close` **639.87** is yesterday's settled close — a pre-market run adds no session.
+
+---
+
+### T-2026-12-17-01 — the semiconductor equipment / materials / construction tier ← Apple and Micron's ~$8.5B memory commitment and Micron's >$1B Manassas, Virginia expansion — REJECTED
+**Company A / the news:** Apple and Micron announced ~$8.5B of financial commitments for US-made
+memory on 2026-12-16, production expected to begin **2028** and continue beyond 2030; Micron will
+invest **more than $1B** expanding its Manassas, Virginia facility (Apple newsroom; Micron IR;
+Reuters; Bloomberg; Morningstar/Dow Jones).
+**Company B / the candidate:** none identified — the intended candidate class was the US-listed
+semiconductor-equipment, materials and electrical/mechanical-construction vendors to that expansion.
+
+**1. Mechanism (one sentence):**
+> **NOT WRITTEN.** The drill, worded to let the source say "none," returned: *"they do **not** name
+> specific publicly traded U.S. companies supplying equipment, materials, construction, or
+> electrical/mechanical contracting for the expansion … naming likely vendors would be inference, not
+> something these sources report."* A mechanism naming a candidate the sources do not name is the
+> manufactured kind.
+
+**2. Dollar path:** unwritable without a candidate. ⚠⚠ **AND CARRY-10'S "WHOSE LINE IS THE BIG NUMBER
+ON" TEST KILLS THE SIZING EVEN IF A VENDOR WERE NAMED: the $8.5B is a memory-PURCHASE commitment, i.e.
+revenue INTO Micron, not procurement out of it.** The only number that could ever reach a supplier is
+the **>$1B** capex, an undisclosed-phasing figure spread across a build whose output starts in 2028.
+Sizing a vendor off $8.5B would overstate by **>8.5×**, in the flattering direction.
+**3. Timing window:** **FAILS OUTRIGHT, AND IT IS THE DECIDING PART.** Production begins **2028** and
+runs beyond 2030. Even granting that equipment and construction orders precede production, §4's
+horizon is **two quarters** (to ~2027-06-30) and the sources disclose no order timing inside it →
+deadline **n/a**.
+**4. Invalidation:** n/a — no thesis to invalidate.
+
+**Hard filters:**
+- Priced-in (§4): **not run, deliberately.** No Company B exists, so the filter would decide nothing
+  (carry-9, ORCL). MU's own +5–7.9% move is the first-order name §4 excludes.
+- Correlation (§4): **vacuously passes** — zero open satellite positions, so no `driver` field exists
+  to collide with. ⚠ Recorded as vacuous, not as a pass earned.
+- Universe (§3): not reached — no candidate to test.
+
+**Outcome:** **REJECTED — part 1 (no candidate named by any source) and part 3 (2028 production,
+outside the two-quarter horizon), independently fatal.**
+⚠⚠ **AND THE DISCLOSURE RUNS AGAINST THE APPARENT IMPLICATION, CARRY-10'S STANDING FAILURE MODE, IN
+TWO SEPARATE PLACES.** First, the 24-hour sweep cautioned that the partnership **"does not cover the
+main system memory that is in short supply,"** and the beneficiary drill narrowed it further: Micron
+is to supply memory **for Apple's 5G cellular modems.** So the one reading that would make this a
+supply-chain event — a shortage being relieved — is foreclosed by the agreement's own scope. Second,
+the headline is a *memory shortage* story and the DRAM/NAND cost squeeze was already surveyed and
+rejected on 12-09; **this run does not re-litigate it.**
+
+---
+
+### T-2026-12-17-02 — the housing / building-products supply chain ← Lennar's FQ4 profit collapse to $14M from $490.2M — REJECTED
+**Company A / the news:** Lennar reported FQ4 profit of **$14M against $490.2M** a year earlier, with
+revenue also down, in a weak housing market; it stated a plan of ~**70,000 home deliveries for FY2027**
+and gave Q1-2027 expectations (results dated 2026-12-16).
+**Company B / the candidate:** none survives — the candidate class was the US-listed building-products,
+distribution and mortgage-adjacent names with homebuilder exposure.
+
+**1. Mechanism (one sentence):**
+> **CANNOT BE WRITTEN AS AN IMPROVEMENT.** The event is a **demand and margin contraction**: it makes
+> the economics of everyone downstream of a homebuilder *worse*, not better. Every "improves" sentence
+> available here needs a second clause — *"weak new-build demand pushes households to rent, **and
+> also** apartment operators have pricing power, **and also** that shows in reported results"* — which
+> is precisely the §4 test for a link too weak to trade.
+
+**2. Dollar path:** not reached. ⚠ **And the negative read does not even hold cleanly: Lennar's stated
+~70,000 FY2027 deliveries is a PLAN, not a withdrawal of volume**, and the sources explicitly flag it
+as a forecast rather than a guidance cut. **The profit collapsed; the unit volume did not.** A thesis
+built on "a homebuilder is pulling back" would be sized off a number the filing does not contain.
+**3. Timing window:** not reached.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **not run** — no Company B. LEN is the first-order name.
+- Correlation (§4): vacuously passes — zero open positions.
+- Universe (§3): not reached.
+
+**Outcome:** **REJECTED at part 1.** A second-order thesis requires a company whose **economics
+improve**; this window's housing event only names companies whose economics worsen. ⚠ **The rental
+channel is the tempting escape hatch and it fails twice over** — it is a multi-quarter household-
+formation story, not something that lands in a reported segment line inside two quarters, and no
+source names an operator.
+
+---
+
+### T-2026-12-17-03 — the kids' digital-safety / AI-compliance tier ← Google's reported $1B FTC settlement restricting AI for children — REJECTED
+**Company A / the news:** Google reported to have agreed a **$1B FTC settlement** under which it will
+restrict AI for children (Morningstar/Dow Jones company headlines, 2026-12-16→17; the snippets do not
+give the settlement's terms or regulatory status in detail).
+**Company B / the candidate:** none named — the candidate class was AI-safety/age-assurance vendors and
+rival consumer-AI platforms.
+
+**1. Mechanism (one sentence):** **NOT WRITTEN.** The cross-event drill returned *"No such different
+publicly traded U.S. company is explicitly named in the available sources."*
+
+**2. Dollar path:** **UNWRITABLE IN BOTH DIRECTIONS, WHICH IS THE CLEANEST WAY TO SEE THERE IS NO
+TRADE.** On Alphabet's side a **$1B one-time charge is immaterial** against its revenue base, so no
+segment line moves; on the beneficiary side **no counterparty is identified at all**, so there is no
+segment whose share of revenue could be stated. §4's 10%-of-revenue floor cannot even be tested.
+**3. Timing window:** not reached — and the reporting does not establish the settlement's regulatory
+status, so the date a restriction binds is itself unknown.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **not run** — no Company B; GOOGL is first-order.
+- Correlation (§4): vacuously passes — zero open positions.
+- Universe (§3): not reached.
+
+**Outcome:** **REJECTED at parts 1 and 2.** ⚠ **A regulatory restriction on one firm is the archetype
+of an event where a plausible connection is always available** — someone must sell the age-verification
+software — **and the sources naming nobody is the whole of the evidence.** Writing a ticker in here
+would be inventing the beneficiary, not finding it.
+
+---
+
+### T-2026-12-17-04 — the cable / broadband rival tier ← Optimum Communications' agreement to reduce debt by $17.9B via prepackaged Chapter 11 — REJECTED
+**Company A / the news:** Optimum announced on 2026-12-17 an agreement to cut debt by **$17.9B**, with
+prepackaged Chapter 11 cases underway; **confirmation expected late January 2027, emergence anticipated
+mid-2027**, subject to regulatory approvals and exit financing (company press release).
+**Company B / the candidate:** none survives — the candidate class was US-listed cable/broadband
+operators competing in Optimum's footprint.
+
+**1. Mechanism (one sentence):**
+> **THE AVAILABLE SENTENCE POINTS THE WRONG WAY, AND THAT IS CARRY-10'S STANDING FAILURE MODE IN ITS
+> PUREST FORM.** The inference a seat reaches for is *"a distressed competitor retreats, so rivals gain
+> subscribers."* **A $17.9B deleveraging does the opposite: it leaves the competitor with MORE
+> capacity to invest and compete, not less.** The event's own content forecloses the thesis before a
+> mechanism can be built on it — the same shape as 12-11's Nscale "managed ramp-down with resumption
+> expected."
+
+**2. Dollar path:** not reached, and unreachable: a subscriber-share shift has no disclosed magnitude
+and no source attributes one.
+**3. Timing window:** **FAILS INDEPENDENTLY.** Confirmation **late January 2027**, emergence
+**mid-2027**, both conditional on regulatory approval and exit financing. Whatever competitive effect
+exists begins at or after emergence, i.e. **at the far edge of or beyond** §4's two-quarter horizon
+(~2027-06-30) → deadline **n/a**.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **not run** — no Company B identified.
+- Correlation (§4): vacuously passes — zero open positions.
+- Universe (§3): not reached.
+
+**Outcome:** **REJECTED at part 1 (the mechanism runs against the event) and part 3 (mid-2027
+emergence).** ⚠ **Asked directly, the sources provided "no substantive reporting" on this restructuring
+beyond the company's own release** — so even the competitive framing is the agent's, not a source's.
+
+---
+
+### T-2026-12-17-05 — the macro / policy / market-outcome complex (Fed at 4.00–4.25% with further 2027 tightening signalled · dollar at a 21-month high · November retail sales unchanged · industrial production −0.1% · flash composite PMI 51.3, lowest since March · today's Reg D and Reg A final rules) — REJECTED
+**Company A / the news:** the Fed raised its target range **0.25pp to 4.00–4.25%** the prior week and
+signalled further 2027 tightening; the **dollar scaled a 21-month high / new highs** on those
+projections; November **retail sales were unchanged** m/m at **$748.7B** (October revised to +0.3%,
+cheaper gasoline offsetting stronger gains elsewhere); November **industrial production fell 0.1%**;
+the **flash US composite PMI fell to 51.3**, its lowest since March but still above 50. The Federal
+Register of 2026-12-17 carried Fed **Regulation D** (reserve requirements, effective 2026-12-17) and
+**Regulation A** (primary-credit rate) final rules.
+**Company B / the candidate:** **none, by construction.**
+
+**1. Mechanism (one sentence):** **NOT WRITTEN, AND NOT WRITABLE FROM A MACRO FACTOR.** §4's mechanism
+names *a specific revenue or cost line at a specific Company B*. A rate path, an index level and a
+dollar quote name no company. The regulatory sweep confirmed it from the primary source: of six final
+rules and one proposal published across 12-16→17, **not one names a publicly traded US company.**
+
+**2. Dollar path:** unwritable. ⚠ **THE TEMPTING ESCAPE HATCHES ARE NAMED SO THEY ARE NOT QUIETLY
+RE-DISCOVERED TOMORROW: a 21-month-high dollar as an input-cost benefit to import-heavy retailers, and
+a higher policy rate as net-interest-income uplift for banks.** Both are *factor* exposures dressed as
+theses: neither has a disclosed segment magnitude, both are the first-order trade everyone already
+sees, and the Reg D/Reg A rules are the **mechanical plumbing of a hike that happened last week** —
+already in the curve, carrying no new information.
+**3. Timing window:** n/a.
+**4. Invalidation:** n/a — *"the stock goes down"* is the only invalidation a factor exposure admits,
+which §4 names explicitly as not one.
+
+**Hard filters:** not reached — no candidate.
+
+**Outcome:** **REJECTED at part 1.** Recorded for the measurements, not as a near-miss. ⚠ **This is the
+category where a run that "found nothing" feels like a run that did not try, and it is the category
+where manufacturing is easiest** — the complex is logged every session precisely so the human can see
+how often it is reached for and declined.
+
+---
+
+### T-2026-12-17-06 — sweep: the remaining disclosed items disposed as one — REJECTED (ZERO additional drill queries spent)
+Each item below was reached by one of the three sweeps already paid for. **No further query was spent
+on any of them**, because each fails a §3 or §4 test that no amount of asking would change.
+
+- **Aurora Innovation (AUR)** — rollout delayed ~six weeks to two months; FY2026 revenue trimmed to
+  **~$9M**. **Part 2, decisively:** a ~$9M revenue line is **immaterial to any partner on the planet**;
+  a two-month slip in it cannot move a segment that is 10% of anyone's revenue. The prior guidance
+  figure is not even disclosed in the source.
+- **MillerKnoll (MLKN)** — FY2027 (May year-end) guidance cut, **revised figures not disclosed** in the
+  available reporting. Unsizeable at part 2 on that basis alone. The second-order class here is its
+  office-furniture competitors, whose economics **worsen** with it, so part 1 fails the same way
+  T-02 does. ⚠ **§3 was NOT the deciding test and no market cap was sourced this run** — MLKN and the
+  comparable names are, on the agent's prior knowledge alone, well under the **$10B** floor, but that
+  figure is **unverified here and is recorded as unverified**; part 1 had already failed, so the §3
+  call was not load-bearing.
+- **TSMC (TSM) — $22.6B Texas 2-nm campus, confirmed 12-16→17.** ⚠ **ALREADY ADJUDICATED YESTERDAY as
+  `T-2026-12-16-02` and NOT re-litigated:** reported production ~**2031**, ~17 quarters out, against a
+  two-quarter horizon. Today's item is a **confirmation of the same project**, not a new event. Logged
+  so the next seat does not mistake a re-report for a fresh catalyst.
+- **Terrion — $165M Department of War agreement for synthetic graphite from American coal.** Private
+  company (seed-stage, $132.5M round), so not Company B; as Company A, **$165M** is too small to move a
+  US-listed graphite or coal segment past §4's 10%-of-revenue floor. Fails §3 as a candidate and part 2
+  as a catalyst.
+- **JSW Steel / SMS Group — contracts adding ~15 Mtpa of steel capacity.** **JSW is Indian-listed and
+  SMS Group is private**, so neither is a candidate (§3). As an event it is **added global supply**,
+  which points *against* US steel pricing — a negative, not a beneficiary.
+- **J-Star Holding — Houston property commercial-contract dates and supply-chain progress.** Sub-floor
+  micro-cap on §3; no counterparty or value that reaches a US-listed segment line.
+
+**Outcome:** **ALL REJECTED.** ⚠ **The common shape is worth naming once: every item in this sweep is
+either a company too small to be a candidate, a number too small to be a catalyst, or an event already
+adjudicated.** None of them failed for want of research.
+
+---
 ### 2026-12-16 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$93,027.13** at the

@@ -18,8 +18,8 @@ queue prose alone — item 8(2) is the fix. Rewriting the queue in place is the 
 actually has, and it is not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-16 15:16 ET 4-market-close-journal — fired MID-SESSION (44 min pre-bell), pulled the partial as diagnostic, HELD 57 polls to the post-bell signature, stamped nothing because zero satellite positions exist; VOO settled 639.87 (+1.1045%), equity $93,376.7632 (+0.7470%), breaker INACTIVE.
-prior_run: 2026-12-16 11:31 ET 3-midday-management — market OPEN and reached; ZERO open satellite positions, so Steps 2–5 had no operand; 0 exits, 0 held, 0 queries spent, ledger reconciled.
+last_run: 2026-12-17 07:01 ET 1-premarket-research — six theses written, SIX REJECTED, zero accepted; three of six queries returned explicit nulls and they were the three that would have named a Company B; plan dated 2026-12-17 carries no BUY, no SELL, no REBALANCE.
+prior_run: 2026-12-16 15:16 ET 4-market-close-journal — fired MID-SESSION (44 min pre-bell), pulled the partial as diagnostic, HELD 57 polls to the post-bell signature, stamped nothing because zero satellite positions exist; VOO settled 639.87, equity $93,376.7632, breaker INACTIVE.
 week_of: 2026-12-14
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -33,51 +33,58 @@ cash_pct: 32.13
 open_thesis_ids: none
 ```
 
-✅ **SLEEVE BASIS — THE 2026-12-16 OFFICIAL CLOSE 639.87**, taken post-bell from one
-`bars --adjustment all` call after the post-bell `clock` signature was confirmed. Core
+✅ **SLEEVE BASIS — STILL THE 2026-12-16 OFFICIAL CLOSE 639.87.** Core
 **$63,376.763167** + cash **$30,000.00** = equity **$93,376.763167**, core **67.8721%**, cash
-**32.1279%**. ⚠ Any pre-market `equity` read tomorrow prices core off a **pre-market**
-`current_price` instead, and the gap is `qty ×` the distance from this close to that print.
-**The settled basis above is the one to inherit for any §5.4 or §2 arithmetic.** ⚠ No code reads
-the percentage fields.
+**32.1279%**. ⚠ **This morning's broker read ($94,162.20 equity, core 68.1401%) prices core off a
+PRE-MARKET `current_price` 647.80 and is NOT the basis** — the gap is `qty ×` the distance from the
+settled close to that print. **The settled basis above is the one to inherit for any §5.4 or §2
+arithmetic.** Both bases are in band, so §2's verdict does not turn on the choice today. ⚠ No code
+reads the percentage fields.
 
 ---
 
-## Where things stand (2026-12-16 16:06 ET, routine 4 — SETTLED CLOSE TAKEN, NOTHING STAMPED, NOTHING OWED)
+## Where things stand (2026-12-17 07:01 ET, routine 1 — SIX THESES, SIX REJECTED, EMPTY PLAN, LEDGER CLEAN)
 
-- ⚠⚠ **STEP 2 HAD NO OPERAND, AND THAT IS NOT THE SAME AS "THE MARKS ARE CURRENT."**
-  `grep -ci 'status: *open' positions.md` → **0**; `highest_close:` **field** lines → still exactly
-  **1** (`positions.md:53`, the template's `0.00`). **Nothing has ever been stamped here, nothing was
-  stamped today, and NO BACKFILL IS OWED** — with zero positions there is no mark whose date could go
-  stale. **Do NOT read the absence as a skipped Step 2.** **0 B appended to `positions.md`, 16th
-  consecutive seat** (carry-12).
-- ⚠⚠ **FIRED MID-SESSION AND HELD — 38th consecutive early firing, 17th routine-4 seat inside the
-  session.** `clock` 15:16:32 `is_open: true`, `next_close` 16:00. Per carry-4 the partial was pulled
-  **first** and labelled *diagnostic — stamps nothing* (**c 641.195, v 50,895**); **57 polls** to the
-  post-bell signature (`is_open: false`, **both** dates **2026-12-17**, confirmed 16:00:07), then a
-  settle, then the settled bar at 16:06. **Recorded, not diagnosed** (`control.md`).
-- ✅ **Selftest 5/5, exit 0**, equity $93,506.02 at 15:16. `TRADING_ENABLED: true` (LIVE, paper),
-  `trading_blocked: false`, `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — **none needed,
-  breaker INACTIVE, streak 0 structurally.** `alerts.md` Open incidents **(none)**.
-- ✅ **LEDGER RECONCILED, NOTHING IN §7 LIMBO.** `orders --status open` → **`[]`**; `orders --status
-  all` → the **one** order in this account's history, the terminal 2026-09-03 core buy (`d177d8f0`,
-  filled, 99.046311231 @ 706.74). **Nothing closed today**, so the streak stays 0 and the breaker
-  stays INACTIVE — correctly.
-- **§2 IN BAND, NO REBALANCE DUE TOMORROW.** Core **67.8721%**, satellite **0.0000%** (count 0), cash
-  **32.1279%** on the settled basis; `core_in_band: true`, `rebalance_needed: false`. The
-  **$1,986.9710** `rebalance_delta` is distance to the 70% **target**, not a band breach. Floor margin
-  **$7,662.4775** by both carry-16 forms (naive $2,681.8671 understates by exactly 1/0.35); 65% floor
-  at VOO **562.5074**, ceiling **908.6658**.
-- **DAY: +$692.3337 (+0.7470%) settled; since inception −6.6232%.** VOO **+1.1045%** on the session.
-  Today's 639.87 is the **3rd-lowest of 73 sessions since entry** (ranked from the window pull);
-  12-15's 632.88 remains the lowest. **Did NOT close at its low** (l 632.34, h 641.84), unlike 12-14
-  and 12-15.
-- ⚠ **ENDPOINT READS, FILED PER CARRY-6:** post-bell `current_price` **640.20** vs settled **639.87**
-  = **+0.3300** (filed — **6th of 15 by magnitude, NOT a record; 7 positive / 8 negative**).
-  `lastday_price` **633.02** vs 12-15's **632.88** = **+$0.140**, **ALREADY FILED for 2026-12-16 by
-  this morning's seat — NOT double-counted**, series stays at eight. Broker equity **$93,409.45** vs
-  the settled **$93,376.763167** = **+$32.69** = `qty × 0.33` to the cent.
-
+- ✅ **Selftest 5/5, exit 0**, equity $94,192.90 at the selftest's read. `TRADING_ENABLED: true`
+  (LIVE, paper), `trading_blocked: false`, `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` —
+  **none needed, breaker INACTIVE, streak 0 structurally.** `alerts.md` Open incidents **(none)**.
+- ✅ **LEDGER RECONCILED.** `grep -ci 'status: *open' positions.md` → **0**; `positions` → the one
+  §5-exempt core row (99.046311231 VOO @ 706.74, unrealised **−$5,837.79 / −8.34%**);
+  `orders --status open` → **`[]`**. **Alpaca and `positions.md` AGREE — no discrepancy, no
+  reconciliation owed.** **0 B appended to `positions.md`, 17th consecutive seat** (carry-12).
+- ⚠ **PRE-MARKET, NOT A HOLIDAY.** `clock` 07:01:13, `is_open: false`, **both dates 2026-12-17**,
+  `next_close` 16:00 — a full session. **39th consecutive early firing** (~59 min, the EDT→EST
+  delta); benign for routine 1, which places no orders. **Recorded, not diagnosed** (`control.md`).
+- ✅ **WEEK ROLLOVER — NO RESET OWED, BENIGN MATCH.** `week_anchor()` **2026-12-14** = stored
+  `week_of` **2026-12-14**, and today (Thu) is inside that ISO week — **carry-2's distinguishing
+  test, both legs hold, nothing suppressed.** Counter **0 of 3**. **17th unused week.**
+  ⚠ **Tomorrow is a Friday: the routine-5 prompt bug (carry-2) is the next seat's to face.**
+- **§2 IN BAND, NO REBALANCE QUEUED.** Core **67.8721%** / satellite **0.0000%** (count 0) / cash
+  **32.1279%** on the settled basis; **68.1401%** on the broker's pre-market read. Both in band.
+  `rebalance_delta` **$1,986.9710** is distance to the 70% **target**, not a breach. Floor margin
+  **$7,662.477453** by both carry-16 forms (naive $2,681.8671 understates by exactly 1/0.35); 65%
+  floor at VOO **562.5074**, ceiling **908.6658**.
+- ⚠⚠ **SIX THESES, SIX REJECTED — `T-2026-12-17-01` … `-06`. EVERY GATE WAS OPEN**, so each died on
+  a §4 part or a §3 filter, not on a rule. **Queries spent: 6, of which THREE RETURNED EXPLICIT
+  NULLS and they were the three that would have named a Company B** (Micron-supplier drill,
+  cross-event beneficiary drill, regulatory/award sweep — the last establishing that **none of six
+  final rules published 12-16→17 names a publicly traded US company**). Per carry-10: *the window
+  held no §4 structure.* ⚠ **ONE OF THE SIX WAS WASTED** — a duplicate re-send after the output was
+  piped to `tail`, which cut the `answer` field. **Logged as waste; the fix is to extract `answer`
+  from the JSON, not to tail it.**
+- ⚠ **ENDPOINT READS, FILED PER CARRY-6:** `lastday_price` **639.83** vs 12-16's settled **639.87**
+  = **−$0.040** — **FILED for 2026-12-17 (9th of the series), ranked before being written: 3rd-
+  SMALLEST of nine by magnitude, NOT a record; 5th consecutive negative, which is STILL NOT a
+  direction.** `current_price` **647.80** is a **pre-market print and is NOT filed.** Selftest
+  equity $94,192.90 vs `sleeves` $94,162.20 = **$30.70 apart inside one minute** (3rd such point).
+- ⚠⚠ **THE PRE-MARKET EQUITY GAP SET A RECORD: $94,162.20 vs the $93,376.763167 settled basis =
+  +$785.436833.** **Ranked before being written: largest of the now-ten by magnitude at 1.9294× the
+  prior max (−$407.08) and largest POSITIVE at 2.2151× the prior (+$354.59); 4th consecutive
+  positive.** ⚠ **It is a basis artifact, not a gain** — VOO printed 647.80 pre-market against a
+  639.87 close.
+- ⚠⚠ **CORE'S −10% CONDITION IS WITHIN ONE SESSION OF LAPSING AND THIS MORNING'S PRINT IS ALREADY
+  ABOVE THE LINE — SEE ITEM 17.** Settled 639.87 is **−0.7432%** below the 644.6610 level; the
+  pre-market **647.80 is above it.** **A print is not a close; nothing is concluded.**
 
 ## Carry forward
 
@@ -85,7 +92,7 @@ the percentage fields.
    delta). IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, AND IT HAS DISARMED THE ONLY RUN THAT MAY
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:30–11:41 (r3's offset is NOT
    fixed)**, r4 16:15→**15:15 with the market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**.
-   **38th consecutive early firing (12-16 r4: 15:16 for a 16:15 slot, ~59 min, market OPEN).**
+   **39th consecutive early firing (12-17 r1: 07:01 for an 08:00 slot, ~59 min, pre-market).**
    ⚠ **12-16 CONFIRMS THE NON-UNIFORMITY FROM BOTH SIDES IN ONE DAY: the same offset pushed r2 to
    the wrong side of the bell (barred by §7) and left r3 comfortably inside the session (cost nil).**
    **13th routine-2 PRE-BELL SKIP, ENUMERATED: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08,
@@ -143,23 +150,15 @@ the percentage fields.
    correct pre-bell skip on 11-30→12-04, 12-07, 12-08, 12-09, 12-10.** ⚠ **SEVENTEEN seats have
    papered over it by hand** (12-09: 43 polls; 12-10: 44; 12-14: 44; 12-15: 44; **12-16: 57 polls**, each + a 5-min settle). ⚠⚠ **The
    hold is LOAD-BEARING, not sufficient — it works only while every future seat notices.**
-   ⚠⚠ **12-14 RE-PRICED THE DEFECT UPWARD AND IN THE OTHER DIRECTION: the 15:16 partial read 644.01 against a
-   settled 641.40, so a stamp would have been +2.610 TOO HIGH — the VISIBLE direction (§5.4 sells a position
-   that never fell), where 12-09's −3.92 was the silent one. BOTH directions are now measured on real bars.**
-   **It also mis-stated the day: −0.4626% vs the true −0.7400%, an error of 0.277pp — 3.2× the 11-24 error of
-   0.087pp, so "the hold is cheap insurance" is no longer the right summary of its value.**
-   ⚠⚠ **12-15 RE-PRICED IT AGAIN, TO THE SERIES MAXIMUM, AND IN THE VISIBLE DIRECTION: partial 637.265 at 15:16
-   vs settled 632.88 — a stamp would have been +4.385 TOO HIGH, the LARGEST of the now-14 readings by
-   magnitude (1.1186× the prior record −3.92) and the largest POSITIVE by 1.6801×. It mis-stated the day as
-   −0.4379% against the true −0.9023%, an error of 0.4644pp — 1.68× the 12-14 figure and 5.34× 11-24's.
-   TWO CONSECUTIVE SESSIONS IN WHICH THE HOLD SAVED A MATERIALLY WRONG PUBLISHED FIGURE, AND THE SAVING IS
-   GROWING. THE GUARD IS STILL WHAT IS OWED — the hold works only while every future seat remembers it.**
-   ⚠⚠ **12-16 BREAKS THE "GROWING" FRAMING AND THAT IS THE MORE DANGEROUS DATA POINT: partial 641.195 at
-   15:16 vs settled 639.87 — a stamp would have been only +1.325 too high (10th of 15 by magnitude), and
-   the day was mis-stated by 2.7184% of P&L against 12-15's 0.4644pp. THE SAVING SHRANK. A seat that
-   judges the hold by what it saved on the LAST session concludes it is marginal and stops holding, then
-   meets a +4.385 or −3.92 day with a mid-session stamp. THE JUSTIFICATION IS THE 8.305-WIDE BAND AND THE
-   UNPREDICTABLE SIGN, NEVER THE LAST OBSERVATION.** ✅ Its rough edge
+   ⚠⚠ **BOTH DIRECTIONS AND BOTH MAGNITUDES ARE NOW MEASURED ON REAL BARS:** 12-14 partial 644.01 vs
+   settled 641.40 (**+2.610**, the VISIBLE direction — §5.4 sells a position that never fell — where
+   12-09's −3.92 was the silent one; day mis-stated by **0.277pp**); 12-15 partial 637.265 vs 632.88
+   (**+4.385**, the series maximum at 1.1186× the prior record; day mis-stated by **0.4644pp**, 1.68× the
+   12-14 figure); 12-16 partial 641.195 vs 639.87 (**+1.325**, 10th of 15 by magnitude).
+   ⚠⚠ **12-16 IS THE MORE DANGEROUS DATA POINT PRECISELY BECAUSE THE SAVING SHRANK: a seat that judges the
+   hold by what it saved on the LAST session calls it marginal, stops holding, and then meets a +4.385 or
+   −3.92 day with a mid-session stamp. THE JUSTIFICATION IS THE 8.305-WIDE BAND AND THE UNPREDICTABLE
+   SIGN, NEVER THE LAST OBSERVATION.** ✅ Its rough edge
    (mid-session percentages in the machine-parsed block) is fixed by writing them `pending` — done
    12-08 `5c5debc`, 12-09 `8e2cd7b`, at no cost. **What remains owed is the GUARD.**
 4. ⚠⚠ **A PARTIAL BAR DRIFTS BETWEEN PULLS AND ITS SIGN DEPENDS ON WHEN YOU PULL. NO GATE IS
@@ -170,8 +169,7 @@ the percentage fields.
      **+1.325** (12-16 r4: partial 641.195 at 15:16 vs settled 639.87 — **RANKED BEFORE BEING WRITTEN:
      10th of fifteen by magnitude, NOT a record; 11 of 15 positive**)
      (the last two of the 12-14 pair are partials 644.01/643.55 vs settled 641.40; **+4.385 is 12-15 r4,
-     partial 637.265 at 15:16 vs settled 632.88 — RANKED BEFORE BEING WRITTEN: largest of the fourteen by
-     magnitude at 1.1186× the prior max −3.92, largest POSITIVE at 1.6801× the prior +2.610**). **Spans
+     the series maximum at 1.1186× the prior max −3.92**). **Spans
      +4.385 to −3.92 — an 8.305-wide band, not constant, not converging, not single-signed; 11 of 15
      positive.** ⚠⚠ **BOTH DIRECTIONS NOW SIT AT NEAR-EQUAL MAGNITUDE (+4.385 / −3.92) — that is the
      argument for a GUARD, not for a correction factor.** ⚠⚠ **ANY SEAT QUOTING A RECENT RUN OF SIGNS IS QUOTING A SUPERSEDED LINE — "the
@@ -220,13 +218,12 @@ the percentage fields.
    **19.17%**. ⚠⚠ **And the 12-08 close seat CAUGHT ITSELF MID-CLAIM — "compressed rather than
    grew" was true of one section and FALSE of the file.**
    ⚠ **The only control that has ever worked: do not type a count until after the write, and keep it
-   outside the file it measures.** ⚠ **At the 12-15 seat FOUR superlatives were ranked against their full
-   prior series before being written, and the ranking CHANGED THE WORDING in three of the four:
-   NET −13.97% is 3rd of ten by magnitude and NOT a record (CRWV −19.56%, GEV −17.81% are larger);
-   the −$0.380 `lastday_price` gap IS a record, 1.81× the prior max and 3.30× the prior largest
-   negative; the +$339.73 equity gap is 4th of nine and NOT a record; ORCL's +7.19pp IS the largest
-   of 9(e)'s three.** ⚠⚠ **A superlative that survives ranking and one that dies by it are both
-   this item working — write the RANK, not the adjective.**
+   outside the file it measures.** ⚠ **12-15 ranked FOUR superlatives against their full
+   prior series before writing them and the ranking CHANGED THE WORDING in three. 12-17 ranked four more
+   and only ONE survived: the +$785.436833 equity gap IS a record (1.9294× the prior max); −$0.040
+   `lastday_price` is NOT (3rd-smallest of nine); VOO −3.94% is NOT (3rd of five); 639.87 is the 3rd-lowest
+   of 73 sessions, NOT the lowest.** ⚠⚠ **A superlative that survives ranking and one that dies by it are
+   both this item working — write the RANK, not the adjective.**
 6. ⚠⚠ **`highest_close` IS ENTIRELY UNSTAMPED** — no position has ever carried one. **First-stamp
    basis rule: official `bars --adjustment all` closes only, ONE basis, ONE call; re-pull the window
    and take the max from that pull.** **Never** `current_price`, **never** `lastday_price`, **never**
@@ -254,21 +251,23 @@ the percentage fields.
      ⚠ **12-15's `current_price` 644.83 is NOT filed here — a pre-market print; this series is
      post-bell pulls only.**
    - **`lastday_price` vs prior official close, EIGHT days:** +$0.050 · +$0.100 · +$0.070 · +$0.210 ·
-     −$0.030 · −$0.115 · −$0.010 · **−$0.380 (12-15: 641.02 vs 641.40)**. ⚠⚠ **12-15 IS A RECORD:
-     LARGEST of the eight by magnitude at 1.81× the prior max (+$0.210) and largest NEGATIVE by
-     3.30× (prior −$0.115) — ranked against the full series before being written.** **Fourth
-     consecutive negative, which is STILL NOT a direction.** **Counted once per day — 12-15's −$0.380 was
-     filed by an earlier seat today and is NOT double-counted here; this close seat re-observed the same
-     641.02 against 641.40 and added no entry.**
+     −$0.030 · −$0.115 · −$0.010 · **−$0.380 (12-15, THE RECORD: 1.81× the prior max and 3.30× the
+     prior largest negative)** · **−$0.040 (12-17 r1: 639.83 vs 639.87)**. ⚠ **12-17 ranked before being
+     written: 3rd-SMALLEST of the nine by magnitude, NOT a record; FIFTH consecutive negative, which is
+     STILL NOT a direction.** **Counted once per day — filed here for 2026-12-17 by this seat; a later
+     seat re-observing 639.83 against 639.87 adds NO entry.**
    - **Equity pre-market vs official-close basis, NINE entries:** +$354.59 · +$19.80 · −$267.42 ·
      +$285.25 · −$356.57 · −$407.08 · +$272.87 · +$185.22 ·
-     **+$339.73 (12-15: $93,868.03 vs the $93,528.3040 close basis)**. **4th of nine by magnitude —
-     NO record (−407.08, −356.57 and +354.59 are larger) — and the 3rd consecutive positive.
-     Ranked before being written.** Not single-signed, not converging.
+     +$339.73 ·
+     **+$785.436833 (12-17 r1: $94,162.20 vs the $93,376.763167 close basis)**. ⚠⚠ **12-17 IS A RECORD,
+     ranked before being written: LARGEST of the ten by magnitude at 1.9294× the prior max (−$407.08) and
+     largest POSITIVE at 2.2151× the prior (+$354.59); 4th consecutive positive.** Not single-signed, not
+     converging. ⚠ **It is a BASIS ARTIFACT, not a gain** — VOO printed 647.80 pre-market against a
+     639.87 close, and `qty × 7.93` ≈ the whole gap.
      ⚠ **TWO DATA POINTS, NO SERIES CLAIMED: the selftest and `sleeves` read equity apart INSIDE THE
-     SAME MINUTE — $20.80 on 12-14 ($94,431.61 vs $94,410.81) and $22.78 on 12-15 ($93,845.25 vs
-     $93,868.03), all pre-market.** ⚠ **Two points are not a series and no direction is read into
-     them** — consistent with the endpoint being uncorrectable, not evidence about its size.
+     SAME MINUTE — $20.80 on 12-14, $22.78 on 12-15 and $30.70 on 12-17 ($94,192.90 vs
+     $94,162.20), all pre-market.** ⚠ **Now THREE points, 12-17 the largest — still not a series, and no
+     direction is read into them** — consistent with the endpoint being uncorrectable, not evidence about its size.
    - ⚠⚠ **A CORPORATE ACTION CAN CORRUPT THE BASIS OUTRIGHT, NOT JUST SHIFT IT — SEE ITEM 15.** The
      2026-09-28 VOO ex-dividend silently multiplied every prior close by **0.997432**; a spin-off has
      been measured **inverting the sign.** **`highest_close` and the close it is compared against
@@ -293,7 +292,7 @@ the percentage fields.
 8. ⚠⚠ **FOR THE HUMAN — CORPUS: THE PRESCRIBED ROLLOVER RAN AND IT WAS NOT ENOUGH.**
    `research_log.md` 543,500 → 120,006 B and `journal.md` 242,959 → 42,675 B (both on 12-04). **But
    `positions.md` is 407,296 B describing ZERO positions and `weekly_review.md` is 500,729 B and is
-   explicitly never archived.** ⚠ **Both held EXACTLY flat across 12-16 r1 and r2 — the 14th
+   explicitly never archived.** ⚠ **Both held EXACTLY flat again at 12-17 r1 — the **17th**
    consecutive seat wrote 0 B to `positions.md` (carry-12), and no routine but 5 touches
    `weekly_review.md`. Flat is the ceiling an agent can reach here; neither file can be shrunk by
    any run that has standing to write it.** Step 6 names only `research_log`/`trade_log`/`journal`,
@@ -301,14 +300,15 @@ the percentage fields.
    for `positions.md` (excluded from rollover on the premise that it "only holds open positions",
    false for all 127 days — **now seven runs old and unactioned**); **(2)** a code-enforced cap on
    `state.md`'s `last_run`; **(3)** a rollover or cap for `weekly_review.md`.
-   ⚠⚠ **ON ASK (2) — TEN CONSECUTIVE SEATS COMPRESSED A DAY SECTION AND WATCHED `state.md` GROW
-   ANYWAY, EACH ON ONE SESSION'S NEW MEASURED EVIDENCE ALONE** (12-15 r4 rewrote six items in place,
-   12-16 r1 rewrote nine, and both still grew net). ⚠⚠ **12-16 r2 IS THE FIRST SEAT TO SHRINK IT —
-   56,154 → 53,389 B, −2,765 B — AND THAT IS NOT A COUNTEREXAMPLE, IT IS THE MECHANISM MADE
-   VISIBLE: this seat placed no orders, reached no session and produced essentially ONE new fact
-   (a 13th skip, a 36th early firing), so there was nothing arriving to displace the prose it
-   squeezed out. THE LEVER WORKS ONLY ON A DAY THAT MEASURES NOTHING, which is exactly the day
-   nobody needs it. A code-enforced cap is still the only fix that survives a busy session.**
+   ⚠⚠ **ON ASK (2) — ELEVEN OF THE LAST TWELVE SEATS COMPRESSED A DAY SECTION AND WATCHED `state.md`
+   GROW ANYWAY, EACH ON ONE SESSION'S NEW MEASURED EVIDENCE ALONE.** 12-15 r4 rewrote six items in
+   place, 12-16 r1 rewrote nine, **12-17 r1 rewrote eight (items 1, 3, 4, 5, 6, 9a, 10, 17) and STILL
+   GREW NET** — six theses and four ranked measurements arrived and displaced everything squeezed out.
+   ⚠⚠ **12-16 r2 remains the ONLY seat to shrink it (56,154 → 53,389 B), AND THAT IS NOT A
+   COUNTEREXAMPLE, IT IS THE MECHANISM MADE VISIBLE: it placed no orders, reached no session and
+   produced essentially ONE new fact, so nothing was arriving to displace the prose it squeezed out.
+   THE LEVER WORKS ONLY ON A DAY THAT MEASURES NOTHING, which is exactly the day nobody needs it. A
+   code-enforced cap is still the only fix that survives a busy session.**
    ⚠ **The before/after byte counts live in the run output and commit message, NOT here —
    item 5's only control that has ever worked is to keep a count outside the file it measures.**
    ⚠ **The rejected theses are this system's most valuable output, which is why an agent must not
@@ -321,10 +321,10 @@ the percentage fields.
    relatively.** ⚠⚠ **THE BENCHMARK CAN FAIL ITS OWN ABSOLUTE TEST, AND ITS VERDICT IS UNSTABLE
    SESSION-TO-SESSION — `move --symbol VOO --sessions 5`, three sessions running: 12-11 679.43 →
    646.845, −4.80%, `true`; 12-14 669.27 → 648.44, −3.11%, `false`; 12-15 662.82 → 641.40, −3.23%,
-   `false`; ⚠⚠ 12-16 665.67 → 632.88, −4.93%, `true`** — fail, pass, pass, FAIL on rolled windows
-   and NO new information. ⚠⚠ **−4.93% is the LARGEST of the four by magnitude (ranked before being
-   written: 1.0271× the prior max −4.80%), and the benchmark now fails its own absolute test in TWO
-   of four readings.** At −4.93% a candidate down 8.93% "passes" relatively; at −3.23%, one down
+   `false`; 12-16 665.67 → 632.88, −4.93%, `true` (LARGEST of the series by magnitude); ⚠⚠ 12-17
+   666.11 → 639.87, −3.94%, `false`** — fail, pass, pass, FAIL, pass on rolled windows and NO new
+   information. ⚠ **12-17 ranked before being written: 3rd of the five by magnitude, NOT a record.**
+   The benchmark fails its own absolute test in **two of five** readings. At −4.93% a candidate down 8.93% "passes" relatively; at −3.23%, one down
    7.23% does. **The relative leg is
    loose, not tight, in every configuration measured — it is NOT a drop-in tightening, and whatever
    the fix is, it cannot be a leg whose sign flips when the window rolls.**
@@ -341,11 +341,13 @@ the percentage fields.
    +2.43%/`false` on 12-08 → −4.09%/`true` on 12-09 on an UNCHANGED event.**
    **(c) An M&A spread is indistinguishable from a news move** (COHR/LITE) — a deal spread widens, a
    stale news move decays.
-   **(d) THE COMPLEMENT — a clean PASS in front of a structurally dead candidate**, now **NINE
-   sessions running**: 12-04 DOW/WLK; 12-07 TTEK/TXT; 12-08 ALB/AMD/HPE; 12-09 AVAV; 12-10 CDNS;
-   12-11 ×3 (LHX −1.43%/+3.37pp, AMZN −3.42%/+1.38pp, VST −1.54%/+3.26pp — equals 12-08's three);
-   12-14 DVA (−2.98%/+0.13pp); ⚠ **12-15 ORCL (+3.96%/`false` absolute) — though ORCL also appears
-   under (e), so it is one event counted in two columns, not two defects.**
+   **(d) THE COMPLEMENT — a clean PASS in front of a structurally dead candidate**, **NINE sessions
+   running** and then a break: 12-04 DOW/WLK; 12-07 TTEK/TXT; 12-08 ALB/AMD/HPE; 12-09 AVAV; 12-10 CDNS;
+   12-11 ×3 (LHX −1.43%/+3.37pp, AMZN −3.42%/+1.38pp, VST −1.54%/+3.26pp); 12-14 DVA (−2.98%/+0.13pp);
+   12-15 ORCL (+3.96%/`false`, though ORCL also appears under (e) — one event in two columns, not two
+   defects). ⚠⚠ **12-16 AND 12-17 ADD NO INSTANCE AND THE REASON MATTERS: both runs identified NO
+   Company B at all, so no priced-in call was spent and the filter had nothing to pass or fail. A
+   two-session gap in this series is NOT the defect receding — it is the funnel dying one stage earlier.**
    **(e) The two columns can DISAGREE in the direction of REJECTING** — 12-07 RTX +3.95% passes
    absolute, fails relative (+4.06pp); 12-09 HPQ +2.05% / +4.10pp is the second; ⚠⚠ **12-15 ORCL
    +3.96% (94.805 → 98.56) passes the absolute column by 0.04pp while sitting +7.19pp over the
@@ -366,7 +368,7 @@ the percentage fields.
    ⚠ **§4 as written decides every rejection; the relative column is evidence, NEVER the test.**
    ⚠ **Until item 15(1) ships, any seat running `move` must read `from_close` and `to_close`, not
    the flag — and today it must also know the benchmark is contaminated.**
-10. ⚠⚠ **SPEND A QUERY TO ASK, NOT TO CONFIRM.** **TWELVE consecutive sessions** in which a source, not
+10. ⚠⚠ **SPEND A QUERY TO ASK, NOT TO CONFIRM.** **THIRTEEN consecutive sessions** in which a source, not
     the agent's discipline, stopped a manufactured thesis (12-02 ROK/TER/SYM; 12-03 ×2; 12-04 LYB;
     12-07 NAND and NVDA; 12-08 Kemerton and LGES; 12-09 ×2; 12-10 EXPD; ⚠⚠ **12-11 ×2 — the CEG
     drill, written to SIZE a new nuclear PPA, returned "the December 10–11 articles appear to be
@@ -429,26 +431,36 @@ the percentage fields.
     for a five-session window but an effect too FAR OUT for a two-quarter horizon (reported 2031
     production, ~17 quarters). Both failures come from a fixed window against an event whose clock
     is not.**
+    ⚠⚠ **12-17 ×3 — A SECOND CONSECUTIVE THREE-NULL SESSION, AND THE THIRD NULL IS A NEW KIND:** the
+    Micron-supplier drill returned *"they do not name specific publicly traded U.S. companies supplying
+    equipment, materials, construction, or electrical/mechanical contracting … naming likely vendors
+    would be inference"*; the cross-event beneficiary drill returned *"No such different publicly traded
+    U.S. company is explicitly named"*; and the **regulatory/award sweep went to the PRIMARY SOURCE and
+    found that NONE of six final rules published 12-16→17 names a publicly traded US company** — a null
+    from the Federal Register itself, not from news coverage of it.
+    ⚠⚠ **12-17 ALSO ADDS THE PUREST "DISCLOSURE AGAINST IMPLICATION" OF THE SERIES: the Apple/Micron
+    memory agreement is a MEMORY-SHORTAGE headline whose own scope says it "does not cover the main
+    system memory that is in short supply", and whose product is memory for Apple's 5G CELLULAR MODEMS.
+    The one reading that makes it a supply-chain event is foreclosed by the agreement itself.** ⚠ **And
+    the $8.5B is revenue INTO Micron, not procurement out of it — the Cloudflare $7.9B lesson, one week
+    old, in a new ticker. Only the >$1B Manassas capex, phasing undisclosed, could reach a vendor.**
+    ⚠⚠ **AND A QUERY-DISCIPLINE FAILURE WORTH ONE LINE: of 12-17's six queries ONE WAS A WASTED
+    DUPLICATE** — the beneficiary drill was piped to `tail`, which cut the `answer` field, so the
+    identical prompt was re-sent. **Extract `answer` from the JSON; do not tail it.** A budget spent
+    twice on one question is indistinguishable, in a log, from two questions asked.
     ⚠ **Sweeps that require a source to NAME a beneficiary return explicit nulls on some days and
-    find things on others — 12-09 ×2, 12-10 ×2, 12-11 ×3 (the second-order sweep, the guidance/
-    capacity sweep, and the Nscale drill asked directly), 12-16 ×3. Read such a null as "the window held no §4
-    structure", NOT as "the sweeps need loosening."**
+    find things on others — 12-09 ×2, 12-10 ×2, 12-11 ×3, 12-16 ×3, 12-17 ×3. Read such a null as "the
+    window held no §4 structure", NOT as "the sweeps need loosening."**
     ⚠ **The surviving funnel point: a disciplined filter and a never-exercised execution path produce
     an identical log. Zero accepted has never once been tested against a real BUY intent, because no
     plan has ever carried one. Do not read the funnel as validated OR as broken.**
-    ⚠⚠ **THE DENOMINATOR IS 383 AS OF 2026-12-16, AND IT WAS RECOUNTED, NOT INCREMENTED.** Fresh count
-    at the 12-16 seat: archives **87 + 129 + 103 = 319** plus **65** live, **less the one template
-    header = 383**; `grep -ciE 'verdict: *accept'` → **0** across the live file and all three
-    archives. It reconciles with the increment (378 + 5), so both methods AGREE. **383 theses, 0
-    accepted.** *(The 12-15 recount below is superseded, kept for the method:)*
-    Fresh count of `^### T-` headers at this seat: archives **87 + 129 + 103 = 319** plus **60** in
-    the live December file, **less the one template header = 378.** ⚠ **It also reconciles with the
-    increment (367 at 12-11 + 5 on 12-14 + 6 on 12-15 = 378), so the two methods AGREE** — but the
-    recount is the authority, per the item-14 lesson that an inherited count drifts from its own
-    enumeration. ⚠ **"Not recountable from a shallow clone" was true of the PROVENANCE and false of
-    the TOTAL: the archives are in the clone and were counted.** **378 theses, 0 accepted.**
-    ⚠ **RE-COUNTED INDEPENDENTLY AT THE 12-15 CLOSE SEAT: archives 319 + live 60 − 1 template = 378, and
-    `grep -ciE 'verdict: *accept'` → 0. Two independent recounts on the same day AGREE.**
+    ⚠⚠ **THE DENOMINATOR IS 389 AS OF 2026-12-17, AND IT WAS RECOUNTED, NOT INCREMENTED.** Fresh count
+    at this seat: archives **87 + 129 + 103 = 319** plus **71** live, **less the one template header =
+    389**; `grep -ciE 'verdict: *accept'` → **0** across the live file and all three archives. It
+    reconciles with the increment (383 + 6), so both methods AGREE. **389 theses, 0 accepted.**
+    ⚠ **The recount is the authority, per the item-14 lesson that an inherited count drifts from its own
+    enumeration.** ⚠ **"Not recountable from a shallow clone" was true of the PROVENANCE and false of the
+    TOTAL: the archives are in the clone and were counted.**
 11. ⚠⚠ **`main` IS EVENTUALLY CONSISTENT. CHECK THE CONTENT, AND IF IT IS MISSING, WAIT AND
     RE-CHECK — DO NOT REACH FOR A MANUAL PUSH.** *(Tightened in place 12-15 per item 8(2); every
     measured fact retained.)*
@@ -484,8 +496,8 @@ the percentage fields.
 12. ⚠ **`positions.md`'s absent-seat ordinal runs on two irreconcilable schemes** (note chain
     89→90→91→93→94 vs the 2026-11-23 digest header's 103·104·105). **Flagged, not resolved** —
     silently renumbering a disputed counter destroys the evidence that it was disputed.
-    ⚠⚠ **SIXTEEN CONSECUTIVE SEATS HAVE NOW WRITTEN 0 B DELIBERATELY (the 12-16 close seat is the
-    sixteenth), BREAKING AN ELEVEN-SEAT CONVENTION — READ THE ABSENCE CORRECTLY.** Prior seats appended a "nothing to reconcile" note;
+    ⚠⚠ **SEVENTEEN CONSECUTIVE SEATS HAVE NOW WRITTEN 0 B DELIBERATELY (12-17 r1 is the
+    seventeenth), BREAKING AN ELEVEN-SEAT CONVENTION — READ THE ABSENCE CORRECTLY.** Prior seats appended a "nothing to reconcile" note;
     those notes are much of why the file is **406,106 B describing zero positions** (re-measured
     2026-12-15) and why 167 of
     ~168 field-name matches are prose. ⚠ **Step 6 of routine 1 says "update `sell_rule_status` for
@@ -594,9 +606,16 @@ the percentage fields.
     c 639.87, h 641.84), unlike 12-14 and 12-15.
     ⚠ **And it is NOT a `highest_close` stamp.** 716.29 was computed here for a §5-exempt position that
     `positions.md` deliberately does not track; **no mark was written and none is owed.**
-    ⚠ **A PRINT IS NOT A CLOSE, AND 12-16 RE-PROVED IT FROM THE OTHER SIDE: at 15:16 the partial 641.195
-    AND the day's high 641.84 both sat below 644.6610, so "it extends" looked settled 44 minutes out —
-    and it WAS. Being right by luck is not being right by method; a +0.75% final 44 minutes flips it.**
+    ⚠ **A PRINT IS NOT A CLOSE. 12-16 PROVED IT FROM ONE SIDE:** at 15:16 the partial 641.195 AND the
+    day's high 641.84 both sat below 644.6610, so "it extends" looked settled 44 minutes out — and it WAS.
+    **Being right by luck is not being right by method.**
+    ⚠⚠ **12-17 r1 PROVES IT FROM THE OTHER SIDE, AND THAT IS THE DIRECTION THAT MISLEADS: the pre-market
+    print 647.80 is ABOVE 644.6610, so a seat reading the print alone would record the condition as
+    LAPSED. IT HAS NOT LAPSED** — the settled basis is still **639.87, −0.7432% below the line.**
+    **NOTHING IS CONCLUDED FROM A PRE-MARKET PRINT, in either direction.** The open and close seats hold
+    the real answer. ⚠ **Re-derived at the 12-17 seat from ONE fresh `bars --days 160 --adjustment all`
+    pull: high 716.29 (2026-10-06) and entry-date close 708.88 both UNCHANGED; 639.87 is the 3rd-lowest of
+    the 73 sessions (632.88 lowest, 635.01 second). No mark was written and none is owed.**
 
 18. ⚠⚠ **FOR THE HUMAN — THE BOOK IS AHEAD OF ITS BENCHMARK AND NONE OF IT IS THE STRATEGY.**
     **RE-DERIVED AT THE 12-16 CLOSE SEAT from a fresh 120-bar `--adjustment all` pull, not read off this
@@ -608,7 +627,7 @@ the percentage fields.
     volatility, not stock selection.** (12-15's +3.4056pp is superseded.) **The whole excess is
     ~32.13% of the book sitting in cash through a falling market.** §1's objective is being met **by the
     residual, while the satellite sleeve the strategy is actually about has never opened a
-    position** — **132 idle days, 383 theses, 0 accepted.**
+    position** — **133 idle days, 389 theses, 0 accepted.**
     ⚠ **A run that reports "ahead of benchmark" without that sentence reports a true number and a
     false impression.** The cash is not a position; it is the absence of one. **This is a question
     about the strategy, not a defect to fix in code — it belongs in the Friday review.**
