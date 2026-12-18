@@ -18,8 +18,8 @@ queue prose alone — item 8(2) is the fix. Rewriting the queue in place is the 
 actually has, and it is not repeatable indefinitely.**
 
 ```
-last_run: 2026-12-18 08:36 ET 2-market-open-execution — fired 54 min pre-bell with is_open false and both clock dates today, plan fresh and empty on all three axes, so nothing was placed and the §7 skip was logged.
-prior_run: 2026-12-18 07:01 ET 1-premarket-research — six theses written and all six rejected on published facts, gates all open, core in band, zero intents on the plan.
+last_run: 2026-12-18 11:30 ET 3-midday-management — market open and reached in-session, zero open satellite positions so §5 had no operand, no backfill owed, zero exits and zero orders.
+prior_run: 2026-12-18 08:36 ET 2-market-open-execution — fired 54 min pre-bell with is_open false and both clock dates today, plan fresh and empty on all three axes, so nothing was placed and the §7 skip was logged.
 week_of: 2026-12-14
 new_positions_this_week: 0
 consecutive_closed_losses: 0
@@ -27,63 +27,62 @@ circuit_breaker: INACTIVE
 halt_triggered_at: none
 core_established: true
 core_ticker: VOO
-core_pct: 68.5029
+core_pct: 68.8637
 satellite_pct: 0.0
-cash_pct: 31.4971
+cash_pct: 31.1363
 open_thesis_ids: none
 ```
 
-⚠⚠ **SLEEVE BASIS — PRE-MARKET PRINT, NOT A SETTLED CLOSE.** Core **$65,246.757523** + cash
-**$30,000.00** = equity **$95,246.757523** off VOO **658.75**. ⚠ **The settled basis to inherit for
-any §5.4 or §2 arithmetic is still 12-17's: core $65,452.773851 / equity $95,452.773851 / core
-68.5708% off the 660.83 official close** — no close has printed since. This print reads
-**−$206.016328** against it, of which **−$99.542477 is drift inside today's own pre-market session**
-(carry-6). ⚠ No code reads the percentage fields.
+⚠⚠ **SLEEVE BASIS — MID-SESSION PRINT, NOT A SETTLED CLOSE.** Core **$66,350.549425** + cash
+**$30,000.00** = equity **$96,350.549425** off a VOO print of **669.8942** (`sleeves`). ⚠ **The settled
+basis to inherit for any §5.4 or §2 arithmetic is still 12-17's: core $65,452.773851 / equity
+$95,452.773851 / core 68.5708% off the 660.83 official close** — no close has printed since, and
+today's session is still running. ⚠⚠ **THE +$897.775574 GAP TO THAT BASIS IS NOT FILED IN EITHER
+CARRY-6 SERIES: that series is pre-market and post-bell pulls only, and a MID-SESSION equity is
+neither.** It is a basis artifact in full — `qty × (669.8942 − 660.83)` accounts for every cent.
+⚠ **Two pulls one call apart disagreed by 0.0808 on price** (`sleeves` 669.8942 vs `positions`
+669.9750, i.e. market_value $66,350.549425 vs $66,358.552367) — **a live tape moving between calls,
+not a reconciliation failure; the figures above are the `sleeves` pull throughout.** ⚠ No code reads
+the percentage fields.
 
 ---
 
-## Where things stand (2026-12-18 08:36 ET, routine 2 — PRE-BELL, NO SESSION REACHED)
+## Where things stand (2026-12-18 11:30 ET, routine 3 — MARKET OPEN, NO OPERAND)
 
 - ✅ **Selftest 5/5, exit 0.** `TRADING_ENABLED: true` (LIVE, paper), `trading_blocked: false`,
   `control.md` Notes **(none)**, `HALT_CLEARED_AT: none` — **breaker INACTIVE, streak 0**, weekly
   counter **0 of 3**. `alerts.md` Open incidents **(none)**.
-- ⚠⚠ **MARKET CLOSED — NOTHING WAS PLACED, AND §7 IS THE REASON.** `clock` 08:35:54 → `is_open:
-  false`, `next_open` **09:30**, `next_close` 16:00, **both dates TODAY** = the pre-market signature
-  (carry-4). **54 minutes pre-bell. 15th consecutive routine-2 pre-bell session (carry-1/13).**
-- ✅ **STALENESS GATE PASSED — `plan_date: 2026-12-18` = today.** No `stale-plan` alert owed and none
-  posted. ⚠ **The plan was FRESH and still carried nothing**, so the skip cannot be read as a
-  stale-plan refusal (the confound 12-17 first ruled out).
-- **PLAN WAS EMPTY ON ALL THREE AXES: ZERO BUY, ZERO SELL, NO REBALANCE.** Step 4 had no SELL
-  operand, Step 5 had no BUY intent to revalidate (**no `move` call spent, none owed**), Step 6
-  placed nothing. ⚠⚠ **Carry-13's branch therefore DECIDED NOTHING AGAIN — holding to the bell
-  would have placed EXACTLY THE SAME NOTHING. The 15th session that cannot test it.**
-- ✅ **LEDGER AND BROKER AGREE — RECONCILED BEFORE ANY ORDER WOULD HAVE BEEN CONSIDERED.**
-  `grep -ci 'status: *open' positions.md` → **0**; `positions` → one **VOO** row, 99.046311231 sh @
-  706.74, the §5-exempt core; `orders --status open` → **`[]`**. ⚠ **0 B written to `positions.md`,
-  22nd consecutive seat** (carry-12) — the reconciliation was DONE and both sides agreed.
-- ✅ **§3 CORE BOOTSTRAP SKIPPED CORRECTLY.** `core_established: true` → Step 3's one-time path does
-  not run. **No `--core` buy was placed and none was owed.**
-- **§2 IN BAND AND STRUCTURALLY SO — NO REBALANCE INTENT, ON THIS SEAT'S OWN LIVE CALL.** `sleeves`
-  → core **68.5%** ($65,246.757523 / equity $95,246.757523), `core_in_band: true`,
-  `rebalance_needed: false`; the **$1,425.97** delta is distance to the 70% **target**, not a breach.
-  ⚠⚠ **A 54-MINUTE WAIT COULD NOT HAVE CHANGED THE §2 VERDICT: the 65% floor needs VOO at 562.5074
-  (−14.61%), the 75% ceiling 908.6658 (+37.94%).** Floor margin **$9,532.471809**, both carry-16
-  forms agreeing to the cent.
-- ⚠ **EQUITY GAP FILED AS DRIFT, NOT AS A 12TH ENTRY** (carry-6, one per day; today's is r1's
-  −$106.473851): **−$206.016328** against the settled basis, **−$99.542477 in 95 minutes**, fully
-  accounted for by `qty × (658.75 − 659.755)`. **A BASIS ARTIFACT, NOT A LOSS.**
-- ⚠ **NOTHING WAS CONCLUDED FROM THE 658.75 PRINT** (carry-17): a pre-market `current_price` is
-  **not** filed in carry-6's post-bell series, **not** a `highest_close` operand, **not** a §5.4
-  basis. `lastday_price` 660.95 was already filed once today at r1 (+$0.120).
-- ⚠⚠ **§5 HAD NO OPERAND AND THAT IS A COMPLETE RESULT.** Zero satellite positions → nothing for any
-  of the four rules to reach, **no `sell_rule_status` written and none owed**. `highest_close` field
-  count still **1** (`positions.md:53`, the template's `0.00 (as of YYYY-MM-DD)`).
-- ⚠⚠ **CORE IS §5-EXEMPT — DO NOT SELL CORE** (carry-17). Unrealised **−$4,753.23 / −6.79%** on the
-  706.74 entry. **No fresh `bars` pull was made and none is owed** — no close has printed since
-  12-17's settled 660.83, so r1's re-derivation stands unaltered.
+- ✅ **MARKET OPEN AND THE SESSION WAS REACHED.** `clock` 11:30:51 → `is_open: true`, `next_close`
+  **16:00 today**, `next_open` **2026-12-21** (Monday) = the in-session signature. **The ~59-min early
+  fire cost NOTHING at this seat** — carry-1's point exactly: the same offset that strands r2 on the
+  wrong side of the bell leaves r3 comfortably inside the session. **45th early firing, 0 harm here.**
+- ⚠⚠ **§5 HAD NO OPERAND AND THAT IS A COMPLETE RESULT, NOT A SKIPPED STEP.** Zero satellite positions
+  → **Steps 2, 3, 4 and 5 all unreached for want of an operand.** `grep -ci 'status: *open'
+  positions.md` → **0**; `positions` → one **VOO** row, 99.046311231 sh @ 706.74, the §5-exempt core,
+  **struck from the working list per Step 3, not cleared**; `orders --status open` → **`[]`**.
+- ✅ **STEP 2 OWED NO BACKFILL, BY *ABSENCE* NOT *CURRENCY*** (carry-6's distinction, the one the
+  prompt makes it easy to collapse). `highest_close` field count still **1** — `positions.md:53`, the
+  template's `0.00  (as of YYYY-MM-DD)`. **No `(as of …)` date exists to compare against the last
+  trading day (2026-12-17), so the field is ABSENT, not stale. No `bars` call spent, none owed.**
+- **ZERO EXITS, ZERO ORDERS, NOTHING IN §7 LIMBO.** No `perplexity` call was spent on §5.1 — it needs
+  a written invalidation condition to test against, and there is none. ⚠ **This routine is exits-only
+  by construction: no position was opened and none could be.**
+- **§2 IN BAND AND STRUCTURALLY SO, ON THIS SEAT'S OWN LIVE CALL.** `sleeves` → core **68.86%**
+  ($66,350.549425 / equity $96,350.549425), `core_in_band: true`, `rebalance_needed: false`; the
+  **$1,094.84** delta is distance to the 70% **target**, not a breach. **Floor needs VOO at 562.5074
+  (−16.03% from the 669.8942 print), ceiling 908.6658 (+35.64%); floor margin $10,636.2637**, carry-16's
+  solved form (2.857× = 1/0.35, a constant). ⚠ **§2's rebalance is routine 2's decision, reported here.**
+- ⚠⚠ **CORE IS §5-EXEMPT — DO NOT SELL CORE** (carry-17). Unrealised **−$3,641.44 / −5.202%** on the
+  706.74 entry. ⚠ **The §5.3/§5.4 lapse figures are NOT re-derived at this seat and are NOT claimed as
+  fresh: no close has printed since 12-17's settled 660.83, so a re-pull would return the identical
+  window.** Arithmetic re-checked against the inherited basis only (high **716.29**, entry-date close
+  **708.88**): 660.83 sits **+16.1690 above** the 644.6610 −10% level and **+3.5618 above** the
+  657.2682 −7% level. **Both still un-met. The 669.975 mid-session print concludes NOTHING in either
+  direction** (carry-17's fifth such print).
 - ⚠ **NO PUSH NOTIFICATION SENT, DELIBERATELY** — carry-1's threshold is **a NEW cost, not another
-  instance**, and this session found the day identical to its 14 predecessors: empty plan, zero
-  realised cost. **4th consecutive silent session on the schedule fault.**
+  instance**, and this seat found the schedule fault costing nothing at r3 for the Nth time: market
+  open, no operand, zero realised cost. **5th consecutive silent session.** ⚠ **Nothing this seat found
+  needs a human today** — an empty ledger managed correctly is the quiet outcome, not a finding.
 
 ## Carry forward
 
@@ -91,7 +90,7 @@ any §5.4 or §2 arithmetic is still 12-17's: core $65,452.773851 / equity $95,4
    delta). IT HAS BROKEN THE ORDERING BETWEEN ROUTINES, AND IT HAS DISARMED THE ONLY RUN THAT MAY
    TRADE.** r1 08:00→**07:01**, r2 09:35→**08:36**, r3 12:30→**11:30–11:41 (r3's offset is NOT
    fixed)**, r4 16:15→**15:15 with the market OPEN**, r5 16:45→**15:45, 15 min BEFORE the bell**.
-   **44th consecutive early firing (12-18 r2: 08:36 for an 09:35 slot).**
+   **45th consecutive early firing (12-18 r3: 11:30 for a 12:30 slot).**
    ⚠ **12-16 CONFIRMS THE NON-UNIFORMITY FROM BOTH SIDES IN ONE DAY: the same offset pushed r2 to
    the wrong side of the bell (barred by §7) and left r3 comfortably inside the session (cost nil).**
    **15th routine-2 PRE-BELL SKIP, ENUMERATED: 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08,
@@ -185,7 +184,9 @@ any §5.4 or §2 arithmetic is still 12-17's: core $65,452.773851 / equity $95,4
      on the seventh — "o and h are always final" was a description of six sessions, never a rule.**
    - ⚠ **`clock` is the only correct gate** (one call, no wait): **post-bell = `is_open: false` with
      both dates on TOMORROW; pre-market carries TODAY.** Re-confirmed **12-18 07:01:17**, both dates
-     2026-12-18 (pre-market).
+     2026-12-18 (pre-market); **and the IN-SESSION signature re-confirmed 12-18 11:30:51 —
+     `is_open: true` with `next_open` on the NEXT trading day (2026-12-21), the one reading that
+     neither a pre-market nor a post-bell clock can produce.**
    - ⚠⚠ **STANDING INSTRUCTION, ANY ROUTINE-4 SEAT FIRING MID-SESSION: pull the partial FIRST, label
      it `diagnostic — stamps nothing`, hold, then add the gap here.** It is the only reason −3.92 and
      +1.215 exist as numbers rather than as silently wrong marks.
@@ -264,7 +265,7 @@ any §5.4 or §2 arithmetic is still 12-17's: core $65,452.773851 / equity $95,4
    - ⚠⚠ **COUNT THE RIGHT THING.** Prose occurrence counts disagree and **rise every run that
      describes the field**, so they never settle. **Exactly ONE match is a `highest_close:` FIELD
      line** (`positions.md:53`, the template's `0.00 (as of YYYY-MM-DD)`) — re-checked 12-15 through
-     **12-18 r2**, still one. **The prose count is noise; the field count is the only one Step 2 acts
+     **12-18 r3**, still one. **The prose count is noise; the field count is the only one Step 2 acts
      on.**
      ⚠⚠ **THE DISTINCTION THE ROUTINE-4 PROMPT TURNS ON, BECAUSE IT IS EASY TO COLLAPSE: "no mark was
      updated" and "every mark is current" are the SAME file state here and MEAN OPPOSITE THINGS. With
