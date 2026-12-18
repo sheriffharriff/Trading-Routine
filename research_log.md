@@ -51,6 +51,276 @@ single most common way a plausible-sounding connection gets mistaken for an oppo
 ---
 
 ## Entries
+### 2026-12-18 (07:01 ET) — event survey (funnel, pre-thesis)
+
+Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$95,346.30**). `clock`
+**07:01:17** — `is_open: false`, `next_open` **2026-12-18T09:30:00-05:00**, `next_close`
+**2026-12-18T16:00:00-05:00**. ⚠ **BOTH DATE FIELDS CARRY TODAY = the pre-market signature, NOT a
+holiday**; `next_close` 16:00 confirms a full 6.5-hour session.
+
+**Queries spent: 6, and ONE MAY HAVE BEEN SPENT TWICE — recorded as UNRESOLVABLE, not as free.**
+The steel drill was first launched inside a *backgrounded compound command* that assigned its output
+path as a shell variable; the job exited 1, and because the re-run overwrote the same path there is no
+way to tell from this clone whether the first attempt reached the API. ⚠⚠ **This is carry-10's
+query-discipline failure on its SECOND consecutive day FROM A DIFFERENT CAUSE** — 12-17 was `tail`
+cutting the `answer` field, today is shell-variable scope. **The generalisation is the one worth
+keeping: a query whose output path is not an absolute literal is a query you cannot prove you spent
+once.** ⚠ A second file (`q4`) landed at the filesystem root for the same reason; removing it was
+blocked by a safety check and it is still there.
+
+**ONE OF THE SIX RETURNED AN EXPLICIT NULL, AND IT IS THE ONE THAT WOULD HAVE NAMED A COMPANY B** — the
+cross-event beneficiary sweep, worded to let the source answer "none", returned *"No. The available
+reporting does not explicitly identify a different publicly traded U.S. company with a market
+capitalization above $10 billion that would gain revenue or reduce costs directly within the next two
+quarters."* Per carry-10 that reads as *"the window held no §4 structure"*, **not** as *"the sweeps need
+loosening."* **16th consecutive session in which a SOURCE, not the agent's discipline, stopped a thesis.**
+
+⚠⚠ **TWO OF THE SIX DID SOMETHING RARER AND MORE USEFUL: THEY RETURNED THE MECHANISM RUNNING BACKWARDS.**
+The Micron capex drill established that first-half FY2027 capex is **~$24B, DOWN from a prior ~$25B**
+(timing-related), and the Marcy drill dated **production to 2031** with the 2028 date belonging to a
+*pilot line in leased Wolfspeed cleanroom space*. **A seat that read only the two headlines — "$25B plant"
+and "record results" — builds the exact thesis the filings kill.** Carry-10's standing failure mode, met
+again.
+
+**The window's disclosed inventory:** **Micron** FQ1 record results (~$63.6B revenue per the deck) with
+FQ2 guided to **$68B ±$1.5B** (LSEG average $67.64B) and adjusted EPS **$43.50** vs $42.22 consensus —
+**shares −2.5% to −5% after hours anyway**, on costs and on flagged near-term **NAND risks and elevated
+China consumer inventories**; a **$25B advanced-packaging plant at Marcy, NY** (production **2031**;
+~3,000 jobs) plus a **$600M Wolfspeed arrangement** ($200M equity investment + leased cleanroom for a
+2028 pilot) and **ASML** named for DUV/EUV supply *"through the end of the decade."* **Nucor** guided Q4
+diluted EPS to **$6.70–$6.80** vs **$5.80** in Q3 and **$1.64** a year earlier, attributed to **higher
+steel-mill average selling prices partly offset by lower volumes**; its strong-nonresidential-demand
+commentary refers to **2027**, not Q4. **Block** took a **three-year DOJ deferred prosecution agreement**
+and **$764.4M** payment (after a $200M credit) over 2019–2023 Cash App AML controls, with **no external
+monitor**. **TotalEnergies and NextDecade** signed a **Train 6 / RG2 framework** for three more 6-mtpa
+trains at Rio Grande LNG — **no dollar value, closing subject to approvals**. Defense awards dated 12-17:
+**LMT** $90M Army NGC2 OTA ceiling and a Guam battle-management prototype **up to $135M**; **NOC** a
+multiyear B-2 tailpipe sustainment contract, value not disclosed; **Planet Labs** a *"seven-figure"* Navy
+prime contract; **Fincantieri** (not US-listed) $1.2B for four Navy medium landing ships; a SOCOM
+**$2.6B/7-year** services award split across **15 unidentified firms**. **Texas** grid reviews for **136
+data centers** delayed under a state review order — **with suppliers reporting cloud orders NOT cut and
+near-term shipments holding up.** Macro: weekly jobless claims **181,000**, −14,000, **explicitly
+caveated as distorted by cyberattacks that took state systems offline**; November **import prices rose
+unexpectedly** as food and AI-related capital goods outweighed fuel declines; economists cited put
+November core PCE at **+0.2% m/m, 3.3% y/y** — **estimates, not reported results**.
+
+⚠⚠ **MU, AAPL, NUE, XYZ, TTE and WOLF are the first-order names §4 excludes.** **Benchmark context only:**
+`move --symbol VOO --sessions 5` → `from_close` **646.845**, `to_close` **660.83**, **+2.16%**,
+**`priced_in: false`** — printed as `from_close`/`to_close` per carry-15(2). ⚠⚠ **Carry-9(a), SIXTH
+reading, and it is the FIRST POSITIVE of the six:** 12-11 −4.80% `true` · 12-14 −3.11% `false` · 12-15
+−3.23% `false` · 12-16 −4.93% `true` · 12-17 −3.94% `false` · **12-18 +2.16% `false`**. **Ranked before
+being written: +2.16% is the SMALLEST of the six by magnitude.** ⚠ **And it inverts carry-9(a)'s own
+worked example in one session: with the index now UP 2.16%, a candidate up 6.16% fails the absolute test
+and passes a relative one — the configuration the item says makes the relative leg LOOSE rather than
+tight, observed rather than argued.** ⚠ `to_close` **660.83** is yesterday's settled close — a pre-market
+run adds no session.
+
+---
+
+### T-2026-12-18-01 — the advanced-packaging / semicap / construction tier ← Micron's $25B Marcy NY plant and record FQ1 results — REJECTED
+**Company A / the news:** Micron reported record FQ1 FY2027 results and guided FQ2 revenue to $68B ±$1.5B
+vs an LSEG average of $67.64B, and announced a **$25B advanced-packaging (HBM) facility at Marcy, New
+York** (Reuters, 2026-12-17; Micron IR release; Q1FY27 prepared remarks and earnings deck).
+**Company B / the candidate:** the US-listed wafer-fab-equipment and fab-construction tier — **LRCX,
+AMAT, KLAC** — plus any named construction contractor.
+
+**1. Mechanism (one sentence):**
+> Micron's $25B Marcy build and raised FQ2 outlook cause the memory-systems revenue line of US wafer-fab
+> equipment suppliers to rise because a new HBM packaging fab must be tooled before it can produce.
+
+**2. Dollar path:** NOT ESTABLISHED, AND THE SOURCES RUN THE OTHER WAY. The drill returned that Micron
+**lowered** first-half FY2027 capex to **~$24B from a prior ~$25B** (described as timing; second-half
+unchanged), with FQ1 net capex **$11.73B** and FQ2 guided "at a similar level." **A thesis whose premise
+is "more equipment spending" cannot be built on a guidance cut, however small.** No supplier was named as
+a recipient of any portion, and no supplier has reported or guided higher memory revenue as a result.
+**3. Timing window:** **FAILS OUTRIGHT.** Micron's own materials date Marcy **production to 2031**; the
+2028 date belongs to an advanced-packaging **R&D / low-volume pilot line in leased cleanroom space at
+Wolfspeed's existing Marcy facility**, not to the new plant. **~17 quarters out against a two-quarter
+horizon.**
+**4. Invalidation:** not reached — parts 2 and 3 failed first.
+
+**Hard filters:**
+- Priced-in (§4): **FAIL, CORRECTLY AND IN THE DIRECTION §4 INTENDS.** `LRCX` 177.895 → 199.34,
+  **+12.05%, `true`**; `AMAT` 296.77 → 326.19, **+9.91%, `true`**; `KLAC` 136.005 → 151.37, **+11.30%,
+  `true`**. ⚠⚠ **All three moved UP, i.e. WITH the thesis — so unlike the ten instances in carry-9(b)
+  these are not direction-agnostic artifacts. This is the filter doing exactly the job §4 wrote it for,
+  and it is the first session in weeks able to demonstrate that.** `from_close`/`to_close` printed per
+  carry-15(2).
+- Correlation (§4): pass by vacancy — zero open satellite positions, no `driver` to collide with.
+- Universe (§3): not reached. **ASML, the one supplier Micron actually named, is a foreign issuer whose
+  US line is an ADR, and the commitment it describes — DUV/EUV supply "through the end of the decade" —
+  is itself outside the horizon.**
+
+**Outcome:** REJECTED on **part 3 (timing: 2031 production)** and **part 2 (the capex line was guided
+DOWN, not up)**, with the priced-in filter independently failing all three US candidates. ⚠ **This is
+carry-10's TSMC case repeated with a bigger number: a capacity headline whose production date sits ~17
+quarters beyond the strategy's window. A $25B figure is not a near-term dollar path.**
+
+---
+
+### T-2026-12-18-02 — STLD (Steel Dynamics) ← Nucor's Q4 guidance raise to $6.70–$6.80 on higher mill selling prices — REJECTED
+**Company A / the news:** Nucor guided Q4 2026 diluted EPS to **$6.70–$6.80**, vs **$5.80** in Q3 and
+**$1.64** a year earlier, attributing the increase to **higher steel-mill average selling prices partly
+offset by lower volumes** (Nucor PR Newswire release, 2026-12-17; WSJ; Steel Market Update).
+**Company B / the candidate:** Steel Dynamics — the other large US EAF mini-mill producer, same sheet and
+long-products mix.
+
+**1. Mechanism (one sentence):**
+> Nucor's guidance raise causes Steel Dynamics' steel-operations metal spread to improve because — **and
+> here the sentence cannot be finished honestly.**
+
+⚠⚠ **PART 1 IS WHERE THIS DIES, AND IT IS THE CLEANEST EXAMPLE OF §4's STRUCTURE FAILING THAT THIS LOG
+HAS RECORDED.** Nothing Nucor announced *causes* anything at Steel Dynamics. Both companies sell into the
+same hot-rolled coil market, so the honest sentence is **"higher Q4 steel prices raise both companies'
+spreads"** — a common cause acting on two names, **not** a Company A → Company B causal path. §4 exists to
+find whose economics change *because of* an event; a direct peer on the same commodity is the market's
+first read-through, not a second-order one.
+⚠⚠ **AND THE DRILL CLOSED THE DOOR INDEPENDENTLY: STEEL DYNAMICS HAS ALREADY ISSUED ITS OWN Q4
+GUIDANCE**, reported by Steel Market Update as expecting higher Q4 profits because higher prices would
+more than offset lower shipments — **the same sentence as Nucor's, from the company itself.** There is no
+unlooked-at beneficiary here; the beneficiary has already told the market.
+⚠ The drill also refused the causal question: asked what is driving Q4 prices — tariffs, capacity or
+demand — it answered that **the available sources do not establish any of the three**, and that Nucor's
+strong-demand commentary refers to **2027**, not Q4 2026. **A price move whose cause no source will state
+is not a mechanism.**
+
+**2. Dollar path:** not reached. (Steel operations are the majority of STLD revenue, so part 2 would
+plausibly have passed — which is precisely why part 1 must be tested first, as §4 requires.)
+**3. Timing window:** not reached — Q4 reports land late January 2027, comfortably in window.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **PASSES, AND THE PASS IS WORTH NOTHING.** `STLD` `from_close` **212.77** → `to_close`
+  **204.745**, **−3.77%**, **`priced_in: false`**; `NUE` 253.02 → 253.72, **+0.28%, `false`** — the
+  first-order name barely moved on its own large guidance raise. ⚠⚠ **Carry-9(d) instance, ending the
+  two-session gap: a clean PASS in front of a candidate that is structurally dead.** Relative to VOO's
+  +2.16% STLD sits **−5.93pp**, so the relative column passes too — **both columns waved through a
+  candidate part 1 had already killed, which is the whole reason §4 orders the tests the way it does.**
+- Correlation (§4): pass by vacancy — zero open satellite positions.
+- Universe (§3): not reached. No market-cap figure was sourced and **no query was spent on one**, because
+  the thesis failed two stages earlier; stated plainly so a later seat does not read a silent §3 as a pass.
+
+**Outcome:** REJECTED on **part 1 (mechanism)**. The one-sentence test cannot be written without
+replacing "Nucor's guidance" with "higher steel prices", at which point the structure is a correlated bet
+on one commodity in two tickers, not a second-order catalyst — and STLD's own published Q4 guidance
+removes any non-consensus content it might have had.
+
+---
+
+### T-2026-12-18-03 — the defense / space award tier (LMT · NOC · PL) ← the 2026-12-17 Department of War contract list — REJECTED
+**Company A / the news:** Awards dated 2026-12-17 — Lockheed Martin a **$90M** ceiling Army NGC2 OTA and
+a Guam defense battle-management-suite prototype **up to $135M**; Northrop Grumman a multiyear B-2
+tailpipe repair and sustainment contract, **value not disclosed**; Planet Labs a **"seven-figure"** Navy
+prime contract; a SOCOM **$2.6B over seven years** services award split across **15 firms not identified
+as US-listed** (ExecutiveBiz; Washington Technology; war.gov contract listing; MarketScreener).
+**Company B / the candidate:** the awardees themselves and their subcontractors.
+
+**1. Mechanism (one sentence):** an award raises the awardee's backlog and, on performance, its segment
+revenue. (Writable, but note it makes these **first-order** names, not §4 Company Bs — no subcontractor
+is named anywhere in the reporting.)
+**2. Dollar path:** **FAILS BY MORE THAN AN ORDER OF MAGNITUDE.** $90M and $135M **ceilings** against
+Lockheed Martin's ~$74B of annual revenue are **~0.1–0.2% of the company** — against §4's 10%-of-revenue
+floor for the *segment*, not the company. The Northrop award carries **no disclosed value at all**, so
+part 2 is unwritable rather than small. Planet Labs' contract is **explicitly "seven-figure"**, i.e. at
+most single-digit millions.
+**3. Timing window:** not reached; none of the sources reports a start date for the economic effect.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): **NOT SPENT** — part 2 failed first, so no call was needed on any of the three.
+- Correlation (§4): pass by vacancy.
+- Universe (§3): **PL fails** — Planet Labs has traded in the low single-digit billions, far under the
+  $10B floor, and no query was spent to pin the figure because part 2 had already failed. LMT and NOC
+  clear the floor comfortably.
+
+**Outcome:** REJECTED on **part 2 (dollar path)** for LMT and NOC, and on **§3 (market cap)** for PL.
+⚠ **Routine defense awards are the most reliably tempting empty category in this log: they are specific,
+dated, dollar-denominated and sourced to a primary government document — everything a thesis is supposed
+to have except materiality.**
+
+---
+
+### T-2026-12-18-04 — the LNG construction / equipment tier ← the TotalEnergies–NextDecade Train 6 / RG2 framework at Rio Grande LNG — REJECTED
+**Company A / the news:** TotalEnergies and NextDecade signed a strategic framework to jointly develop
+**three new 6-mtpa trains** at the Rio Grande LNG site, plus a Train 6 SPA (TotalEnergies newsroom;
+Reuters, 2026-12-18). Separately, ExxonMobil began EPC on a **$13.85B** LNG project awarded to a
+**JGC–Hyundai joint venture**.
+**Company B / the candidate:** the US-listed EPC contractors and turbomachinery suppliers that would
+build and equip the trains.
+
+**1. Mechanism (one sentence):** a sanctioned LNG train raises the contractor's and equipment supplier's
+backlog because the trains must be built and compressed.
+**2. Dollar path:** **UNWRITABLE.** The sources report **no dollar value** for the framework and state
+that **closing remains subject to approvals**; the framework is development-stage, not an FID with a
+contract award behind it. **No US-listed contractor or equipment supplier is named** in any of the nine
+sources reviewed. The one project with a real number — Exxon's $13.85B — went to **JGC and Hyundai, both
+non-US-listed**, which is the cleanest possible demonstration that this category's large numbers do not
+reliably land on a US-listed line.
+**3. Timing window:** **FAILS** — an unapproved framework for trains not yet sanctioned cannot show in
+reported results inside two quarters.
+**4. Invalidation:** not reached.
+
+**Hard filters:**
+- Priced-in (§4): not spent — no Company B existed to check.
+- Correlation (§4): pass by vacancy.
+- Universe (§3): not reached. NextDecade is itself a first-order party and has traded well below the
+  $10B floor.
+
+**Outcome:** REJECTED on **part 2 (no named beneficiary, no dollar value)** and **part 3 (pre-FID
+timing)**. The cross-event sweep independently declined to name a beneficiary for this event.
+
+---
+
+### T-2026-12-18-05 — the macro / policy complex (jobless claims 181k · November import prices · core PCE estimates · Block's $764.4M DOJ resolution) — REJECTED
+**Company A / the news:** Weekly initial claims **181,000**, down 14,000, four-week average 187,000 —
+with the reporting **explicitly cautioning that cyberattacks which took state systems offline likely
+distorted the decline**; November **import prices rose unexpectedly**, food and AI-related capital goods
+outweighing fuel declines; economists cited estimating November core PCE at **+0.2% m/m / 3.3% y/y**;
+**Block** agreeing a three-year DOJ deferred prosecution agreement and **$764.4M** payment over
+2019–2023 Cash App AML controls, with no external monitor (Insurance Journal; sector summaries; DOJ
+press release; Block's own statement).
+**Company B / the candidate:** none identifiable.
+
+**1. Mechanism (one sentence):** **not writable.** A macro print changes no single company's revenue or
+cost line by a traceable path, and §4's structure requires one. The Block resolution is a **one-time
+charge at the first-order name** with, as the sweep put it, no established quantified spillover to other
+payment firms.
+**2–4:** not reached.
+
+**Hard filters:** none spent — no Company B.
+
+**Outcome:** REJECTED on **part 1**, with two findings worth keeping. ⚠⚠ **First, a 57-year low in claims
+whose own reporting says it overstates the improvement is carry-10's standing failure mode in macro
+dress: the headline and its caveat point opposite ways, and only the caveat is load-bearing.** ⚠ **Second,
+the core PCE figures circulating today are ECONOMISTS' ESTIMATES, not a release** — a seat that files
+them as data has recorded a forecast as a fact.
+
+---
+
+### T-2026-12-18-06 — sweep: the remaining disclosed items disposed as one — REJECTED (ZERO additional drill queries spent)
+Each item below was carried to the point where a specific §4 part or §3 clause fails, and stopped there.
+
+- **The Texas grid-review delay (136 data centers).** ⚠⚠ **The source kills it in its own sentence:**
+  suppliers reported **cloud orders had NOT been cut** and **near-term shipments should hold up**, with any
+  later effect "uncertain." An event whose own reporting states that no one's revenue changes has no
+  part 2. Carry-10's standing failure mode, third instance today.
+- **Wolfspeed (WOLF), +36% on the Micron arrangement.** The direct counterparty — a **first-order name
+  §4 excludes** — and well below the **$10B §3 floor** after its restructuring. Two independent bars; no
+  query spent to refine either.
+- **Nucor itself (NUE), +0.28% over five sessions on its own large guidance raise.** Noted as a genuine
+  oddity and left as one. §4 forbids buying the headline name, so the observation has nowhere to go, and
+  "the market has not reacted" is not a mechanism.
+- **Optimum Communications' $17.9B prepackaged Chapter 11 and Moderna's move.** Both appeared only in
+  citation headlines. Optimum was disposed in full as **T-2026-12-17-04** (confirmation late Jan 2027,
+  emergence mid-2027) and **this run does not re-litigate it** (§8). Nothing new was disclosed about either.
+- **The SOCOM $2.6B / 15-firm award.** The awardees are **not identified as US-listed** and no
+  company-level value is published. Unwritable part 2, not a small one.
+- **Fincantieri's $1.2B Navy award.** **Not US-listed** — §3, one line, no thesis attempted.
+
+**Outcome:** REJECTED, all. ⚠ **Five of the six fail on a published fact rather than on judgment**, which
+is the only kind of rejection that stays correct after the fact.
+
+---
 ### 2026-12-17 (07:01 ET) — event survey (funnel, pre-thesis)
 
 Selftest **5/5, exit 0** (`trading_enabled: true`, LIVE paper account, equity **$94,192.90** at the
