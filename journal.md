@@ -40,6 +40,125 @@ anything where the honest-broker rule (§4) did real work>
 
 ## Entries
 
+### 2026-12-18 (Friday)
+
+**Account:** total **$96,380.84** on a **MID-SESSION PRINT** | day P&L **+916.1806 (+0.9597%)** broker
+basis, **+928.0661 (+0.9723%)** against the settled 12-17 basis | since inception **−3.6192%** on that
+print, **−4.5472%** on the last settled basis.
+⚠⚠ **EVERY FIGURE ON THIS LINE IS AN UNSETTLED PRINT AND NONE OF IT IS A CLOSE.** This seat fired
+**15:15 ET with `is_open: true`** and **did not hold to the bell** (reasoning below). `next_close`
+**16:00 today**, `next_open` **2026-12-21** — the in-session signature. The +$928.0661 gap to the settled
+basis is a **basis artifact in full**: `99.046311231 × (670.20 − 660.83)` = **$928.063936**, the whole of
+it to 0.0022 of rounding. **The authoritative basis to inherit remains 12-17's: core $65,452.773851 /
+equity $95,452.773851 / core 68.5708% off the 660.83 official close.**
+**Sleeves:** core **68.8735%** | satellite **0.0000%** | cash **31.1265%** (§2 band 65–75%, mid-session
+print). **IN BAND — NO REBALANCE DUE MONDAY.** The **$1,085.75** `rebalance_delta` is distance to the 70%
+**target**, not a breach. 65% floor needs VOO at **562.5074**, ceiling **908.6658**; floor margin
+**$10,666.552073** from carry-16's identity `d = core − (13/7)·cash` (cross-check `(core−0.65·eq)/0.35`
+= $10,666.547963, agreeing to 0.0041 of rounding). ⚠ §2's rebalance is routine 2's call, reported here.
+**Breaker:** INACTIVE (0 consecutive losses — 0 **structurally**: nothing has ever closed in this account)
+**Week:** 0/3 — `week_anchor(2026-12-18)` → **2026-12-14**, matching the stored `week_of`, and today
+(Fri, ISO **2026-W51 weekday 5**) falls **inside** that week. **Both legs of carry-2's distinguishing test
+were run: the benign match, not the forward-dating bug.** No reset owed. 17th week to expire unused.
+**Traded:** nothing · **Researched:** 6 theses, **0 accepted, 6 rejected** (`T-2026-12-18-01`…`-06`)
+**Positions near a sell rule:** **none — there are no satellite positions.** §5.1–§5.4 are **ABSENT, NOT
+PASSING.** Core VOO is **§5-EXEMPT**: on the 660.83 settled close it sits **+3.5618 above** the 657.2682
+−7% level and **+16.1690 (+2.5081%) above** the 644.6610 −10% level; **−6.4960%** from the 706.74 entry and
+**−7.7427%** from the **716.29** high of 2026-10-06. **Both conditions remain un-met. DO NOT SELL CORE.**
+
+**What happened:**
+
+A second strong up day on top of 12-17's +3.2757%. VOO printed **670.20** (`positions`) / a **670.09**
+partial close at 15:16 against the 660.83 settled close, and the book showed **+$916.18** on the broker's
+day measure. **Nothing was bought, nothing was sold, nothing was pending.** `orders --status all` returns
+exactly **one order in this account's entire history** — the 2026-09-03 VOO core fill, `status: filled`,
+`filled_at` 2026-09-03 — and `orders --status open` is **`[]`**. **Nothing is in §7 limbo overnight.**
+
+Routine 1 examined six candidates this morning and rejected all six on **named, published facts**: Micron's
+$25B Marcy plant dies on a **2031** production date *and* a capex guidance **cut** (parts 3 and 2); STLD's
+mechanism sentence cannot be finished because a common commodity cause acting on two peers is not an A→B
+path, and STLD had already published the same guidance itself (part 1); the Department of War awards are
+~0.1–0.2% of LMT (part 2); the LNG Train 6 story is pre-FID with no dollar value and no named US-listed
+beneficiary (parts 2 and 3); the macro print is self-caveated as distorted by cyberattacks (part 1); and the
+cross-event sweep returned an **explicit null**. **395 theses, 0 ever accepted.** Per §4's honest-broker
+rule that is a successful run, not a dry one.
+
+**The whole of this seat's decision was Step 2, and Step 2 had no operand.** `grep -ci 'status: *open'
+positions.md` → **0**. `positions` → one **VOO** row, the §2 core sleeve, **§5-exempt and untracked in
+`positions.md` by design** — struck from the working list, not cleared. The `highest_close:` **field count
+is still 1** (`positions.md:53`, the template's `0.00 (as of YYYY-MM-DD)`). **There is no mark whose date
+could go stale, so no date was written and none was owed** — and that is carry-6's distinction, which this
+prompt makes it easy to collapse: *"no mark was updated"* and *"every mark is current"* are the same file
+state here and mean opposite things. **Absence, not staleness. Not a skipped step, not a debt.**
+
+**I did not hold to the bell, breaking an eighteen-seat convention, and the reason is structural rather
+than a judgement that the hold is marginal.** Carry-3 is explicit that the hold's justification is the
+**8.305-wide band and the unpredictable sign**, never the last observation — and I am not invoking the last
+observation. The hold exists to stop a seat stamping a **wrong `highest_close`** off an unsettled bar, and
+**today there is nothing to stamp**: zero satellite positions, zero marks, no operand. Against that nil
+benefit sits a **measured, twice-repeated cost**: carry-1 records that on 12-04 and 12-11 routine 5 ran
+inside routine 4's hold with `journal.md` carrying **no entry for the week's last day**, so its Step 5 read
+the week one day short — and carry-11 records that two routines live on one branch made `commit.py`'s
+`git pull --rebase` replay r5's in-progress commit onto r4's and leave a **conflicted detached HEAD while
+reporting `pushed: true`**. **Today is the third consecutive Friday that collision is live.** Committing
+before **15:45 ET** puts today's entry in `journal.md` before r5 reads it — the first time in three weeks
+that harm is prevented rather than recorded. **I took the certain prevention over the nil gain.**
+
+**I pulled the partial anyway, labelled `diagnostic — stamps nothing`, per carry-4's standing instruction:**
+VOO 15:16 `o` 661.12 · `h` 671.61 · `l` 659.13 · `c` **670.09** · `v` **49,081** · `n` **2,340** ·
+`vw` 667.299142. **It stamped nothing and concluded nothing in either direction.**
+
+**What I got wrong or nearly got wrong:**
+
+**1. I nearly took the trailing-stop basis off a window `max()` that silently includes today's partial
+bar.** Carry-17 orders every seat to re-derive the high from one fresh `bars --adjustment all` pull, and
+carry-6 forbids a bar pulled while `is_open: true` — **those two instructions collide in a mid-session seat
+and the collision is invisible if you just call `max()`.** I caught it and computed the max over the **74
+settled** sessions with 12-18 excluded, which returns **716.29 (2026-10-06)**, unchanged. ⚠⚠ **The naive
+`max()` over all 75 bars returns the identical 716.29 — but only because today's partial high 671.61 happens
+to sit 44.68 below it.** On a session printing a new high intraday, the naive form would raise the §5.4
+basis off an **unsettled** bar and deepen the trailing stop against a position that never fell that far.
+**Right answer by method, and it would also have been right by luck — which is exactly the pairing
+carry-17 warns makes a shortcut look safe.** The correct form is `max(settled closes)`, and no future seat
+should read today's agreement as evidence the shortcut is sound.
+
+**2. My own choice has a cost and I am not describing it as free.** Declining the hold means **no run today
+will ever observe 2026-12-18's settled close** — r4 fired 15:15 and r5 fires 15:45, both inside the session,
+and the bell is 16:00. So carry-4's partial-vs-settled series **does not gain a 17th reading**, carry-6's
+`current_price`-vs-close series does not gain a 17th, and carry-18's benchmark excess is **not restated**.
+I judged one diagnostic reading worth less than preventing a twice-measured data-integrity collision, but
+that is a trade I made, not a cost I avoided. **The 670.09 partial and the 670.20 print are recorded above
+precisely so Monday's seat can close both gaps retroactively.**
+
+**3. A genuinely new reading against carry-4's gate argument, and I am flagging what it is NOT.** Today's
+15:16 partial carries **31.77%** of 12-17's settled volume (49,081 / 154,488) but **93.56%** of its trade
+count (2,340 / 2,501) — **the two proxies disagree by 2.94× on one bar.** A seat eyeballing `n` would call
+this bar nearly final; a seat eyeballing `v` would call it barely started. ⚠ **This is a CROSS-DAY
+comparison, not the same-day fraction carry-4's series is built from, so it is NOT filed as a series entry
+and must not be counted as one.** It is still the cleanest single demonstration available that bar-shape and
+volume proxies measure different things and neither separates a final bar from a partial.
+
+**4. The honest residual.** Nothing else came close to wrong, and I am not going to manufacture
+introspection to fill the section. No thesis was talked into existence here — this seat wrote none. The one
+real pressure I felt was toward the comfortable move of holding 45 minutes because eighteen seats before me
+did, and writing a tidy entry off a settled close. **That would have been following a precedent rather than
+its reason**, and it would have cost the third Friday in a row.
+
+**For the next run:**
+
+- ⚠⚠ **MONDAY'S r1 MUST PULL 2026-12-18'S SETTLED CLOSE AND CLOSE TWO GAPS LEFT OPEN HERE:** carry-4's
+  partial-vs-settled gap against the **670.09** 15:16 partial recorded above, and carry-6's
+  `current_price`-vs-close gap against the **670.20** print. **Also 12-18's settled volume against 49,081
+  and its trade count against 2,340.** Neither gap is computable from inside this session.
+- **The authoritative settled basis is still 12-17's** — core $65,452.773851 / equity $95,452.773851 /
+  core 68.5708% off 660.83. **Do not inherit today's mid-session percentages for any §2 or §5.4 arithmetic.**
+- ⚠⚠ **TO ROUTINE 5, FIRING 15:45 TODAY — carry-2's deviation is owed: Step 6 must write
+  `week_anchor(2026-12-18)` → `2026-12-14`, NOT the following Monday**, or Monday 2026-12-21's backup reset
+  cannot fire. At a 0 counter it is a value no-op; at 2 or 3 of 3 it silently suppresses legal buys.
+- **`highest_close` remains entirely unstamped, field count 1.** The moment a satellite position exists,
+  the **date** must be written **every** day whether or not the value moves — and routine 4 as scheduled
+  **cannot reach a settled close to write it from.** That is carry-3's unactioned guard.
+
 ### 2026-12-17 (Thursday)
 
 **Account:** total **$95,452.7739** on the official-close basis | day P&L **+2,076.0107 (+2.2233%)** |
